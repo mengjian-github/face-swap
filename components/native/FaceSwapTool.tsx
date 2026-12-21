@@ -222,10 +222,10 @@ export function FaceSwapTool({ label, strings }: { label: string; strings: UiStr
   ) : null;
 
   return (
-    <ToolFrame
+    <div data-capability="photo-face-swap" data-operation="face-swap">
+      <ToolFrame
       id="tool"
       label={label}
-      capability="photo-face-swap"
       input={wells}
       result={resultPart}
       state={busy ? "working" : phase === "done" ? "success" : phase === "error" ? "error" : "idle"}
@@ -272,5 +272,6 @@ export function FaceSwapTool({ label, strings }: { label: string; strings: UiStr
       </div>
       <p className="fs-status" data-tool-status role="status" aria-live="polite" data-tone={status.tone}>{status.text}</p>
     </ToolFrame>
+    </div>
   );
 }

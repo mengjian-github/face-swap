@@ -23,32 +23,103 @@ function manualAnchorSet(target: HTMLImageElement, pts: Array<[number, number]>)
 export const capabilityContracts: CapabilityContract[] = [
   {
     id: "photo-face-swap",
-    label: "Photo face swap",
-    operations: ["face-swap"],
-    // One frame: a source face photo, a target photo and the swapped result with its before/after seam.
-    frames: 1,
-    inputKeys: ["source", "target", "output-format"],
-    resultKeys: ["result"],
-    // The result is the target photo with the source face blended in and an edited label on it.
-    outputKeys: ["edited"],
+    title: "Photo face swap",
+    summary:
+      "Swap the face from one photo onto another, entirely in the browser: pick the source face photo and the target photo, and the tool blends the source face into the target and marks the result as edited.",
+    operation: "face-swap",
+    params: {},
+    execution: "client",
     privacy: "in-browser",
-    notes:
+    privacyNote:
       "The page loads its face-landmark library and weights from this site's own origin. Nothing about the photos, the landmarks or the result is uploaded, stored or measured.",
+    inputs: [
+      {
+        id: "source",
+        kind: "file",
+        label: "Face photo",
+        help: "The photo whose face is moved onto the other picture.",
+        accept: ["image/jpeg", "image/png", "image/webp"],
+        required: true,
+      },
+      {
+        id: "target",
+        kind: "file",
+        label: "Target photo",
+        help: "The photo that keeps its pose and setting and receives the face.",
+        accept: ["image/jpeg", "image/png", "image/webp"],
+        required: true,
+      },
+      {
+        id: "output-format",
+        kind: "select",
+        label: "Download format",
+        options: [
+          { value: "image/png", label: "PNG" },
+          { value: "image/jpeg", label: "JPEG" },
+        ],
+        defaultValue: "image/png",
+      },
+    ],
+    outputs: [
+      {
+        kind: "file",
+        label: "Swapped photo",
+        downloadName: "face-swap-edited.png",
+        mimeType: "image/png",
+      },
+    ],
+    states: {
+      idle: "Add two photos to begin.",
+      working: "Finding faces and swapping…",
+      success: "The swapped photo is ready to download.",
+      error: "The swap could not finish. Try clearer, forward-facing faces.",
+      empty: "No result yet.",
+    },
+    validation: [
+      {
+        id: "two-photos",
+        rule: "source and target are set",
+        message: "Add both a face photo and a target photo.",
+      },
+    ],
+    limits: {
+      maxInputBytes: 15 * 1024 * 1024,
+      maxItems: 2,
+      notes:
+        "The result carries an edited label so a viewer can tell the picture was changed.",
+    },
+    telemetry: [],
   },
 ];
 
 export const capabilityRunners: Record<string, CapabilityRunner> = {
   "photo-face-swap": async (input) => {
     await ensureModels();
-    const source = input.source as { img?: HTMLImageElement } | undefined;
-    const target = input.target as { img?: HTMLImageElement } | undefined;
+    const source = input.source;
+    const target = input.target;
+    const sourceImg = (source as { img?: HTMLImageElement } | undefined)?.img;
+    const targetImg = (target as { img?: HTMLImageElement } | undefined)?.img;
+    if (!sourceImg || !targetImg) {
+      return { status: "error", message: "two-photos" };
+    }
     const pts = Array.isArray(input.manualPoints)
-      ? (input.manualPoints as Array<[number, number]>)
+      ? (input.manualPoints as unknown as Array<[number, number]>)
       : null;
-    if (!source?.img || !target?.img) throw new Error("decode");
-    const canvas = await swapFaces(source.img, target.img, pts ? manualAnchorSet(target.img, pts) : null);
-    if (!canvas) throw new Error("no-face-found");
-    return { canvas, edited: true };
+    const canvas = await swapFaces(sourceImg, targetImg, pts ? manualAnchorSet(targetImg, pts) : null);
+    if (!canvas) {
+      return { status: "error", message: "no-face-found" };
+    }
+    const url = canvas.toDataURL("image/png");
+    return {
+      status: "success",
+      file: {
+        url,
+        name: "face-swap-edited.png",
+        bytes: Math.round((url.length - 22) * 0.75),
+        mimeType: "image/png",
+      },
+      detail: "The result carries an edited label so a viewer can tell the picture was changed.",
+    };
   },
 };
 
