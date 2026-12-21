@@ -350,6 +350,36 @@ button.ss-secondary {
   text-decoration: none;
 }
 
+/* CTA anchors share the button styles (buttons only is not enough:
+   DocPage/PricingPage/HomePage CTAs render as <a class="ss-primary|ss-secondary">) */
+.ss-page a.ss-primary,
+.ss-page a.ss-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-control);
+  font-weight: 600;
+  font-size: 15px;
+  min-height: 44px;
+  padding: 9px 18px;
+  gap: 8px;
+  text-decoration: none;
+}
+
+.ss-page a.ss-primary {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: 2px solid var(--accent);
+}
+.ss-page a.ss-primary:hover { background: #0b2a19; border-color: #0b2a19; color: var(--on-accent); }
+
+.ss-page a.ss-secondary {
+  background: var(--surface);
+  color: var(--text);
+  border: 2px solid var(--line);
+}
+.ss-page a.ss-secondary:hover { background: var(--surface-alt); }
+
 button.ss-secondary:hover { background: var(--surface-alt); }
 button.ss-secondary:active { background: #e8f0c0; transform: translateY(1px); }
 button.ss-secondary:disabled { color: #6b7263; border-color: #a9b0a0; cursor: not-allowed; }
@@ -573,7 +603,8 @@ td[data-role="identity"] { font-weight: 600; }
 .ss-footer a { color: #e9f2ec; text-decoration: none; }
 .ss-footer a:hover { color: var(--background); text-decoration: underline; }
 
-.ss-footer h3 {
+.ss-footer h3,
+.ss-footer h2 {
   color: var(--background);
   font-size: 16px;
   letter-spacing: 0.06em;
