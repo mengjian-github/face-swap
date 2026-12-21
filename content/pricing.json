@@ -1,0 +1,166 @@
+{
+  "title": "Pricing | Face Swap",
+  "description": "Face Swap is free on your device with no sign up. Pro and Studio add cloud processing with a stronger model, from $9.99 a month, cancel anytime.",
+  "h1": "Face Swap pricing",
+  "heroText": "Most visits need no payment at all: the photo face swap on the home page runs on your own device and costs nothing. The plans below buy the same job done by a stronger cloud model, for photos your device cannot handle well.",
+  "ctas": [
+    {
+      "label": "Swap faces free",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Get Pro",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pro",
+      "provider": "stripe"
+    },
+    {
+      "label": "Get Pro yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pro-yearly",
+      "provider": "stripe"
+    },
+    {
+      "label": "Get Studio",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "studio",
+      "provider": "stripe"
+    },
+    {
+      "label": "Get Studio yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "studio-yearly",
+      "provider": "stripe"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Pick by how often you swap and how demanding your photos are. The free tool never asks for an account.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "Swaps on your device, no sign up, download PNG or JPEG. For everyday photos your device handles fine."
+        },
+        {
+          "title": "Pro",
+          "body": "For people who swap often and want the stronger cloud model. 100 cloud swaps a month, $9.99 billed monthly."
+        },
+        {
+          "title": "Pro yearly",
+          "body": "$8.25 a month, billed $99 yearly. Same 100 cloud swaps a month; you save about 17% against monthly billing."
+        },
+        {
+          "title": "Studio",
+          "body": "For heavy users and client work. 400 cloud swaps a month, $24.99 billed monthly."
+        },
+        {
+          "title": "Studio yearly",
+          "body": "$20.75 a month, billed $249 yearly. Same 400 cloud swaps a month; you save about 17% against monthly billing."
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "title": "What separates the plans",
+      "body": "The plans differ in three things, shown here once.",
+      "table": {
+        "caption": "Plan differences",
+        "columns": [
+          "Free",
+          "Pro",
+          "Studio"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Cloud swaps a month",
+              "Not offered, device only",
+              "100"
+            ],
+            "status": "working",
+            "recordKey": "plan-diff-cloudswaps",
+            "evidenceRefs": [
+              "ev_001"
+            ],
+            "observedAt": "2026-12-21"
+          },
+          {
+            "cells": [
+              "Where the work runs",
+              "Your device",
+              "Site server"
+            ],
+            "status": "working",
+            "recordKey": "plan-diff-where",
+            "evidenceRefs": [
+              "ev_001"
+            ],
+            "observedAt": "2026-12-21"
+          },
+          {
+            "cells": [
+              "Sign-up",
+              "None",
+              "With purchase"
+            ],
+            "status": "working",
+            "recordKey": "plan-diff-signup",
+            "evidenceRefs": [
+              "ev_001"
+            ],
+            "observedAt": "2026-12-21"
+          }
+        ]
+      }
+    },
+    {
+      "id": "trust",
+      "title": "Payments",
+      "body": "Verified payment methods, handled through Stripe."
+    },
+    {
+      "id": "closing",
+      "title": "Try it free first",
+      "body": "Decide with your own photos: the device tool costs nothing."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What exactly is a cloud swap?",
+      "answer": "One finished swap made by the site's cloud model instead of your device. For that one job your photos are sent to the server; the free tool never uploads anything and has no such limit."
+    },
+    {
+      "question": "Do free swaps have a daily limit?",
+      "answer": "No. Free use runs on your device, so there is no count to run out of. Only cloud swaps are limited, because each one costs real processing."
+    },
+    {
+      "question": "Can I cancel a paid plan?",
+      "answer": "Yes, anytime. Cancelling stops the next charge and you keep the plan until the end of the period you paid for. Detail lives on our [refund and cancellation](/refund/) page."
+    },
+    {
+      "question": "How do refunds work?",
+      "answer": "Write to us through the [contact form](/contact/) with the charge date and amount, and we will sort it out. The full process is described on the refund page."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Pricing | Face Swap",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Face Swap"
+    },
+    "url": "https://face-swap.net/pricing/"
+  }
+}

@@ -1,0 +1,299 @@
+{
+  "title": "Free Photo Face Swap Online, No Upload | Face Swap",
+  "description": "Swap two faces in a photo on your own device. A free face swap tool with no sign-up, no upload and no watermark. Your photos never leave your browser.",
+  "h1": "Free face swap for photos, right in your browser",
+  "heroText": "Pick a photo with a face and a photo to swap it into, then press Swap faces. This face swap tool finds the face anchors on your own device, blends the face in and gives you a PNG or JPEG to download. Nothing is uploaded, no account is needed and the result carries no watermark. Free uses run entirely in your browser.",
+  "ctas": [
+    {
+      "label": "Swap faces",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "privacy-facts",
+      "title": "Photos stay on your device",
+      "body": "The free face swap runs on your own device. The two photos you pick are read by your browser, turned into a result, and saved where you choose. They are never sent to a server and never stored by the site.",
+      "table": {
+        "caption": "What happens to a free face swap, step by step",
+        "columns": [
+          "Step",
+          "What happens",
+          "Where the photo is"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "1. You pick two photos",
+              "Your browser opens the files you chose.",
+              "Your device"
+            ],
+            "status": "working",
+            "recordKey": "privacy-facts-step-1",
+            "evidenceRefs": [
+              "ev_148"
+            ],
+            "observedAt": "2026-12-21",
+            "sourceUrl": "https://face-swap.net/privacy/"
+          },
+          {
+            "cells": [
+              "2. The swap is made",
+              "Anchors are found, the face is aligned and blended, all in the browser.",
+              "Your device"
+            ],
+            "status": "working",
+            "recordKey": "privacy-facts-step-2",
+            "evidenceRefs": [
+              "ev_148"
+            ],
+            "observedAt": "2026-12-21",
+            "sourceUrl": "https://face-swap.net/privacy/"
+          },
+          {
+            "cells": [
+              "3. You download the result",
+              "The finished image is saved as a PNG or JPEG.",
+              "Your device"
+            ],
+            "status": "working",
+            "recordKey": "privacy-facts-step-3",
+            "evidenceRefs": [
+              "ev_148"
+            ],
+            "observedAt": "2026-12-21",
+            "sourceUrl": "https://face-swap.net/privacy/"
+          },
+          {
+            "cells": [
+              "4. What the site keeps",
+              "Nothing. No photo, no face data, no copy of the result.",
+              "Not kept"
+            ],
+            "status": "working",
+            "recordKey": "privacy-facts-step-4",
+            "evidenceRefs": [
+              "ev_148"
+            ],
+            "observedAt": "2026-12-21",
+            "sourceUrl": "https://face-swap.net/privacy/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-21"
+      }
+    },
+    {
+      "id": "how-it-works",
+      "title": "How this face swap works",
+      "body": "Three steps, all inside your browser.",
+      "steps": [
+        {
+          "title": "Add two photos",
+          "body": "Choose the photo whose face you want to use and the photo it goes into. A sample pair is there if you just want to try the tool."
+        },
+        {
+          "title": "Check the fit",
+          "body": "The tool finds the face anchors in both photos and lines the face up. You can adjust the position before you swap."
+        },
+        {
+          "title": "Download the result",
+          "body": "Press Swap faces, look at the result, and save it as a PNG or JPEG. It carries an edited label so viewers know it was changed."
+        }
+      ]
+    },
+    {
+      "id": "what-you-need",
+      "title": "What you need",
+      "body": "The tool runs in the browser, so a few things have to be true before it works.",
+      "items": [
+        {
+          "title": "A recent browser on a computer",
+          "body": "The swap needs a recent desktop browser such as Chrome or Edge."
+        },
+        {
+          "title": "A photo with a clear face",
+          "body": "The face should be visible, reasonably large and not covered by hands or heavy shadow."
+        },
+        {
+          "title": "No plugin to install",
+          "body": "There is nothing to download and no app to set up."
+        }
+      ]
+    },
+    {
+      "id": "honest-limits",
+      "title": "What it does not do",
+      "body": "Knowing the limits up front saves you a wasted attempt.",
+      "items": [
+        {
+          "title": "Not for two faces in one photo",
+          "body": "The tool swaps one face at a time. A photo with two visible faces asks you to choose which one."
+        },
+        {
+          "title": "Not for video or GIF yet",
+          "body": "Only single photos are swapped today. Moving pictures are not supported."
+        },
+        {
+          "title": "Not for anyone's face but yours",
+          "body": "Use your own photo or one you have permission to use, from people who agreed to it. See the [consent policy](/consent/)."
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "title": "How it compares to online face swap tools",
+      "body": "Most face swap sites process your photo on their servers. This one keeps the file on your device, which is a different trade: nothing to upload means nothing to worry about, and the free tool asks for no sign-up.",
+      "table": {
+        "caption": "Free face swap, this site against common online tools",
+        "columns": [
+          "This site",
+          "Common online tools"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Sign-up needed",
+              "No"
+            ],
+            "status": "working",
+            "recordKey": "compare-signup",
+            "evidenceRefs": [
+              "ev_095"
+            ],
+            "observedAt": "2026-12-21",
+            "sourceUrl": "https://aixploria.com/"
+          },
+          {
+            "cells": [
+              "Photo uploaded to a server",
+              "No"
+            ],
+            "status": "working",
+            "recordKey": "compare-upload",
+            "evidenceRefs": [
+              "ev_099"
+            ],
+            "observedAt": "2026-12-21",
+            "sourceUrl": "https://photoaistudio.com/"
+          },
+          {
+            "cells": [
+              "Watermark on the result",
+              "No"
+            ],
+            "status": "working",
+            "recordKey": "compare-watermark",
+            "evidenceRefs": [
+              "ev_164"
+            ],
+            "observedAt": "2026-12-21",
+            "sourceUrl": "https://www.picsi.ai/"
+          },
+          {
+            "cells": [
+              "Uses per day",
+              "No limit"
+            ],
+            "status": "working",
+            "recordKey": "compare-uses",
+            "evidenceRefs": [
+              "ev_164"
+            ],
+            "observedAt": "2026-12-21",
+            "sourceUrl": "https://www.picsi.ai/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-21"
+      }
+    },
+    {
+      "id": "paid-lane",
+      "title": "When a photo needs more",
+      "body": "The free path does the everyday swap on your own device. For a photo where the local blend is not good enough, a stronger cloud model runs the swap on the site's server and returns a higher-quality result.",
+      "items": [
+        {
+          "title": "What the cloud swap adds",
+          "body": "A stronger cloud model for harder photos: odd angles, unusual lighting, or a face the local blend struggles with."
+        },
+        {
+          "title": "What the free path keeps",
+          "body": "Everyday swaps, no sign-in, no upload, no watermark, no daily count. It stays free and on your device."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "Limits and honest notes",
+      "body": "A few limits worth knowing before you start, so nothing here surprises you later.",
+      "items": [
+        {
+          "title": "Photos with more than one face",
+          "body": "Pick the face to swap when two are visible. Faces that are tiny or turned away may not be found."
+        },
+        {
+          "title": "Supported file types",
+          "body": "Common photo files work: JPEG and PNG. Keep a photo under 10 MB and it will load."
+        },
+        {
+          "title": "Editing after the swap",
+          "body": "Adjust the position before swapping, then download and re-open the file to edit it elsewhere."
+        },
+        {
+          "title": "Labelled output",
+          "body": "Every result carries an edited label, so a viewer can tell the picture was changed."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is this face swap free to use?",
+      "answer": "Yes. The free swap runs on your own device with no sign-up, no credits and no daily limit. Nothing about the free path needs an account."
+    },
+    {
+      "question": "Do my photos get uploaded anywhere?",
+      "answer": "No. The free swap reads your photos in the browser and keeps the result there. No photo and no face data is sent to the site or kept after you close the page."
+    },
+    {
+      "question": "What file types can I swap?",
+      "answer": "Common photo files work, including JPEG and PNG. Pick a photo where the face is clear and takes up a reasonable part of the frame."
+    },
+    {
+      "question": "Can I swap a video or a GIF?",
+      "answer": "Not yet. This version swaps single photos only. Video and GIF swapping arrive after they are verified working on real devices."
+    },
+    {
+      "question": "Why does the result say it was edited?",
+      "answer": "Every download carries an edited label so anyone looking at it knows the picture was changed. It is added automatically and cannot be turned off."
+    },
+    {
+      "question": "Who can I use a photo of?",
+      "answer": "Your own face, or someone who has agreed to the swap. The site does not offer celebrity templates and does not work with anyone's photo without permission."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "@id": "https://face-swap.net/#softwareapplication",
+    "name": "Face Swap",
+    "url": "https://face-swap.net/",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Web",
+    "description": "A free photo face swap tool that runs in your browser. Two photos in, one blended result out, with no upload, no sign-up and no watermark.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "publisher": {
+      "@id": "https://face-swap.net/#website"
+    }
+  },
+  "hero": {
+    "src": "/images/slots/home-hero.png",
+    "alt": "Two portraits side by side with an arrow showing one face moved into the other photo",
+    "credit": "Illustration by Face Swap",
+    "sourceUrl": "https://face-swap.net/"
+  }
+}

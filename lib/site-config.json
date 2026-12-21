@@ -1,0 +1,1561 @@
+{
+  "title": "Face Swap — Free Photo Face Swap, No Upload",
+  "description": "Swap a face between two photos in your browser. No upload, no sign-in, no watermark, no limit. Try the sample or use your own photos.",
+  "brandName": "Face Swap",
+  "domain": "face-swap.net",
+  "language": "en",
+  "locales": [],
+  "routes": [
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "Free Photo Face Swap Online, No Upload | Face Swap",
+    "description": "Swap two faces in a photo on your own device. A free face swap tool with no sign-up, no upload and no watermark. Your photos never leave your browser.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Home",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "1eb54d9c9f4052c63e6d2a2b4cb452180d61ebbde68f9a43d01b327bf3720e89",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:a9998e72bb707aa0503b0d7bd65354b6aa1b67b5e4acd90dda9932c92e05f377",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-21"
+  },
+  {
+    "path": "/consent/",
+    "contentKey": "consent",
+    "title": "Face Swap Consent Rules: Ask Before You Swap | Face Swap",
+    "description": "A face swapper works best with permission. Read the consent rules for swapping faces in photos, how to label edited images, and what this free tool will not do.",
+    "index": true,
+    "canonical": "/consent/",
+    "navLabel": "Consent",
+    "role": "legal",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/consent/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "c9fc27dbfcd3a585019f04cfe831f3c41af5348bb1ec52a51f96f618f9ed4a79",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:6fa54a34896a64c92d56ab4695fa9aaf8a1493eae9fe793412009cb3c93ae72f",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-21"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Privacy Policy — Your Photos Never Leave | Face Swap",
+    "description": "The Face Swap privacy policy: photos and face data stay on your device during a free swap, nothing is uploaded or stored, and the site keeps no media or telemetry.",
+    "index": true,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/privacy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "290c288a9cb451fe594951d6c876009ad75ecde05fe8828b057bffb7ab8cafec",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:c66b7b177fbd8cdf41d1594191074dfa3cdce1d5d7edd1791cce17bd14c73c45",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-21"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Terms of Use — Face Swap",
+    "description": "The terms of use for Face Swap: who may use the free photo face swap, consent rules for photos, what the site does not promise, and how plans and refunds work.",
+    "index": true,
+    "canonical": "/terms/",
+    "navLabel": "Terms",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/terms/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "522d9bc7e9d6e5802f2ae3ecb5921975bf8b628e46972bc74e7e62122b937d21",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:c31a09021281d18875f860303d97863c046b8dc6a6e95aa255a7674ad9625c67",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-21"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Contact — Face Swap",
+    "description": "Reach the owner of Face Swap through the form on this page. Write about a wrong swap result, a missing feature, billing, or a privacy request, and say what to include so it can be answered.",
+    "index": true,
+    "canonical": "/contact/",
+    "navLabel": "Contact",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "908255e01d5ce435df1f335c914151c92d665eab50bd98ed1d2c7e3d6cd01049",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:4981b45ac0ac27d08ba0db849d6b05a3d8b62be0c1a0cf557764ab1d12846b0d",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-21"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "Pricing | Face Swap",
+    "description": "Face Swap is free on your device with no sign up. Pro and Studio add cloud processing with a stronger model, from $9.99 a month, cancel anytime.",
+    "index": true,
+    "canonical": "/pricing/",
+    "navLabel": "Pricing | Face Swap",
+    "routeArchetype": "pricing",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "c38053ef83e24c50f57f370761d7d69f572597f6d4adfdbae7406d12b7bbe0a7",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:4003d2e76b7d5d1074743c95d90e778d7764f87d992108e91e165fe916035b33",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-21"
+  },
+  {
+    "path": "/refund/",
+    "contentKey": "refund",
+    "title": "Refunds and Cancellation | Face Swap",
+    "description": "Cancel a Face Swap plan anytime from your account, keep access to the end of the paid period, and reach us through the contact form for billing questions.",
+    "index": false,
+    "canonical": "/refund/",
+    "navLabel": "Refunds and Cancellation | Face Swap",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/refund/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "50e5c9dc45ce2be84d331ed443a16ab0264f67a318634cddfb6b5d59b3c88bb7",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:9016d4da8dc38fb85ce29501cdd5cf2cfb0ec3bf7139f1ebb01b22023e9542c3",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-21"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "Cookie Policy | Face Swap",
+    "description": "Face Swap sets no advertising or profiling cookies. What the site stores, when a payment session needs a cookie, and how to control cookies in your browser.",
+    "index": false,
+    "canonical": "/cookies/",
+    "navLabel": "Cookie Policy | Face Swap",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/cookies/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "183309399faeda04d88fd373c99df6b9d98ae9d5fae1db3750febaa65f71e201",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:8b77397c22dc992c0125d386fc06366b2eb1b7700862526ba5325bdbe0066d00",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-21"
+  }
+],
+  "nav": [
+  {
+    "label": "Home",
+    "href": "/"
+  },
+  {
+    "label": "Pricing",
+    "href": "/pricing/"
+  }
+],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+  "background": "#c6e544",
+  "surface": "#ffffff",
+  "text": "#11170a",
+  "accent": "#123b24",
+  "font": "system-ui, sans-serif"
+},
+  "visual": {
+  "layoutArchetype": "",
+  "navigationModel": "",
+  "heroComposition": "",
+  "radiusFamily": "",
+  "buttonGeometry": "",
+  "surfaceTreatment": "",
+  "backgroundTexture": "",
+  "dataDisplay": "",
+  "iconLanguage": "",
+  "sectionSequence": [],
+  "density": "comfortable",
+  "motion": "subtle",
+  "motionMotifs": [
+    "",
+    "",
+    ""
+  ],
+  "typeScale": 1.4,
+  "headingWeight": 700,
+  "headingCase": "none",
+  "contentMeasure": 78,
+  "maxWidth": 1200,
+  "colors": {
+    "background": "#c6e544",
+    "surface": "#ffffff",
+    "text": "#11170a",
+    "accent": "#123b24",
+    "secondary": "#9e1b16",
+    "gradient": {
+      "angle": 150,
+      "from": "#b0d140",
+      "to": "#90b23a"
+    },
+    "font": "'Onest',system-ui,-apple-system,'Segoe UI',sans-serif",
+    "headingFont": "'Big Shoulders Display','Arial Narrow',system-ui,sans-serif"
+  },
+  "variantDefaults": {
+    "hero": "",
+    "tool": "",
+    "dropzone": "",
+    "primary": "",
+    "secondary": "",
+    "select": "",
+    "toast": "",
+    "cards": "",
+    "steps": "",
+    "table": "",
+    "faq": "",
+    "actions": ""
+  },
+  "aestheticDirection": "",
+  "customDialect": {
+    "space": {
+      "related": 1,
+      "group": 1.15,
+      "section": 1.2
+    },
+    "headingTracking": "-0.01em",
+    "displayFloorBoost": 1.1,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 0.9,
+      "distance": 1,
+      "ease": "cubic-bezier(0.2,0,0,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "The swap happens on your own screen.",
+    "lede": "Drop two photos, press Swap faces and download a PNG or JPEG that says it was edited — no upload, no account, no watermark."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
+  "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "stack",
+        "variant": "明亮色场上的工具台：H1 一行、白色工作台、状态行",
+        "children": [
+          {
+            "type": "hero",
+            "variant": "只有一行紧凑 H1，贴左内容边，无导语、徽章或图片；冻结导语放在工具下方的 intro 里",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "一整块有边界的白色工作台横贯内容宽度。输入前：两个并列投放井（Source face photo / Target ph",
+            "capability": "photo-face-swap",
+            "motion": "投放井在照片落下时底色加深、虚线变实线；角标框在检测到人脸时由 opacity 0 与 2px 内缩过渡到原位；换脸过程"
+          },
+          {
+            "type": "toast",
+            "variant": "role=status 活文本，贴工作台底边，不做胶囊；错误转深红",
+            "label": "工作台底边一行状态字：报告载入、找到几张脸、换脸阶段、完成与错误"
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "variant": "文件怎么走 / 怎么用",
+        "children": [
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "prose",
+                "variant": "本节正文加它自带的四步表格；表格首列是步骤身份，只有表头下一条 2px 墨线",
+                "source": "privacy-facts"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 5,
+            "children": [
+              {
+                "type": "steps",
+                "variant": "三步，普通数字与正文同字号在左窄列，标题在上、一句在下",
+                "source": "how-it-works"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "variant": "样例 / 需要什么 / 不做什么",
+        "children": [
+          {
+            "type": "group",
+            "span": 4,
+            "children": [
+              {
+                "type": "gallery",
+                "variant": "内置样例的两张成人肖像，各带摄影师署名图注；同一对文件也是工具 Try a sample 的输入"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 4,
+            "children": [
+              {
+                "type": "cards",
+                "variant": "三条无框定义行，标题在上、一句在下",
+                "source": "what-you-need"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 4,
+            "children": [
+              {
+                "type": "cards",
+                "variant": "三条无框定义行，标题在上、一句在下",
+                "source": "honest-limits",
+                "emphasis": "quiet"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 12,
+            "children": [
+              {
+                "type": "table",
+                "variant": "两列对照表，首列是竞品名；手机重排为带标签行卡，不横向滚动",
+                "source": "compare"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "stack",
+        "children": [
+          {
+            "type": "prose",
+            "variant": "一行付费通道说明加一个指向 /pricing/ 的文字链接，不给按钮",
+            "source": "paid-lane",
+            "emphasis": "quiet"
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 6,
+            "children": [
+              {
+                "type": "cards",
+                "variant": "三条限制行，标题在上、一句在下",
+                "source": "limits"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 6,
+            "children": [
+              {
+                "type": "faq",
+                "variant": "单列问上答下折叠，无框无底色，条目间留白一致"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "actions",
+        "variant": "收尾只有一个带下划线的工具动词，href 指向 #tool，可点区不小于 44px",
+        "label": "Swap faces"
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/pricing/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "一行页标题加冻结导语，贴左内容边，无徽章与图片",
+          "emphasis": "lead"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "一个 Plans 包住全部 PlanCard：Free 共享卡只出现一次，Pro 与 Studio 各一张；月付年付切换",
+                  "source": "plans"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "table",
+                  "variant": "分组比较表，推荐列加淡底；手机重排为带标签行卡",
+                  "source": "compare"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "一行已核实的信任说明，带核查日期与来源链接",
+                  "source": "trust"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "faq",
+          "variant": "账单、取消与退款的单列折叠问答"
+        },
+        {
+          "type": "prose",
+          "variant": "收尾：一行引导加一个回到首页工具的文字链接",
+          "source": "closing"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "一行页标题加冻结导语，贴左内容边",
+          "emphasis": "lead"
+        },
+        {
+          "type": "row",
+          "variant": "左边写什么、右边怎么写",
+          "children": [
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "代码绘制的三格示意：大脸、小脸、侧脸，各带角标框；下方左对齐一行图注"
+                },
+                {
+                  "type": "prose",
+                  "variant": "四类来信各一行，标题在上、说明在下",
+                  "source": "write-about"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "回复时间与处理方式，两三条",
+                  "source": "what-to-expect"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "帮不了的事，标题在上、一句在下",
+                  "source": "cannot-help"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "一行表单说明，贴内容左边",
+                  "source": "form-note",
+                  "emphasis": "quiet"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/consent/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "一行页标题加冻结导语，贴左内容边",
+          "emphasis": "lead"
+        },
+        {
+          "type": "stack",
+          "variant": "一栏到底的阅读文档，段落之间靠留白与标题分组",
+          "children": [
+            {
+              "type": "prose",
+              "source": "rules"
+            },
+            {
+              "type": "prose",
+              "source": "output-labelling"
+            },
+            {
+              "type": "prose",
+              "source": "asking-well"
+            },
+            {
+              "type": "prose",
+              "source": "when-cannot-ask"
+            },
+            {
+              "type": "prose",
+              "source": "closing"
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/privacy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "一行页标题加冻结导语，贴左内容边",
+          "emphasis": "lead"
+        },
+        {
+          "type": "stack",
+          "variant": "一栏到底的阅读文档，段落之间靠留白与标题分组",
+          "children": [
+            {
+              "type": "prose",
+              "source": "what-we-keep"
+            },
+            {
+              "type": "prose",
+              "source": "photos-on-device"
+            },
+            {
+              "type": "prose",
+              "source": "what-the-site-loads"
+            },
+            {
+              "type": "prose",
+              "source": "cloud-note"
+            },
+            {
+              "type": "prose",
+              "source": "your-choices"
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/terms/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "一行页标题加冻结导语，贴左内容边",
+          "emphasis": "lead"
+        },
+        {
+          "type": "stack",
+          "variant": "一栏到底的阅读文档，段落之间靠留白与标题分组",
+          "children": [
+            {
+              "type": "prose",
+              "source": "using-the-site"
+            },
+            {
+              "type": "prose",
+              "source": "your-content"
+            },
+            {
+              "type": "prose",
+              "source": "no-guarantees"
+            },
+            {
+              "type": "prose",
+              "source": "prohibited-use"
+            },
+            {
+              "type": "prose",
+              "source": "paid-plans"
+            },
+            {
+              "type": "prose",
+              "source": "ending-access"
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/refund/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "一行页标题加冻结导语，贴左内容边",
+          "emphasis": "lead"
+        },
+        {
+          "type": "stack",
+          "variant": "一栏到底的阅读文档",
+          "children": [
+            {
+              "type": "prose",
+              "source": "requesting"
+            },
+            {
+              "type": "prose",
+              "source": "what-to-expect"
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/cookies/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "一行页标题加冻结导语，贴左内容边",
+          "emphasis": "lead"
+        },
+        {
+          "type": "stack",
+          "variant": "一栏到底的阅读文档",
+          "children": [
+            {
+              "type": "prose",
+              "source": "control"
+            },
+            {
+              "type": "prose",
+              "source": "related"
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "stack",
+          "variant": "明亮色场上的工具台：H1 一行、白色工作台、状态行",
+          "children": [
+            {
+              "type": "hero",
+              "variant": "只有一行紧凑 H1，贴左内容边，无导语、徽章或图片；冻结导语放在工具下方的 intro 里",
+              "emphasis": "lead"
+            },
+            {
+              "type": "tool",
+              "variant": "一整块有边界的白色工作台横贯内容宽度。输入前：两个并列投放井（Source face photo / Target ph",
+              "capability": "photo-face-swap",
+              "motion": "投放井在照片落下时底色加深、虚线变实线；角标框在检测到人脸时由 opacity 0 与 2px 内缩过渡到原位；换脸过程"
+            },
+            {
+              "type": "toast",
+              "variant": "role=status 活文本，贴工作台底边，不做胶囊；错误转深红",
+              "label": "工作台底边一行状态字：报告载入、找到几张脸、换脸阶段、完成与错误"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "variant": "文件怎么走 / 怎么用",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "本节正文加它自带的四步表格；表格首列是步骤身份，只有表头下一条 2px 墨线",
+                  "source": "privacy-facts"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "steps",
+                  "variant": "三步，普通数字与正文同字号在左窄列，标题在上、一句在下",
+                  "source": "how-it-works"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "variant": "样例 / 需要什么 / 不做什么",
+          "children": [
+            {
+              "type": "group",
+              "span": 4,
+              "children": [
+                {
+                  "type": "gallery",
+                  "variant": "内置样例的两张成人肖像，各带摄影师署名图注；同一对文件也是工具 Try a sample 的输入"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 4,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "三条无框定义行，标题在上、一句在下",
+                  "source": "what-you-need"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 4,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "三条无框定义行，标题在上、一句在下",
+                  "source": "honest-limits",
+                  "emphasis": "quiet"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "table",
+                  "variant": "两列对照表，首列是竞品名；手机重排为带标签行卡，不横向滚动",
+                  "source": "compare"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "stack",
+          "children": [
+            {
+              "type": "prose",
+              "variant": "一行付费通道说明加一个指向 /pricing/ 的文字链接，不给按钮",
+              "source": "paid-lane",
+              "emphasis": "quiet"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "三条限制行，标题在上、一句在下",
+                  "source": "limits"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "faq",
+                  "variant": "单列问上答下折叠，无框无底色，条目间留白一致"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "actions",
+          "variant": "收尾只有一个带下划线的工具动词，href 指向 #tool，可点区不小于 44px",
+          "label": "Swap faces"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
+  "capabilities": [],
+  "toolSpecs": [
+  {
+    "id": "photo-face-swap",
+    "title": "Photo face swap",
+    "jtbd": "Takes two photos (a source face and a target photo), finds face anchors on the device, warps and blends the source face onto the target, and returns a downloadable PNG or JPEG with an edited label — all in the browser with no upload.",
+    "inputs": [
+      {
+        "id": "source",
+        "kind": "file",
+        "label": "Source face photo (the face to copy)",
+        "required": true,
+        "typical": {
+          "kind": "photo",
+          "profile": "a phone or camera JPEG of a single adult face, about 1 to 12 MP",
+          "content": "one adult face, clear and reasonably large"
+        }
+      },
+      {
+        "id": "target",
+        "kind": "file",
+        "label": "Target photo (the face to be replaced)",
+        "required": true,
+        "typical": {
+          "kind": "photo",
+          "profile": "a phone or camera JPEG of a single adult face, about 1 to 12 MP",
+          "content": "one adult face, clear and reasonably large"
+        }
+      },
+      {
+        "id": "output-format",
+        "kind": "select",
+        "label": "Output format",
+        "options": [
+          {
+            "value": "png",
+            "label": "PNG"
+          },
+          {
+            "value": "jpeg",
+            "label": "JPEG"
+          }
+        ]
+      }
+    ],
+    "output": {
+      "label": "The swapped photo",
+      "description": "The target photo with the source face blended in, shown in the workbench with a draggable before/after seam, an Edited tag, the Output format select and a Download edited photo button. The result regi"
+    },
+    "acceptance": [
+      {
+        "id": "sample-pair",
+        "given": {
+          "output-format": "png"
+        },
+        "expect": [],
+        "actions": [
+          {
+            "do": "click",
+            "target": "Try a sample"
+          },
+          {
+            "do": "click",
+            "target": "@primary"
+          },
+          {
+            "do": "wait-for",
+            "target": "[data-tool-output]",
+            "attr": "data-state",
+            "value": "done",
+            "timeoutMs": 8000
+          },
+          {
+            "do": "assert-text",
+            "target": "[data-tool-output]",
+            "contains": "Edited"
+          },
+          {
+            "do": "download",
+            "target": "Download edited photo",
+            "type": "png"
+          }
+        ]
+      },
+      {
+        "id": "manual-frames",
+        "given": {
+          "output-format": "png"
+        },
+        "expect": [],
+        "actions": [
+          {
+            "do": "upload",
+            "target": "source",
+            "fixture": "image-png"
+          },
+          {
+            "do": "upload",
+            "target": "target",
+            "fixture": "image-png"
+          },
+          {
+            "do": "click",
+            "target": "[data-manual-frames]"
+          },
+          {
+            "do": "click",
+            "target": "@primary"
+          },
+          {
+            "do": "wait-for",
+            "target": "[data-tool-output]",
+            "attr": "data-state",
+            "value": "done",
+            "timeoutMs": 8000
+          },
+          {
+            "do": "assert-text",
+            "target": "[data-tool-output]",
+            "contains": "Edited"
+          },
+          {
+            "do": "download",
+            "target": "Download edited photo",
+            "type": "png"
+          }
+        ]
+      },
+      {
+        "id": "jpeg-output",
+        "given": {
+          "output-format": "jpeg"
+        },
+        "expect": [],
+        "actions": [
+          {
+            "do": "click",
+            "target": "Try a sample"
+          },
+          {
+            "do": "click",
+            "target": "@primary"
+          },
+          {
+            "do": "wait-for",
+            "target": "[data-tool-output]",
+            "attr": "data-state",
+            "value": "done",
+            "timeoutMs": 8000
+          },
+          {
+            "do": "download",
+            "target": "Download edited photo",
+            "type": "jpg"
+          }
+        ]
+      },
+      {
+        "id": "no-face-found",
+        "given": {
+          "output-format": "png"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "No face found"
+          }
+        ],
+        "actions": [
+          {
+            "do": "upload",
+            "target": "source",
+            "fixture": "image-png"
+          },
+          {
+            "do": "upload",
+            "target": "target",
+            "fixture": "image-png"
+          },
+          {
+            "do": "click",
+            "target": "@primary"
+          },
+          {
+            "do": "assert-text",
+            "target": "[data-tool-status]",
+            "contains": "No face found"
+          }
+        ],
+        "expectedState": "error"
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "The page loads its face-landmark library and weights from this site's own origin. Nothing about the photos, the landmarks or the result is uploaded, stored or measured."
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Takes two photos (a source face and a target photo), finds face anchors on the device, warps and blends the source face onto the target, and returns a downloadable PNG or JPEG with an edited label — all in the browser with no upload."],"requiresAuth":true,"requiresBilling":false},
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in"]},
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "ae7cd5a41967f54c9a3cb15bf624a4e505cb8f254a3a7d2a3be289b913b4e5c8",
+  "assetPlan": [
+  {
+    "path": "/images/slots/home-hero.png",
+    "subject": "",
+    "purpose": "",
+    "alt": "Diagram of three steps: two photos each with a face frame, one photo with anchor points marked on the face, and one finished photo split by a before and after seam",
+    "source": "https://images.pexels.com/photos/17842139/pexels-photo-17842139.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/portrait-of-a-woman-with-leaves-on-face-17842139/",
+    "license": "pexels-license",
+    "attribution": "Antonio Conte via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "how-it-works",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "",
+    "caption": "Two photos in, anchors matched on the face, one edited photo out."
+  },
+  {
+    "path": "/images/slots/contact-hero.png",
+    "subject": "",
+    "purpose": "",
+    "alt": "Three drawn photo frames: a large front-facing head, a small head, and a head turned to one side, each inside a crop-mark frame",
+    "source": "https://images.pexels.com/photos/7430701/pexels-photo-7430701.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/card-on-top-of-red-envelopes-7430701/",
+    "license": "pexels-license",
+    "attribution": "alleksana via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/contact/",
+    "sectionId": "write-about",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "",
+    "caption": "Face size and turn: the two things to describe when a swap looks wrong."
+  },
+  {
+    "path": "/images/sample-source.jpg",
+    "subject": "",
+    "purpose": "",
+    "alt": "Portrait photo of an adult with a clear, front-facing face",
+    "source": "https://images.pexels.com/photos/5891868/pexels-photo-5891868.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/portrait-of-a-woman-with-blue-eyes-and-black-hair-5891868/",
+    "license": "pexels-license",
+    "attribution": "Alexander Zvir via Pexels",
+    "kind": "decorative",
+    "role": "gallery-media",
+    "route": "/",
+    "sectionId": null,
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "",
+    "caption": "The built-in sample source face: one clear adult face, large in the frame."
+  },
+  {
+    "path": "/images/sample-target.jpg",
+    "subject": "",
+    "purpose": "",
+    "alt": "Portrait photo of an adult with a clear, front-facing face",
+    "source": "https://images.pexels.com/photos/13357909/pexels-photo-13357909.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/grayscale-photo-of-a-man-smiling-13357909/",
+    "license": "pexels-license",
+    "attribution": "Alexander Krivitskiy via Pexels",
+    "kind": "decorative",
+    "role": "gallery-media",
+    "route": "/",
+    "sectionId": null,
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "",
+    "caption": "The built-in sample target photo: the face that gets replaced."
+  },
+  {
+    "path": "/images/entities/compare-signup.svg",
+    "subject": "Sign-up needed",
+    "purpose": "",
+    "alt": "Sign-up needed",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "compare-signup",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/compare-upload.svg",
+    "subject": "Photo uploaded to a server",
+    "purpose": "",
+    "alt": "Photo uploaded to a server",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "compare-upload",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/compare-watermark.svg",
+    "subject": "Watermark on the result",
+    "purpose": "",
+    "alt": "Watermark on the result",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "compare-watermark",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/compare-uses.svg",
+    "subject": "Uses per day",
+    "purpose": "",
+    "alt": "Uses per day",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "compare-uses",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/privacy-keep-photos.svg",
+    "subject": "Nothing from your photos",
+    "purpose": "",
+    "alt": "Nothing from your photos",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "privacy-keep-photos",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/privacy-keep-swaps.svg",
+    "subject": "Nothing from your swaps",
+    "purpose": "",
+    "alt": "Nothing from your swaps",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "privacy-keep-swaps",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/privacy-keep-message.svg",
+    "subject": "Your message, if you write in",
+    "purpose": "",
+    "alt": "Your message, if you write in",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "privacy-keep-message",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/privacy-keep-email.svg",
+    "subject": "Your email, if you sign in to buy",
+    "purpose": "",
+    "alt": "Your email, if you sign in to buy",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "privacy-keep-email",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/plan-diff-cloudswaps.svg",
+    "subject": "Cloud swaps a month",
+    "purpose": "",
+    "alt": "Cloud swaps a month",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "plan-diff-cloudswaps",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/plan-diff-where.svg",
+    "subject": "Where the work runs",
+    "purpose": "",
+    "alt": "Where the work runs",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "plan-diff-where",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/plan-diff-signup.svg",
+    "subject": "Sign-up",
+    "purpose": "",
+    "alt": "Sign-up",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "plan-diff-signup",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--background:#C6E544;--surface:#FFFFFF;--surface-alt:#F2F6E0;--text:#11170A;--accent:#123B24;--on-accent:#FFFFFF;--secondary:#9E1B16;--line:#123B24;--radius:16px;--radius-control:10px;--font-display:'Big Shoulders Display','Arial Narrow',system-ui,sans-serif;--font-body:'Onest',system-ui,-apple-system,'Segoe UI',sans-serif;}html{background:var(--background);color:var(--text);font-family:var(--font-body);}body{background:var(--background);color:var(--text);font-family:var(--font-body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;}h1,h2,h3{font-family:var(--font-display);font-weight:700;letter-spacing:-0.01em;color:var(--text);}p{text-wrap:pretty;}h1,h2{text-wrap:balance;}a{color:var(--accent);text-underline-offset:3px;}a:hover{color:var(--text);}:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}.ss-header{background:var(--background);color:var(--text);}.ss-hero{background:var(--background);}.ss-hero h1{font-family:var(--font-display);font-weight:700;}.ss-hero-intro{color:var(--text);}.ss-tool{background:var(--surface);color:var(--text);border-radius:var(--radius);}.ss-tool-part{background:var(--surface);}.ss-drop{background:var(--surface-alt);border:2px dashed var(--line);border-radius:var(--radius-control);color:var(--text);}.ss-drop:hover{background:#E8F0C8;}.ss-drop.is-dragover{background:#E8F0C8;border-style:solid;}.ss-drop:focus-within{outline:3px solid var(--accent);outline-offset:2px;}button.ss-primary{background:var(--accent);color:var(--on-accent);border-radius:var(--radius-control);border:2px solid var(--accent);font-family:var(--font-body);font-weight:600;}button.ss-primary:hover{background:#0B2A19;border-color:#0B2A19;}button.ss-primary:active{background:#071C11;border-color:#071C11;transform:translateY(1px);}button.ss-primary[aria-disabled='true']{background:#8FA79A;border-color:#8FA79A;color:#F4F7F5;cursor:not-allowed;}button.ss-secondary{background:var(--surface);color:var(--text);border:2px solid var(--line);border-radius:var(--radius-control);}button.ss-secondary:hover{background:var(--surface-alt);}button.ss-secondary:active{background:#E8F0C8;}button.ss-secondary:disabled{color:#6B7263;border-color:#A9B0A0;cursor:not-allowed;}select,input[type='text'],input[type='email'],input[type='search'],textarea{background:var(--surface);color:var(--text);border:2px solid var(--line);border-radius:var(--radius-control);font-family:var(--font-body);}select:hover,input:hover,textarea:hover{border-color:var(--accent);}select:disabled,input:disabled,textarea:disabled{background:#EFF1E8;color:#6B7263;border-color:#A9B0A0;}input[type='checkbox'],input[type='radio'],input[type='range']{accent-color:var(--accent);}.ss-tool-more summary{color:var(--accent);}.ss-tool-more summary:hover{color:var(--text);}.fs-status{color:var(--text);}.fs-status[data-tone='error']{color:var(--secondary);}.fs-crop{position:relative;color:var(--accent);}.fs-crop-tick{position:absolute;width:18px;height:18px;border:3px solid var(--accent);}table{border-collapse:collapse;color:var(--text);}th,td{border-bottom:2px solid var(--line);}th{font-family:var(--font-body);font-weight:600;}td[data-role='identity']{font-weight:600;}.fs-tag{background:var(--secondary);color:#FFFFFF;border-radius:6px;font-weight:600;}.fs-media{background:var(--surface);border-radius:var(--radius);}.fs-media figcaption{color:var(--text);font-size:14px;}@media (prefers-reduced-motion: reduce){*{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;scroll-behavior:auto !important;}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+  "executableCapabilityIds": [
+    "photo-face-swap"
+  ],
+  "authE2E": false,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Onest:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;700&display=swap"],
+  "ogImage": "/images/slots/home-hero.png",
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+  {
+    "title": "Tool",
+    "links": [
+      {
+        "label": "Face swap",
+        "href": "/"
+      },
+      {
+        "label": "Pricing",
+        "href": "/pricing/"
+      }
+    ]
+  },
+  {
+    "title": "Trust",
+    "links": [
+      {
+        "label": "Consent rules",
+        "href": "/consent/"
+      },
+      {
+        "label": "Privacy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms",
+        "href": "/terms/"
+      },
+      {
+        "label": "Refunds and cancellation",
+        "href": "/refund/"
+      },
+      {
+        "label": "Cookies",
+        "href": "/cookies/"
+      }
+    ]
+  },
+  {
+    "title": "Contact",
+    "links": [
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      }
+    ]
+  }
+],
+  "footerNote": "Face Swap is an independent tool run by its owner and is not affiliated with any other face swap service or AI provider. Free swaps run on your own device and that file is never uploaded; Pro and Studio send the photos you choose to this site's server for a cloud swap."
+}

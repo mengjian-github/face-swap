@@ -1,0 +1,49 @@
+{
+  "title": "Refunds and Cancellation | Face Swap",
+  "description": "Cancel a Face Swap plan anytime from your account, keep access to the end of the paid period, and reach us through the contact form for billing questions.",
+  "h1": "Refunds and cancellation",
+  "heroText": "Plans are month to month or yearly, and you can cancel either one anytime from your account. Cancelling stops the next charge; you keep the plan until the end of the period you already paid for.",
+  "ctas": [
+    {
+      "label": "Contact us",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "requesting",
+      "title": "Asking for a refund",
+      "body": "We treat a billing problem as ours to fix, not yours to prove. Write through the contact form and include three things.",
+      "steps": [
+        {
+          "title": "Say who paid",
+          "body": "The email address on the account and the name of the plan, monthly or yearly."
+        },
+        {
+          "title": "Say what charged",
+          "body": "The date and the amount of the charge as it appears on your statement."
+        },
+        {
+          "title": "Say what went wrong",
+          "body": "A result you could not use, a double charge, or a plan bought by mistake. One line is enough."
+        }
+      ]
+    },
+    {
+      "id": "what-to-expect",
+      "title": "What we do next",
+      "body": "We reply and, where a charge was wrong, refund it to the original payment method. A plan used as intended for its full period is not refundable on its own, because the cloud processing already ran. Genuine billing errors are always fixed regardless."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refunds and cancellation",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Face Swap"
+    },
+    "url": "https://face-swap.net/refund/"
+  }
+}
