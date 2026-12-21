@@ -225,6 +225,7 @@ export function FaceSwapTool({ label, strings }: { label: string; strings: UiStr
     <ToolFrame
       id="tool"
       label={label}
+      capability="photo-face-swap"
       input={wells}
       result={resultPart}
       state={busy ? "working" : phase === "done" ? "success" : phase === "error" ? "error" : "idle"}
