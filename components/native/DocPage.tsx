@@ -31,7 +31,10 @@ export default function DocPage({ content, config, bandOn }: DocProps) {
 
   return (
     <>
-      <SiteHeader config={config} current={content.schema?.url ?? undefined} />
+      <SiteHeader
+        config={config}
+        currentPath={typeof content.schema?.url === "string" ? content.schema.url : undefined}
+      />
       <main id="main" className="ss-page">
         <header className="ss-doc-head container">
           <h1>{content.h1}</h1>

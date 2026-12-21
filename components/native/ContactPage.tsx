@@ -29,7 +29,7 @@ export default function ContactPage({
 
   return (
     <>
-      <SiteHeader site={config} current="/contact/" />
+      <SiteHeader config={config} currentPath="/contact/" />
       <main id="main" className="ss-page">
         <header className="ss-doc-head container">
           <h1>{content.h1}</h1>
@@ -91,7 +91,7 @@ export default function ContactPage({
           }
         />
       </main>
-      <SiteFooter site={config} />
+      <SiteFooter config={config} />
     </>
   );
 }

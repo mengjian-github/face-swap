@@ -13,7 +13,7 @@ export default function HomePage({ content, config }: HomePageProps) {
   const faq = content.faq ?? [];
   return (
     <>
-      <SiteHeader config={config} current="/" />
+      <SiteHeader config={config} currentPath="/" />
       <main id="main">
         <HeroTool id="face-swap" title={content.h1} intro={content.heroText}>
           <FaceSwapTool label={content.h1} strings={strings} />

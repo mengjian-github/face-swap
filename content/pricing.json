@@ -13,7 +13,7 @@
       "label": "Get Pro",
       "href": "/pricing/",
       "primary": false,
-      "action": "checkout",
+      "action": "wait-offer",
       "product": "pro",
       "provider": "stripe"
     },
@@ -21,7 +21,7 @@
       "label": "Get Pro yearly",
       "href": "/pricing/",
       "primary": false,
-      "action": "checkout",
+      "action": "wait-offer",
       "product": "pro-yearly",
       "provider": "stripe"
     },
@@ -29,7 +29,7 @@
       "label": "Get Studio",
       "href": "/pricing/",
       "primary": false,
-      "action": "checkout",
+      "action": "wait-offer",
       "product": "studio",
       "provider": "stripe"
     },
@@ -37,7 +37,7 @@
       "label": "Get Studio yearly",
       "href": "/pricing/",
       "primary": false,
-      "action": "checkout",
+      "action": "wait-offer",
       "product": "studio-yearly",
       "provider": "stripe"
     }
