@@ -1,0 +1,197 @@
+{
+  "title": "Privacy Policy — Your Photos Never Leave | Face Swap",
+  "description": "The Face Swap privacy policy: photos and face data stay on your device during a free swap, nothing is uploaded or stored, and the site keeps no media or telemetry.",
+  "h1": "Privacy Policy — Your Photos Never Leave",
+  "heroText": "The short version: your photos do not leave your device. The free face swap runs entirely in your browser, the site stores no photo, no face data and no copy of the result, and there is no tracking of what you swap. This page says what the site does hold and why.",
+  "ctas": [
+    {
+      "label": "Read the consent policy",
+      "href": "/consent/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-we-keep",
+      "title": "What the site holds",
+      "body": "A short list, because the list is short.",
+      "table": {
+        "caption": "Data the site stores and why",
+        "columns": [
+          "What",
+          "Why",
+          "How long"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Nothing from your photos",
+              "Photos and face data are read in your browser and never sent to the site.",
+              "Not held"
+            ],
+            "status": "working",
+            "recordKey": "privacy-keep-photos",
+            "evidenceRefs": [
+              "ev_148"
+            ],
+            "observedAt": "2026-12-21",
+            "sourceUrl": "https://face-swap.net/privacy/"
+          },
+          {
+            "cells": [
+              "Nothing from your swaps",
+              "No count, no log, no record of what you made or when.",
+              "Not held"
+            ],
+            "status": "working",
+            "recordKey": "privacy-keep-swaps",
+            "evidenceRefs": [
+              "ev_148"
+            ],
+            "observedAt": "2026-12-21",
+            "sourceUrl": "https://face-swap.net/privacy/"
+          },
+          {
+            "cells": [
+              "Your message, if you write in",
+              "Only what you send through the contact form, kept to answer you.",
+              "Until answered, then deleted"
+            ],
+            "status": "working",
+            "recordKey": "privacy-keep-message",
+            "evidenceRefs": [
+              "ev_148"
+            ],
+            "observedAt": "2026-12-21",
+            "sourceUrl": "https://face-swap.net/contact/"
+          },
+          {
+            "cells": [
+              "Your email, if you sign in to buy",
+              "Only for the account and the plan you paid for.",
+              "While the account is open"
+            ],
+            "status": "working",
+            "recordKey": "privacy-keep-email",
+            "evidenceRefs": [
+              "ev_148"
+            ],
+            "observedAt": "2026-12-21",
+            "sourceUrl": "https://face-swap.net/pricing/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-21"
+      }
+    },
+    {
+      "id": "photos-on-device",
+      "title": "Where a free swap runs",
+      "body": "The free swap is made on your own device. The photos you pick are opened by your browser, the face is aligned and blended there, and the result is offered as a download. No part of this path sends a file to the site.",
+      "items": [
+        {
+          "title": "No upload",
+          "body": "The photos you choose are read locally. They never travel to a server, so there is nothing for the site to store or leak."
+        },
+        {
+          "title": "No storage of face data",
+          "body": "Face anchors are found on your device and used for the blend. They are not saved, sent or kept after the swap."
+        },
+        {
+          "title": "No telemetry of media",
+          "body": "The site collects no record of which photos you swapped, when you swapped them, or what the result looked like."
+        }
+      ]
+    },
+    {
+      "id": "what-the-site-loads",
+      "title": "What the site does load",
+      "body": "The pages themselves are ordinary web assets: code, fonts and the illustrations you see. Loading them tells the host that a page was requested, the way every website does.",
+      "items": [
+        {
+          "title": "Page assets",
+          "body": "The code and images that make the page work, served by the site's host."
+        },
+        {
+          "title": "Standard server logs",
+          "body": "The host keeps its usual request logs for running and securing the service. No photo data is in them."
+        }
+      ]
+    },
+    {
+      "id": "cloud-note",
+      "title": "The cloud swap is different",
+      "body": "If you ever buy the cloud swap, that one runs on the site's server, so your input travels there for processing. The free path never does.",
+      "items": [
+        {
+          "title": "What the cloud swap sends",
+          "body": "The two photos you give it, for the time it takes to make the result."
+        },
+        {
+          "title": "What the free path sends",
+          "body": "Nothing. The free swap is made on your device and the file stays there."
+        }
+      ]
+    },
+    {
+      "id": "your-choices",
+      "title": "Your choices",
+      "body": "You are in control of your files at every step.",
+      "items": [
+        {
+          "title": "Nothing to delete",
+          "body": "Since no photo or result is stored, there is nothing for the site to remove on request."
+        },
+        {
+          "title": "Close the page to finish",
+          "body": "Closing the browser tab ends the session. The tool keeps nothing behind it."
+        },
+        {
+          "title": "Write in with a question",
+          "body": "Use the [contact page](/contact/) to ask what the site holds about you. The answer will be a short list."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does Face Swap store my photos?",
+      "answer": "No. The free swap runs in your browser and the site keeps no copy of any photo, face landmark or result. Nothing from your images is sent to the site."
+    },
+    {
+      "question": "Is there any tracking on this site?",
+      "answer": "There are no advertising or tracking cookies and no analytics on your media. The host keeps ordinary request logs for running the service, which contain no photo data."
+    },
+    {
+      "question": "What happens to messages I send through the contact form?",
+      "answer": "They are kept only long enough to answer you, then deleted. The form asks for a subject, your email and your message, and nothing else."
+    },
+    {
+      "question": "Do I get cookies?",
+      "answer": "No advertising or tracking cookies are set. Any cookie the site does use is for making the page work, and you can clear it in your browser at any time."
+    },
+    {
+      "question": "What if I want my data removed?",
+      "answer": "Write through the [contact page](/contact/) and say what you believe the site holds. For a free swap there is nothing stored, so the answer is usually a confirmation that no record exists."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": "https://face-swap.net/privacy/#webpage",
+    "url": "https://face-swap.net/privacy/",
+    "name": "Privacy Policy — Your Photos Never Leave | Face Swap",
+    "description": "The Face Swap privacy policy: photos and face data stay on your device during a free swap, nothing is uploaded or stored, and the site keeps no media or telemetry.",
+    "isPartOf": {
+      "@id": "https://face-swap.net/#webpage"
+    },
+    "publisher": {
+      "@id": "https://face-swap.net/#website"
+    }
+  },
+  "hero": {
+    "src": "/images/slots/privacy-hero.png",
+    "alt": "A padlock over a photo, symbolising a photo that stays on the device",
+    "credit": "Illustration by Face Swap",
+    "sourceUrl": "https://face-swap.net/"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "title": "Cookie Policy | Face Swap",
+  "description": "Face Swap sets no advertising or profiling cookies. What the site stores, when a payment session needs a cookie, and how to control cookies in your browser.",
+  "h1": "Cookies",
+  "heroText": "The free face swap online tool needs no account and keeps no record of your photos, so it sets no cookie to run. Cookies appear only where the site must remember something: keeping a payment session open when you buy a plan, and keeping you signed in if you take one. We set no advertising or profiling cookies.",
+  "ctas": [
+    {
+      "label": "Read the privacy policy",
+      "href": "/privacy/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "control",
+      "title": "Controlling cookies",
+      "body": "You can clear or block cookies in your browser at any time, and the device tool keeps working without them. For plain guidance on cookies and similar technologies, see the [UK Information Commissioner's Office guide](https://ico.org.uk/organisations/cookies-and-similar-technologies/). In the EU, the [ePrivacy Directive](http://data.europa.eu/eli/dir/2002/58/oj) is the rule that requires consent for non-essential cookies."
+    },
+    {
+      "id": "related",
+      "title": "Related pages",
+      "body": "What the site stores beyond cookies is described in the [privacy policy](/privacy/). Questions about anything on this page go through the [contact form](/contact/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Face Swap"
+    },
+    "url": "https://face-swap.net/cookies/"
+  }
+}
