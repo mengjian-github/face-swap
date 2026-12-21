@@ -196,6 +196,7 @@ export type SiteConfig = {
   brandLogo?: string | null;
   assetPlan?: AssetPlanEntry[];
   footerGroups?: { title: string; links: { label: string; href: string }[] }[];
+  /** @deprecated This site launches free first; the footer carries no plan note. */
   footerNote?: string | null;
   /** The site's own domain mailbox (hello@domain), set at build once it is live; null before launch. */
   contactEmail?: string | null;

@@ -10,32 +10,81 @@
 // `uiStringsFor(language)` to its "use client" tool as a prop; the tool
 // renders `t.someKey`. This module imports nothing, so a client component
 // that does import it ships only these strings, never lib/site-config.json.
-// A new language is then a data change: add its entry below and its pages
-// under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
 
 /** Every string the site's code uses, in the primary language. */
-const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
-} satisfies Record<string, string>;
+const primary: Record<string, string> = {
+  // The face swap tool.
+  toolLabel: "Photo face swap tool",
+  sourceTitle: "Source face",
+  sourceHint: "The photo with the face you want to use",
+  targetTitle: "Target photo",
+  targetHint: "The photo where the face goes",
+  sourceLabel: "Source face photo",
+  targetLabel: "Target photo",
+  chooseFile: "Choose file",
+  dropOr: "or drop a photo here",
+  trySample: "Try a sample",
+  needSource: "Add the source face photo",
+  needTarget: "Add the target photo",
+  primaryNotReady: "Add both photos",
+  primaryReady: "Swap faces",
+  primaryWorking: "Swapping faces…",
+  statusIdle: "Two photos, one click. Nothing is uploaded — the swap runs on your device.",
+  statusReading: "Opening your photo…",
+  statusLoadingModels: "Loading the face model…",
+  statusWorking: "Warping and blending…",
+  statusDone: "Edited photo ready to download.",
+  statusNoFace: "No face found",
+  statusNoFaceDetail: "No face found. Try a photo where the face is clearer and facing the camera, or set the frames manually.",
+  statusBadFile: "That file is not an image we can read. Try a JPG, PNG or WebP photo.",
+  statusError: "The swap could not finish. Your photos are still here — press Swap faces to try again.",
+  sourcePreviewAlt: "Your source face photo",
+  targetPreviewAlt: "Your target photo",
+  resultAlt: "Your edited photo, with the source face swapped in",
+  editedTag: "Edited",
+  compareLabel: "Compare with the original",
+  download: "Download edited photo",
+  formatLabel: "Output format",
+  moreOptions: "More options",
+  manualToggle: "Set frames manually",
+  manualHint: "Point at the face on the target photo: the two eyes and the nose tip, as percentages of the photo.",
+  leftEyeLabel: "Left eye (x, y)",
+  rightEyeLabel: "Right eye (x, y)",
+  noseLabel: "Nose tip (x, y)",
+  sampleSourceAlt: "Built-in sample photo: a portrait whose face is used as the source",
+  sampleTargetAlt: "Built-in sample photo: the portrait the face is swapped into",
+  sampleSourceCaption: "The built-in sample source photo: the face to take.",
+  sampleTargetCaption: "The built-in sample target photo: the face that gets replaced.",
+  // Header and footer chrome.
+  home: "Home",
+  skipToContent: "Skip to the face swap tool",
+  openMenu: "Open menu",
+  closeMenu: "Close menu",
+  // Contact form.
+  contactName: "Your name",
+  contactEmail: "Your email",
+  contactMessage: "Your message",
+  contactSend: "Send message",
+  contactSending: "Sending…",
+  contactOk: "Message sent. We reply to the email you gave.",
+  contactError: "The message could not be sent. Please try again.",
+  contactFieldRequired: "Please fill in your email and your message.",
+  contactFieldInvalid: "Please give a valid email address.",
+};
 
-export type UiStringKey = keyof typeof primary;
-export type UiStrings = Record<UiStringKey, string>;
+export type UiStrings = Record<string, string>;
 
 /** Each secondary language, keyed by its locale code ("es", "pt"). Written
  * for that market, not translated word for word: its examples, units and
  * genres are the ones its visitors know. A key left out shows the primary
  * text, which QA reports on that locale's pages. */
-const translations: Record<string, Partial<UiStrings>> = {
-};
+const translations: Record<string, Record<string, string>> = {};
 
 /** The strings of one language, the primary text filling any key it lacks. */
 export function uiStringsFor(language: string): UiStrings {
   const code = (language || "").trim().toLowerCase();
   const own = translations[code] ?? translations[code.split("-")[0]] ?? {};
-  return { ...primary, ...own } as UiStrings;
+  return { ...primary, ...own };
 }
 
 /** Fill "{name}" slots: formatMessage(t.toolErrorTooLarge, { limit: "50 MB" }). */

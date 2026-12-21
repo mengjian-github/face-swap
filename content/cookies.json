@@ -1,35 +1,25 @@
 {
-  "title": "Cookie Policy | Face Swap",
-  "description": "Face Swap sets no advertising or profiling cookies. What the site stores, when a payment session needs a cookie, and how to control cookies in your browser.",
-  "h1": "Cookies",
-  "heroText": "The free face swap online tool needs no account and keeps no record of your photos, so it sets no cookie to run. Cookies appear only where the site must remember something: keeping a payment session open when you buy a plan, and keeping you signed in if you take one. We set no advertising or profiling cookies.",
-  "ctas": [
-    {
-      "label": "Read the privacy policy",
-      "href": "/privacy/",
-      "primary": true
-    }
-  ],
+  "title": "Cookie Policy — Face Swap",
+  "description": "Cookie Policy for Face Swap: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for Face Swap. Practices change only after this page is updated.",
+  "ctas": [],
   "sections": [
     {
-      "id": "control",
-      "title": "Controlling cookies",
-      "body": "You can clear or block cookies in your browser at any time, and the device tool keeps working without them. For plain guidance on cookies and similar technologies, see the [UK Information Commissioner's Office guide](https://ico.org.uk/organisations/cookies-and-similar-technologies/). In the EU, the [ePrivacy Directive](http://data.europa.eu/eli/dir/2002/58/oj) is the rule that requires consent for non-essential cookies."
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "related",
-      "title": "Related pages",
-      "body": "What the site stores beyond cookies is described in the [privacy policy](/privacy/). Questions about anything on this page go through the [contact form](/contact/)."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Cookie Policy",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Face Swap"
-    },
-    "url": "https://face-swap.net/cookies/"
+    "dateModified": "2026-12-21"
   }
 }
