@@ -167,7 +167,7 @@ export function FaceSwapTool({ label, strings }: { label: string; strings: UiStr
   const wells = (
     <>
       <div {...dragProps("source")}>
-        <Dropzone over={over === "source"} file={<input ref={sourceInput} type="file" accept={ACCEPT} aria-label={strings.sourceLabel} onChange={onInput("source")} />} choose={strings.chooseFile}>
+        <Dropzone over={over === "source"} file={<input ref={sourceInput} type="file" accept={ACCEPT} data-tool-input="source" aria-label={strings.sourceLabel} onChange={onInput("source")} />} choose={strings.chooseFile}>
           {source ? (
             /* eslint-disable-next-line @next/next/no-img-element */
             <img src={source.url} alt={strings.sourcePreviewAlt} className="fs-well-photo" />
@@ -182,7 +182,7 @@ export function FaceSwapTool({ label, strings }: { label: string; strings: UiStr
         </Dropzone>
       </div>
       <div {...dragProps("target")}>
-        <Dropzone over={over === "target"} file={<input ref={targetInput} type="file" accept={ACCEPT} aria-label={strings.targetLabel} onChange={onInput("target")} />} choose={strings.chooseFile}>
+        <Dropzone over={over === "target"} file={<input ref={targetInput} type="file" accept={ACCEPT} data-tool-input="target" aria-label={strings.targetLabel} onChange={onInput("target")} />} choose={strings.chooseFile}>
           {target ? (
             /* eslint-disable-next-line @next/next/no-img-element */
             <img src={target.url} alt={strings.targetPreviewAlt} className="fs-well-photo" />
@@ -261,6 +261,7 @@ export function FaceSwapTool({ label, strings }: { label: string; strings: UiStr
       <div className="ss-action fs-run">
         <PrimaryAction
           hint={missing}
+          data-jtbd-action="swap-face"
           aria-disabled={notReady ? "true" : undefined}
           aria-busy={busy ? "true" : undefined}
           data-manual-frames={manual ? "" : undefined}
