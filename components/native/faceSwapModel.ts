@@ -1,31 +1,10 @@
 // The face engine: face-api.js's Tiny Face Detector + 68-point landmarks, with
-// the weights we serve from /models/faceapi read through the site's own loader.
+// the weights the site's loader serves from /models/faceapi (CDN fallback).
 // Models are downloaded lazily, once, on the first swap (the first paint of the
 // page carries nothing), so `ensureModels()` is safe to call from any handler.
-import { nets, TinyFaceDetectorOptions } from "face-api.js";
-
-let loaded = false;
-let loading: Promise<void> | null = null;
-
-/** Load the detector and the landmark network once, from this site's public models. */
-export function ensureModels(): Promise<void> {
-  if (loaded) return Promise.resolve();
-  if (!loading) {
-    const url = "/models/faceapi/";
-    loading = Promise.all([
-      nets.tinyFaceDetector.loadFromUri(url),
-      nets.faceLandmark68Net.loadFromUri(url),
-    ])
-      .then(() => {
-        loaded = true;
-      })
-      .catch((error) => {
-        loading = null;
-        throw error;
-      });
-  }
-  return loading;
-}
+import { TinyFaceDetectorOptions, nets } from "face-api.js";
+import { ensureModels } from "@/lib/faceapi-load";
+export { ensureModels };
 
 export type AnchorSet = {
   /** The two inner eye centres and the nose tip, in pixel space. */
@@ -38,12 +17,18 @@ export type AnchorSet = {
 
 async function findFace(canvas: HTMLCanvasElement): Promise<AnchorSet | null> {
   await ensureModels();
-  const options = new TinyFaceDetectorOptions({ inputSize: 512, scoreThreshold: 0.4 });
-  const detections = await nets.tinyFaceDetector.detect(canvas, options);
-  if (!detections.length) return null;
-  const detection = detections[0];
-  const detected = await nets.faceLandmark68Net.detectLandmarks(canvas, options);
-  const landmarksList = Array.isArray(detected) ? detected[0] : detected;
+  // A stricter pass first; a looser, smaller pass picks up portraits the strict
+  // one misses. Only a miss on BOTH counts as "no face".
+  for (const options of [
+    new TinyFaceDetectorOptions({ inputSize: 512, scoreThreshold: 0.4 }),
+    new TinyFaceDetectorOptions({ inputSize: 416, scoreThreshold: 0.3 }),
+  ]) {
+    const detections = await nets.tinyFaceDetector.detect(canvas, options);
+    if (!detections.length) continue;
+    const detection = detections[0];
+    const detected = await nets.faceLandmark68Net.detectLandmarks(canvas, options);
+    const landmarksList = Array.isArray(detected) ? detected[0] : detected;
+    if (!landmarksList) continue;
   const eye = (positions: Array<{ x: number; y: number }>) => {
     let x = 0;
     let y = 0;
@@ -55,7 +40,9 @@ async function findFace(canvas: HTMLCanvasElement): Promise<AnchorSet | null> {
   };
   const leftEye = eye(landmarksList.getLeftEye() as any);
   const rightEye = eye(landmarksList.getRightEye() as any);
-  const nose = landmarksList.getNose()[3] as unknown as [number, number];
+  // getNose() returns Point objects ({x, y}), not tuples — read the fields.
+  const nosePoint = landmarksList.getNose()[3];
+  const nose: [number, number] = [nosePoint.x, nosePoint.y];
   const box = detection.box;
   const full: Array<[number, number]> = landmarksList.positions.map((p: { x: number; y: number }) => [p.x, p.y]);
   return {
@@ -63,6 +50,8 @@ async function findFace(canvas: HTMLCanvasElement): Promise<AnchorSet | null> {
     box: { x: box.x, y: box.y, width: box.width, height: box.height },
     full,
   };
+  }
+  return null;
 }
 
 /**
@@ -120,8 +109,13 @@ export async function swapFaces(
     a.reduce((sum, point, index) => sum + point[0] * b[index][0] + point[1] * b[index][1], 0);
   const lenSq = (a: number[][]) => dot(a, a);
   const scale = Math.sqrt(lenSq(tr) / Math.max(lenSq(sr), 1e-6));
+  // Least-squares similarity rotation from the centered anchor vectors:
+  // angle = atan2(Σ(sx·ty − sy·tx), Σ(sx·tx + sy·ty)).
   const angle =
-    Math.atan2(dot(sr, tr.map(([x, y]) => [-y, x])), dot(sr, tr)) * (lenSq(sr) > 0 ? 1 : 0);
+    Math.atan2(
+      sr.reduce((sum, [sx, sy], i) => sum + sx * tr[i][1] - sy * tr[i][0], 0),
+      dot(sr, tr)
+    );
   const cos = Math.cos(angle) * scale;
   const sin = Math.sin(angle) * scale;
 
@@ -184,15 +178,23 @@ export async function swapFaces(
   }
   shiftCtx.putImageData(shiftData, 0, 0);
 
+  // Blend the colour-shifted face through the feathered mask on an offscreen
+  // layer, then lay that masked layer over the target — never the raw mask.
+  const layer = document.createElement("canvas");
+  layer.width = targetCanvas.width;
+  layer.height = targetCanvas.height;
+  const layerCtx = layer.getContext("2d")!;
+  layerCtx.drawImage(shift, 0, 0);
+  layerCtx.globalCompositeOperation = "destination-in";
+  layerCtx.drawImage(mask, 0, 0);
+  layerCtx.globalCompositeOperation = "source-over";
+
   const out = document.createElement("canvas");
   out.width = targetCanvas.width;
   out.height = targetCanvas.height;
   const outCtx = out.getContext("2d")!;
   outCtx.drawImage(targetCanvas, 0, 0);
-  outCtx.drawImage(mask, 0, 0);
-  outCtx.globalCompositeOperation = "source-atop";
-  outCtx.drawImage(shift, 0, 0);
-  outCtx.globalCompositeOperation = "source-over";
+  outCtx.drawImage(layer, 0, 0);
   return out;
 }
 

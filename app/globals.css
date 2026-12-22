@@ -331,6 +331,7 @@ button.ss-primary[aria-disabled="true"] {
 }
 
 button.ss-primary[aria-busy="true"] { cursor: progress; }
+button.ss-link { cursor: pointer; }
 
 button.ss-secondary {
   background: var(--surface);

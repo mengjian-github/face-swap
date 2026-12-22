@@ -101,11 +101,18 @@ export function FaceSwapTool({ label, strings }: { label: string; strings: UiStr
     setStatus({ text: strings.statusReading });
     try {
       const [s, t] = await Promise.all([
-        fetch("/images/sample-source.jpg").then((r) => r.blob()),
-        fetch("/images/sample-target.jpg").then((r) => r.blob()),
+        fetch("/images/sample-source.jpg"),
+        fetch("/images/sample-target.jpg"),
       ]);
-      await pick(new File([s], "sample-source.jpg", { type: "image/jpeg" }), "source");
-      await pick(new File([t], "sample-target.jpg", { type: "image/jpeg" }), "target");
+      // An answer that is not a real image is not a sample: say so instead of
+      // handing a broken file to the detector.
+      for (const response of [s, t]) {
+        const type = response.headers.get("content-type") || "";
+        if (!response.ok || !type.startsWith("image/")) throw new Error("sample unavailable");
+      }
+      const [sb, tb] = await Promise.all([s.blob(), t.blob()]);
+      await pick(new File([sb], "sample-source.jpg", { type: "image/jpeg" }), "source");
+      await pick(new File([tb], "sample-target.jpg", { type: "image/jpeg" }), "target");
     } catch {
       setStatus({ text: strings.statusBadFile, tone: "error" });
       setPhase("error");
@@ -156,9 +163,13 @@ export function FaceSwapTool({ label, strings }: { label: string; strings: UiStr
       setStatus({ text: strings.statusDone });
       setPhase("done");
     } catch (error) {
+      // A model-load failure is not "no face found": say the models are the
+      // problem, so a download hiccup never reads as a verdict on the photo.
       const message = error instanceof Error && error.message === "decode"
         ? strings.statusBadFile
-        : strings.statusError;
+        : error instanceof Error && error.message === "face models unavailable"
+          ? strings.statusModelsUnavailable
+          : strings.statusError;
       setStatus({ text: message, tone: "error" });
       setPhase("error");
     }
@@ -218,6 +229,11 @@ export function FaceSwapTool({ label, strings }: { label: string; strings: UiStr
       <p className="fs-download">
         <a className="fs-download-link" href={resultUrl} download={`face-swap-edited.${format === "png" ? "png" : "jpg"}`}>{strings.download}</a>
       </p>
+    </div>
+  ) : phase === "error" ? (
+    <div className="fs-result fs-result-error" data-tool-output data-state="error">
+      <p className="fs-status-text">{status?.text ?? strings.statusError}</p>
+      <p className="fs-status-hint">{strings.statusNoFaceDetail}</p>
     </div>
   ) : null;
 

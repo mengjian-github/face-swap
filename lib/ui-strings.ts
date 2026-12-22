@@ -38,6 +38,7 @@ const primary: Record<string, string> = {
   statusNoFaceDetail: "No face found. Try a photo where the face is clearer and facing the camera, or set the frames manually.",
   statusBadFile: "That file is not an image we can read. Try a JPG, PNG or WebP photo.",
   statusError: "The swap could not finish. Your photos are still here — press Swap faces to try again.",
+  statusModelsUnavailable: "The face models could not be loaded. Check your connection and press Swap faces to try again.",
   sourcePreviewAlt: "Your source face photo",
   targetPreviewAlt: "Your target photo",
   resultAlt: "Your edited photo, with the source face swapped in",
