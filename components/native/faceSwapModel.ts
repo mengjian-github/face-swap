@@ -93,7 +93,15 @@ export async function swapFaces(
     // Manual mode: the visitor's own anchors replace detection on the target.
     manualTarget ?? findFace(targetCanvas),
   ]);
-  if (!from || !onto) return null;
+  if (!from || !onto) {
+    console.info("[face-swap] no anchors found", {
+      sourceDetected: !!from,
+      targetDetected: !!onto,
+      sourceSize: [sourceCanvas.width, sourceCanvas.height],
+      targetSize: [targetCanvas.width, targetCanvas.height],
+    });
+    return null;
+  }
 
   const warp = document.createElement("canvas");
   warp.width = targetCanvas.width;
