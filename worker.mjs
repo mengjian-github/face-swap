@@ -447,7 +447,7 @@ export default {
 
     // A page without its trailing slash answers 308 to the slash form.
     const clean = url.pathname.replace(/\/+$/, "") || "/";
-    const looksLikeFile = /\.[a-z0-9]+$/i.test(clean);
+    const looksLikeFile = /\.[a-z0-9]+$/i.test(clean) || url.pathname.startsWith("/models/");
     if (!looksLikeFile && url.pathname !== "/" && !url.pathname.endsWith("/") && req.method === "GET") {
       url.pathname = `${clean}/`;
       return new Response(null, { status: 308, headers: { location: url.toString() } });
