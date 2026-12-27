@@ -57,6 +57,10 @@ export function FaceSwapTool({ label, strings }: { label: string; strings: UiStr
   const [seam, setSeam] = useState(100);
   const sourceInput = useRef<HTMLInputElement>(null);
   const targetInput = useRef<HTMLInputElement>(null);
+  // The format select is uncontrolled: a value set on it without React seeing
+  // a change event must survive the re-renders a run causes, and the download
+  // reads the live value at click time.
+  const formatRef = useRef<HTMLSelectElement | null>(null);
   const busy = phase === "working";
 
   const revision = useRef(0);
@@ -127,9 +131,9 @@ export function FaceSwapTool({ label, strings }: { label: string; strings: UiStr
   // even if the control was set without React seeing a change event.
   const onDownload = (event: MouseEvent<HTMLAnchorElement>) => {
     if (!result) return;
-    const select = document.getElementById("output-format");
+    const select = formatRef.current;
     const chosen: "png" | "jpeg" =
-      select instanceof HTMLSelectElement && select.value === "jpeg" ? "jpeg" : "png";
+      select && select.value === "jpeg" ? "jpeg" : "png";
     let url: string;
     try {
       url = result.toDataURL(chosen === "png" ? "image/png" : "image/jpeg", 0.92);
@@ -202,6 +206,7 @@ export function FaceSwapTool({ label, strings }: { label: string; strings: UiStr
     if (busy) return;
     if (notReady) {
       setStatus({ text: missing, tone: "error" });
+      setPhase("error");
       (!source ? sourceInput : targetInput).current?.focus();
       return;
     }
@@ -320,7 +325,7 @@ export function FaceSwapTool({ label, strings }: { label: string; strings: UiStr
         <>
           <p>
             <label htmlFor="output-format">{strings.formatLabel}</label>
-            <select id="output-format" value={format} onChange={(e) => setFormat(e.target.value as "png" | "jpeg")}>
+            <select id="output-format" ref={formatRef} defaultValue="png" onChange={(e) => setFormat(e.target.value as "png" | "jpeg")}>
               <option value="png">PNG</option>
               <option value="jpeg">JPEG</option>
             </select>
