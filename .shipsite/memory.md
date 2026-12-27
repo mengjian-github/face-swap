@@ -17,7 +17,10 @@ _(none yet)_
 - 2026-12-21 · Maker chose build: The site compiles: `next build` passes with zero TypeScript errors and zero module-not-found errors, so the version can deploy. Specifically: (1) create compone — why: The build check failed with 10 pure compile-level faults (1 missing module, 4 prop-shape mismatches, 5 type/name errors in SiteChrome) — all in code, none in the plan or design. The engineer ran out of rounds before clearing them; a fresh e [seen 2×] (from run_b0df977b-df9)
 
 ## Open issues
-_(none yet)_
+- 2026-12-27 · QA keeps finding: build-gate:/:tool-sample-failing:photo-face-swap/jpeg-output: the built tool does not give what this acceptance sample expects ("[data-tool-output]" data-state="error") — the tool shows "clicked <button — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_bbe13f53-16f-infra-qa)
+- 2026-12-27 · QA keeps finding: build-gate:/:tool-sample-failing:photo-face-swap/no-face-found: the built tool does not give what this acceptance sample expects ("[data-tool-status]" reads "The face models could not be loaded. Check y — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_bbe13f53-16f-infra-qa)
+- 2026-12-22 · QA keeps finding: route-1:jtbd-e2e-failed:face-swap:photo-face-swap:sample:sample-pair:acceptance_failed:photo-face-swap:sample-pair: "[data-tool-output]" data-state=null — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_a7a1f4f9-dac-infra-qa)
+- 2026-12-22 · QA keeps finding: build-gate:/:tool-sample-floor:photo-face-swap/sample-pair: QA plays this sample of the main tool on the preview and holds the launch when it fails, and this build fails it ("[data-tool-output]" data-st — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_a7a1f4f9-dac-infra-qa)
 
 ## Lessons
 _(none yet)_

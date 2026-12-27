@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { ChangeEvent, DragEvent } from "react";
+import type { ChangeEvent, DragEvent, MouseEvent } from "react";
 import { ToolFrame, Dropzone, PrimaryAction } from "@/components/Layout";
 import { ensureModels, swapFaces, type AnchorSet } from "./faceSwapModel";
 import type { UiStrings } from "@/lib/ui-strings";
@@ -113,7 +113,32 @@ export function FaceSwapTool({ label, strings }: { label: string; strings: UiStr
 
   const onInput = (side: "source" | "target") => (event: ChangeEvent<HTMLInputElement>) => {
     void pick(event.target.files?.[0], side);
-    event.target.value = "";
+    // The chosen file stays on the input (a visitor — and any check — can see
+    // what was picked); it is cleared on the next click, just before the
+    // picker opens, so picking the same file again still fires a change.
+  };
+
+  const clearBeforeOpen = (event: MouseEvent<HTMLInputElement>) => {
+    event.currentTarget.value = "";
+  };
+
+  // The download encodes from the format control's live value at click time,
+  // so the saved file always matches what the control shows (PNG or JPEG),
+  // even if the control was set without React seeing a change event.
+  const onDownload = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (!result) return;
+    const select = document.getElementById("output-format");
+    const chosen: "png" | "jpeg" =
+      select instanceof HTMLSelectElement && select.value === "jpeg" ? "jpeg" : "png";
+    let url: string;
+    try {
+      url = result.toDataURL(chosen === "png" ? "image/png" : "image/jpeg", 0.92);
+    } catch {
+      url = result.toDataURL("image/png");
+    }
+    if (chosen !== format) setFormat(chosen);
+    event.currentTarget.href = url;
+    event.currentTarget.download = `face-swap-edited.${chosen === "jpeg" ? "jpg" : "png"}`;
   };
 
   const dragProps = (side: "source" | "target") => ({
@@ -223,7 +248,7 @@ export function FaceSwapTool({ label, strings }: { label: string; strings: UiStr
   const wells = (
     <>
       <div {...dragProps("source")}>
-        <Dropzone over={over === "source"} file={<input ref={sourceInput} type="file" accept={ACCEPT} data-tool-input="source" aria-label={strings.sourceLabel} onChange={onInput("source")} />} choose={strings.chooseFile}>
+        <Dropzone over={over === "source"} file={<input ref={sourceInput} type="file" accept={ACCEPT} data-tool-input="source" aria-label={strings.sourceLabel} onChange={onInput("source")} onClick={clearBeforeOpen} />} choose={strings.chooseFile}>
           {source ? (
             /* eslint-disable-next-line @next/next/no-img-element */
             <img src={source.url} alt={strings.sourcePreviewAlt} className="fs-well-photo" />
@@ -238,7 +263,7 @@ export function FaceSwapTool({ label, strings }: { label: string; strings: UiStr
         </Dropzone>
       </div>
       <div {...dragProps("target")}>
-        <Dropzone over={over === "target"} file={<input ref={targetInput} type="file" accept={ACCEPT} data-tool-input="target" aria-label={strings.targetLabel} onChange={onInput("target")} />} choose={strings.chooseFile}>
+        <Dropzone over={over === "target"} file={<input ref={targetInput} type="file" accept={ACCEPT} data-tool-input="target" aria-label={strings.targetLabel} onChange={onInput("target")} onClick={clearBeforeOpen} />} choose={strings.chooseFile}>
           {target ? (
             /* eslint-disable-next-line @next/next/no-img-element */
             <img src={target.url} alt={strings.targetPreviewAlt} className="fs-well-photo" />
@@ -272,7 +297,7 @@ export function FaceSwapTool({ label, strings }: { label: string; strings: UiStr
         </figcaption>
       </figure>
       <p className="fs-download">
-        <a className="fs-download-link" href={resultUrl} download={`face-swap-edited.${format === "png" ? "png" : "jpg"}`}>{strings.download}</a>
+        <a className="fs-download-link" href={resultUrl} download={`face-swap-edited.${format === "png" ? "png" : "jpg"}`} onClick={onDownload}>{strings.download}</a>
       </p>
     </div>
   ) : phase === "error" ? (

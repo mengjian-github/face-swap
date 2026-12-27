@@ -30,8 +30,8 @@ export default function HomePage({ content, config }: HomePageProps) {
         ) : null}
         <Closing
           title={content.h1}
-          line="Both photos stay on this device: the swap runs in your browser and uploads nothing."
-          action={<a className="ss-primary" href="#face-swap">Swap a face now</a>}
+          line="Add both photos, press Swap faces, and save the result as a PNG or JPEG."
+          action={<a className="ss-primary" href="#face-swap">Swap faces now</a>}
         />
       </main>
       <SiteFooter config={config} />

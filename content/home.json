@@ -90,17 +90,35 @@
       "steps": [
         {
           "title": "Add two photos",
-          "body": "Choose the photo whose face you want to use and the photo it goes into. A sample pair is there if you just want to try the tool."
+          "body": "The photo whose face you want, and the one it goes into. A sample pair is there too."
         },
         {
           "title": "Check the fit",
-          "body": "The tool finds the face anchors in both photos and lines the face up. You can adjust the position before you swap."
+          "body": "The tool finds face anchors in both photos and lines the face up. Adjust before you swap."
         },
         {
           "title": "Download the result",
-          "body": "Press Swap faces, look at the result, and save it as a PNG or JPEG. It carries an edited label so viewers know it was changed."
+          "body": "Press Swap faces, look at the result, and save it as a PNG or JPEG."
         }
-      ]
+      ],
+      "table": {
+        "caption": "Each step, and where it runs",
+        "columns": ["Step", "What happens", "Where it runs"],
+        "rows": [
+          {
+            "cells": ["Add two photos", "You pick the two files, or drop them in", "Your device"]
+          },
+          {
+            "cells": ["Check the fit", "Face anchors are found and the face is lined up", "Your device"]
+          },
+          {
+            "cells": ["Swap faces", "The blend is drawn on a canvas in the browser", "Your device"]
+          },
+          {
+            "cells": ["Download", "The result saves as PNG or JPEG with an edited label", "Your device"]
+          }
+        ]
+      }
     },
     {
       "id": "what-you-need",
@@ -220,7 +238,25 @@
           "title": "What the free path keeps",
           "body": "Everyday swaps, no sign-in, no upload, no watermark, no daily count. It stays free and on your device."
         }
-      ]
+      ],
+      "table": {
+        "caption": "Free swap against the cloud swap",
+        "columns": ["", "Free swap", "Cloud swap"],
+        "rows": [
+          {
+            "cells": ["Where it runs", "On your device", "On the site's server"]
+          },
+          {
+            "cells": ["Best for", "Everyday photos", "Hard angles, odd lighting"]
+          },
+          {
+            "cells": ["Sign-in", "None", "None"]
+          },
+          {
+            "cells": ["Cost", "Free", "Paid plan, coming soon"]
+          }
+        ]
+      }
     },
     {
       "id": "limits",
@@ -241,7 +277,7 @@
         },
         {
           "title": "Labelled output",
-          "body": "Every result carries an edited label, so a viewer can tell the picture was changed."
+          "body": "The result's edited label is added automatically and cannot be turned off."
         }
       ]
     }
