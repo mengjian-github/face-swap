@@ -1,0 +1,167 @@
+{
+  "title": "Terms of Use — Face Swap",
+  "description": "The terms of use for Face Swap: who may use the free photo face swap, consent rules for photos, what the site does not promise, and how plans and refunds work.",
+  "h1": "Terms of Use — Face Swap",
+  "heroText": "These terms cover your use of Face Swap, the free photo face swap tool on this site. They say who may use it, what you must have permission for, what the site does not promise, and how paid plans work when you buy one.",
+  "ctas": [
+    {
+      "label": "Read the consent policy",
+      "href": "/consent/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "using-the-site",
+      "title": "Using the site",
+      "body": "The site is free to use for making a photo face swap on your own device. No account is needed for the free tool.",
+      "items": [
+        {
+          "title": "Who may use it",
+          "body": "Adults, for their own photos or photos they have permission to use. See the [consent policy](/consent/)."
+        },
+        {
+          "title": "What the site provides",
+          "body": "A browser tool that blends one face into one photo, plus pages that explain how it works."
+        },
+        {
+          "title": "What you pay",
+          "body": "Nothing for the free path. Paid plans exist for the cloud swap and are listed on the pricing page."
+        }
+      ]
+    },
+    {
+      "id": "your-content",
+      "title": "Your photos and results",
+      "body": "You keep every right to the photos you bring. The site claims nothing over them.",
+      "items": [
+        {
+          "title": "Your rights stay yours",
+          "body": "The site takes no licence over your photos or the results you make from them."
+        },
+        {
+          "title": "Your responsibility",
+          "body": "You must have the right to use each photo, including permission from anyone who appears in it."
+        },
+        {
+          "title": "The edited label",
+          "body": "Every result carries an edited label so viewers know the picture was changed. It cannot be turned off."
+        }
+      ]
+    },
+    {
+      "id": "no-guarantees",
+      "title": "What the site does not promise",
+      "body": "A local blend has honest limits. These are stated here so nothing is oversold.",
+      "items": [
+        {
+          "title": "No promised quality",
+          "body": "The result depends on your photos. Angles, lighting and pose all change how a swap looks."
+        },
+        {
+          "title": "No guaranteed fit",
+          "body": "Some photos will not swap well. The tool reports missing faces rather than inventing a result."
+        },
+        {
+          "title": "No medical, legal or ID use",
+          "body": "Do not use a result anywhere an identity must be real. The tool is for entertainment and personal creativity."
+        }
+      ]
+    },
+    {
+      "id": "prohibited-use",
+      "title": "What you must not do",
+      "body": "The site is for consensual, adult use. These rules protect the people in the pictures.",
+      "items": [
+        {
+          "title": "No one's face without permission",
+          "body": "Do not swap a face you have no right to use. Permission rules live in the [consent policy](/consent/)."
+        },
+        {
+          "title": "No minors, no sexual material",
+          "body": "The tool must not be used to make images of anyone under 18 or sexual imagery of any person."
+        },
+        {
+          "title": "No impersonation",
+          "body": "Do not present a swapped result as a real photograph of a real event, or use it to deceive anyone."
+        }
+      ]
+    },
+    {
+      "id": "paid-plans",
+      "title": "Paid plans and refunds",
+      "body": "The cloud swap is sold on paid plans. These terms apply when you buy one.",
+      "items": [
+        {
+          "title": "What a plan buys",
+          "body": "A monthly allowance of cloud swaps, at the price shown on the pricing page when you buy."
+        },
+        {
+          "title": "Cancelling",
+          "body": "Cancel any time from your account. The plan runs to the end of the period you already paid for."
+        },
+        {
+          "title": "Refunds",
+          "body": "Ask through the [contact page](/contact/) within 14 days of a purchase if something went wrong. The payment provider handles the transaction."
+        }
+      ]
+    },
+    {
+      "id": "ending-access",
+      "title": "Ending access and the law",
+      "body": "The site can restrict access to protect people, and these terms follow the law where you live.",
+      "items": [
+        {
+          "title": "Restriction",
+          "body": "Use that breaks the consent rules can be blocked without notice."
+        },
+        {
+          "title": "Governing law",
+          "body": "The terms are interpreted under the law of the country where the site operates, alongside the law of your home country where it protects you."
+        },
+        {
+          "title": "Changes",
+          "body": "Terms may be updated. The current version always lives on this page."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I use Face Swap for free?",
+      "answer": "Yes. The free photo face swap runs on your device with no sign-up and no daily limit. Paid plans exist only for the cloud swap, which is a separate, higher-quality path."
+    },
+    {
+      "question": "Who is responsible for a photo I swap?",
+      "answer": "You are. You need the right to use every photo you bring, including permission from anyone who appears in it. The consent policy explains this in full."
+    },
+    {
+      "question": "What does the edited label mean?",
+      "answer": "It marks the picture as changed so nobody mistakes it for an unedited photograph. The label is part of every result and stays on."
+    },
+    {
+      "question": "How do refunds work?",
+      "answer": "Ask through the contact page within 14 days of a purchase. The payment provider processes the refund once the request is approved."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": "https://face-swap.net/terms/#webpage",
+    "url": "https://face-swap.net/terms/",
+    "name": "Terms of Use — Face Swap",
+    "description": "The terms of use for Face Swap: who may use the free photo face swap, consent rules for photos, what the site does not promise, and how plans and refunds work.",
+    "isPartOf": {
+      "@id": "https://face-swap.net/#webpage"
+    },
+    "publisher": {
+      "@id": "https://face-swap.net/#website"
+    }
+  },
+  "hero": {
+    "src": "/images/slots/terms-hero.png",
+    "alt": "A document with a checkmark, representing the terms of use",
+    "credit": "Illustration by Face Swap",
+    "sourceUrl": "https://face-swap.net/"
+  }
+}

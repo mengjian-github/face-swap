@@ -1,0 +1,117 @@
+{
+  "title": "Contact — Face Swap",
+  "description": "Reach the owner of Face Swap through the form on this page. Write about a wrong swap result, a missing feature, billing, or a privacy request, and say what to include so it can be answered.",
+  "h1": "Contact — Face Swap",
+  "heroText": "Write to the owner of Face Swap through the form on this page. Say which photo swap went wrong and what you expected instead, and the message gets a real answer. A missing feature, a plan question or a privacy request all work the same way.",
+  "ctas": [
+    {
+      "label": "Read the privacy policy",
+      "href": "/privacy/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "write-about",
+      "title": "What visitors write about",
+      "body": "Each kind of message has its own home here. Say which one it is in the subject line and it reaches the right place faster.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Say what you picked and what came out. Include the two photos' framing: how large the face was and which way it was turned. A specific description beats an image you cannot attach."
+        },
+        {
+          "title": "A feature you want",
+          "body": "Describe the job you were trying to do and where the tool stopped short. One clear example is enough."
+        },
+        {
+          "title": "A plan or billing question",
+          "body": "Say which plan you looked at and what confused you. If a payment already went through, include the date so it can be found."
+        },
+        {
+          "title": "A privacy or deletion request",
+          "body": "Say what you believe the site holds about you. For a free swap the answer is usually that no record exists, and you will get that confirmation in writing."
+        }
+      ]
+    },
+    {
+      "id": "what-to-expect",
+      "title": "What to expect",
+      "body": "The owner reads every message and answers the ones with enough detail to act on. Replies go to the email you write from.",
+      "items": [
+        {
+          "title": "When an answer comes",
+          "body": "Usually within two working days. Billing questions go to the payment provider when needed, which can take longer."
+        },
+        {
+          "title": "What happens to your message",
+          "body": "It is kept only to answer you, then deleted. See the [privacy policy](/privacy/) for what else the site holds."
+        }
+      ]
+    },
+    {
+      "id": "cannot-help",
+      "title": "What this site cannot help with",
+      "body": "Some messages are outside what the owner can do, so this is said once here.",
+      "items": [
+        {
+          "title": "Someone else's photo rights",
+          "body": "The site cannot help settle who may appear in a photo. Rights and permission are between the people in the picture, under the [consent policy](/consent/)."
+        },
+        {
+          "title": "Results from other tools",
+          "body": "Pictures made with a different app or website are outside what the owner can check or fix."
+        },
+        {
+          "title": "Legal claims",
+          "body": "The site cannot give legal advice or act for anyone in a dispute."
+        }
+      ]
+    },
+    {
+      "id": "form-note",
+      "title": "How the form works",
+      "body": "The form sends your message to the site's owner and keeps it there until it is answered. It asks only for a subject, your email and your message.",
+      "items": [
+        {
+          "title": "Three fields",
+          "body": "Subject, email, message. No account needed."
+        },
+        {
+          "title": "Your email is for the reply",
+          "body": "It is used to answer you and for nothing else."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Will I get an answer?",
+      "answer": "Yes, if the message has enough detail to act on. Replies go to the address you write from, usually within two working days."
+    },
+    {
+      "question": "Can I send my photos with the message?",
+      "answer": "No. The form takes text only, and the site does not want your photos by email either. Describe the swap instead."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": "https://face-swap.net/contact/#webpage",
+    "url": "https://face-swap.net/contact/",
+    "name": "Contact — Face Swap",
+    "description": "Reach the owner of Face Swap through the form on this page.",
+    "isPartOf": {
+      "@id": "https://face-swap.net/#webpage"
+    },
+    "publisher": {
+      "@id": "https://face-swap.net/#website"
+    }
+  },
+  "hero": {
+    "src": "/images/slots/contact-hero.png",
+    "alt": "An envelope beside a message form, representing writing to the site",
+    "credit": "Illustration by Face Swap",
+    "sourceUrl": "https://face-swap.net/"
+  }
+}
