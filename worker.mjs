@@ -701,11 +701,27 @@ async function payPlan(env) {
 }
 
 async function payPortal(req, url, env) {
-  if (!publicSalesAllowed(env)) return json({ error: "sales_paused", redirect: "" }, 403);
+  // A visitor opening this link as a browser opens a link (navigate) must
+  // land on a page, never on raw JSON; the page's own fetch calls keep JSON.
+  const navigate = (req.headers.get("sec-fetch-mode") || "") === "navigate";
+  const wantsHtml = (req.headers.get("accept") || "").includes("text/html");
+  if (!publicSalesAllowed(env)) {
+    if (navigate || wantsHtml) return Response.redirect(`${url.origin}/pricing/`, 302);
+    return json({ error: "sales_paused", redirect: "" }, 403);
+  }
   const key = liveKey(env);
-  if (!key || modeOf(key) === "setup") return json({ error: "stripe_not_connected", redirect: "" }, 503);
+  if (!key || modeOf(key) === "setup") {
+    if (navigate || wantsHtml) return Response.redirect(`${url.origin}/pricing/`, 302);
+    return json({ error: "stripe_not_connected", redirect: "" }, 503);
+  }
   const session = await resolveSession(req, env);
-  if (!session || !session.email) return json({ error: "sign_in_required" }, 401);
+  if (!session || !session.email) {
+    if (navigate || wantsHtml) {
+      const back = encodeURIComponent(url.pathname + url.search);
+      return Response.redirect(`${url.origin}/api/auth/google/start?returnTo=${back}`, 302);
+    }
+    return json({ error: "sign_in_required" }, 401);
+  }
   const db = D1(env);
   let prior = null;
   try {
@@ -716,12 +732,18 @@ async function payPortal(req, url, env) {
   } catch {
     prior = null;
   }
-  if (!prior || !prior.customer_id) return json({ error: "portal_unavailable", redirect: "" }, 503);
+  if (!prior || !prior.customer_id) {
+    if (navigate || wantsHtml) return Response.redirect(`${url.origin}/pricing/`, 302);
+    return json({ error: "portal_unavailable", redirect: "" }, 503);
+  }
   const { ok, data } = await stripeCall(key, "billing_portal/sessions", {
     customer: prior.customer_id,
     return_url: `${url.origin}/pricing/`,
   });
-  if (!ok || !data || !data.url) return json({ error: "portal_unavailable", redirect: "" }, 503);
+  if (!ok || !data || !data.url) {
+    if (navigate || wantsHtml) return Response.redirect(`${url.origin}/pricing/`, 302);
+    return json({ error: "portal_unavailable", redirect: "" }, 503);
+  }
   if (req.method === "GET") return Response.redirect(data.url, 303);
   return json({ url: data.url }, 200);
 }
