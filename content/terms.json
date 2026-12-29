@@ -98,7 +98,7 @@
         },
         {
           "title": "Cancelling",
-          "body": "Cancel any time from your account. The plan runs to the end of the period you already paid for."
+          "body": "Cancel any time from your account, through the billing portal (the “Manage or cancel your plan” link on the pricing page, at /api/pay/portal/). The plan runs to the end of the period you already paid for."
         },
         {
           "title": "Refunds",

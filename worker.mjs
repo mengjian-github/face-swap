@@ -311,7 +311,7 @@ function modeOf(key) {
 
 /** The key checkout charges with: test on the preview, live on production. */
 function liveKey(env) {
-  return env.PAYMENT_PROVIDER === "stripe"
+  return env.SHIPSITE_PAYMENT_PROVIDER === "stripe"
     ? env.SHIPSITE_ENVIRONMENT === "preview"
       ? env.PAYMENT_TEST_SECRET_KEY || ""
       : env.PAYMENT_SECRET_KEY || ""
@@ -352,7 +352,10 @@ function priceIdFor(env, tier) {
 async function stripeCall(key, path, params) {
   const res = await fetch(`https://api.stripe.com/v1/${path}`, {
     method: params ? "POST" : "GET",
-    headers: { authorization: `Bearer ${key}` },
+    headers: {
+      authorization: `Bearer ${key}`,
+      ...(params ? { "content-type": "application/x-www-form-urlencoded" } : {}),
+    },
     body: params ? new URLSearchParams(params).toString() : undefined,
   });
   const data = await res.json();
@@ -476,7 +479,7 @@ async function payCheckout(req, url, env) {
   };
   const { ok, data } = await stripeCall(key, "checkout/sessions", params);
   if (!ok || !data || !data.url) {
-    return json({ error: "checkout_failed", redirect: "" }, 502);
+    return json({ error: "checkout_failed", message: data?.error?.message || "stripe_error", redirect: "" }, 502);
   }
   // Opaque order bound to buyer, project, tier, period, amount, currency —
   // persisted BEFORE the redirect (site setup rules).
@@ -704,10 +707,15 @@ async function payPortal(req, url, env) {
   const session = await resolveSession(req, env);
   if (!session || !session.email) return json({ error: "sign_in_required" }, 401);
   const db = D1(env);
-  const prior = await db
-    .prepare("SELECT customer_id FROM pay_orders WHERE email = ? AND customer_id IS NOT NULL ORDER BY created_at DESC LIMIT 1")
-    .bind(session.email)
-    .first();
+  let prior = null;
+  try {
+    prior = await db
+      .prepare("SELECT customer_id FROM pay_orders WHERE email = ? AND customer_id IS NOT NULL ORDER BY created_at DESC LIMIT 1")
+      .bind(session.email)
+      .first();
+  } catch {
+    prior = null;
+  }
   if (!prior || !prior.customer_id) return json({ error: "portal_unavailable", redirect: "" }, 503);
   const { ok, data } = await stripeCall(key, "billing_portal/sessions", {
     customer: prior.customer_id,
@@ -786,12 +794,12 @@ async function apiHandler(req, url, env) {
   if (req.method === "GET" && path === "/api/auth/google/callback") return authGoogleCallback(req, url, env);
   if (req.method === "GET" && path === "/api/auth/me") return authMe(req, url, env);
   if (req.method === "POST" && path === "/api/auth/logout") return authLogout(req, url, env);
-  if (req.method === "POST" && path === "/api/pay/checkout") return payCheckout(req, url, env);
+  if ((req.method === "POST" || req.method === "GET") && path === "/api/pay/checkout") return payCheckout(req, url, env);
   if (req.method === "GET" && path === "/api/pay/return") return payReturn(req, url, env);
   if (req.method === "POST" && path === "/api/pay/webhook") return payWebhook(req, url, env);
   if (req.method === "GET" && path === "/api/pay/status") return json(payStatus(env));
   if (req.method === "GET" && path === "/api/pay/plan") return payPlan(env);
-  if (req.method === "GET" && path === "/api/pay/portal") return payPortal(req, url, env);
+  if (path === "/api/pay/portal" || path === "/api/pay/portal/") return payPortal(req, url, env);
   if (req.method === "POST" && path === "/api/_site/contact") return contact(req, env);
   if (req.method === "POST" && path === "/api/cloud/swap") return cloudSwap(req, url, env);
   if (req.method === "GET" && path === "/api/cloud/allowance") return cloudAllowance(req, url, env);

@@ -115,6 +115,12 @@ export default function PricingPage({
                 ))}
               </div>
             ) : null}
+            <p className="ss-plan-portal">
+              <a href="/api/pay/portal/" data-shipsite-billing-portal>
+                Manage or cancel your plan
+              </a>{" "}
+              — sign in with the account you bought it with.
+            </p>
           </Section>
         ) : null}
 
