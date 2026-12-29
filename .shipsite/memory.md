@@ -8,7 +8,7 @@ One line per entry: `- date · what — why: reason (from where)`.
 An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
 
 ## Owner decisions
-_(none yet)_
+- 2026-12-27 · Face Swap 保留本机（浏览器端）处理、免费匿名使用、原有定价权益和安全检查，不做云处理或加门禁。 — owner's words: "保留本机处理、免费匿名、原价权益及原安全检查。" — examples, not rules: 本机处理; 免费匿名; 原安全检查 — why: 操作者要求在修复功能缺陷时这些既有定位保持不变。 (from owner)
 
 ## Never do
 _(none yet)_

@@ -28,7 +28,11 @@ declare global {
   }
 }
 
+// Srcs this page view already appended: one loader, never a duplicate tag.
+const addedSrcs = new Set<string>();
+
 function addScript(src: string, attrs?: Record<string, string>) {
+  if (addedSrcs.has(src)) return;
   const el = document.createElement("script");
   el.src = src;
   el.async = true;
@@ -50,15 +54,25 @@ export function SiteAnalytics({ tags }: Props) {
     const gaId = tags.ga ?? tags.ga4;
     if (gaId) {
       window.dataLayer = window.dataLayer || [];
-      window.gtag = window.gtag ?? ((...args: unknown[]) => window.dataLayer!.push(args));
+      window.gtag = function () {
+        // eslint-disable-next-line prefer-rest-params
+        window.dataLayer!.push(arguments);
+      };
       window.gtag("js", new Date());
       window.gtag("config", gaId);
       addScript(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`);
     }
     if (tags.plausible?.src) {
-      addScript(tags.plausible.src, {
-        "data-domain": tags.plausible.domain ?? "",
-      });
+      // Only an https src is accepted; an invalid or non-https URL is skipped.
+      try {
+        if (new URL(tags.plausible.src).protocol === "https:") {
+          addScript(tags.plausible.src, {
+            "data-domain": tags.plausible.domain ?? "",
+          });
+        }
+      } catch {
+        // Not a parsable URL: skip rather than append a broken tag.
+      }
     }
     if (tags.cloudflare) {
       addScript("https://static.cloudflareinsights.com/beacon.min.js", {

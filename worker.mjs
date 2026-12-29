@@ -401,6 +401,56 @@ async function cloudAllowance(req, url, env) {
   }
 }
 
+/* ------------------------------------------------- site measurement events */
+
+// Names only the server may record (checkout grants, refunds, trial settlement):
+// a browser payload naming one of these is rejected.
+const SERVER_ONLY_EVENTS = new Set([
+  "checkout_started",
+  "checkout_completed",
+  "purchase",
+  "refund",
+  "trial_task",
+]);
+
+/** POST /api/_site/events — one measurement row from the browser helper. */
+async function siteEvents(req, env) {
+  const db = D1(env);
+  if (!db) return json({ ok: false, error: "no_store" }, 503);
+  let body;
+  try {
+    body = await req.json();
+  } catch {
+    return json({ error: "bad_json" }, 400);
+  }
+  if (!body || typeof body !== "object" || Array.isArray(body)) {
+    return json({ error: "bad_json" }, 400);
+  }
+  const name = typeof body.name === "string" ? body.name : "";
+  if (!/^[a-z][a-z0-9_]{0,39}$/.test(name) || SERVER_ONLY_EVENTS.has(name)) {
+    return json({ error: "bad_name" }, 400);
+  }
+  const path = typeof body.path === "string" && body.path ? body.path.slice(0, 512) : "/";
+  const props =
+    body.props && typeof body.props === "object" && !Array.isArray(body.props) ? body.props : {};
+  const occurredAt =
+    typeof body.occurred_at === "string" && Number.isFinite(Date.parse(body.occurred_at))
+      ? new Date(Date.parse(body.occurred_at)).toISOString()
+      : new Date().toISOString();
+  const sid = typeof body.sid === "string" ? body.sid.slice(0, 128) : "";
+  const bytes = crypto.getRandomValues(new Uint8Array(8));
+  const id = "evt_" + [...bytes].map((n) => n.toString(16).padStart(2, "0")).join("");
+  try {
+    await db
+      .prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)")
+      .bind(id, name, path, JSON.stringify(props), occurredAt, sid)
+      .run();
+  } catch {
+    return json({ ok: false, error: "store_failed" }, 500);
+  }
+  return json({ ok: true, id });
+}
+
 /* ------------------------------------------------------------- router */
 
 async function apiHandler(req, url, env) {
@@ -418,6 +468,7 @@ async function apiHandler(req, url, env) {
   if (req.method === "GET" && path === "/api/pay/plan") return payPlan(env);
   if (req.method === "GET" && path === "/api/pay/portal") return payPortal(req, url, env);
   if (req.method === "POST" && path === "/api/_site/contact") return contact(req, env);
+  if (req.method === "POST" && path === "/api/_site/events") return siteEvents(req, env);
   if (req.method === "POST" && path === "/api/cloud/swap") return cloudSwap(req, url, env);
   if (req.method === "GET" && path === "/api/cloud/allowance") return cloudAllowance(req, url, env);
   return json({ error: "not_found" }, 404);
