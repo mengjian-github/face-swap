@@ -323,13 +323,6 @@ export function FaceSwapTool({ label, strings }: { label: string; strings: UiStr
       error={phase === "error" ? "swap_failed" : undefined}
       options={
         <>
-          <p>
-            <label htmlFor="output-format">{strings.formatLabel}</label>
-            <select id="output-format" ref={formatRef} defaultValue="jpeg" onChange={(e) => setFormat(e.target.value as "png" | "jpeg")}>
-              <option value="png">PNG</option>
-              <option value="jpeg">JPEG</option>
-            </select>
-          </p>
           <p className="fs-manual-toggle">
             <input id="fs-manual" type="checkbox" checked={manual} onChange={(e) => { clearResult(); setManual(e.target.checked); }} />
             <label htmlFor="fs-manual">{strings.manualToggle}</label>
@@ -361,6 +354,13 @@ export function FaceSwapTool({ label, strings }: { label: string; strings: UiStr
           {busy ? strings.primaryWorking : notReady ? strings.primaryNotReady : strings.primaryReady}
         </PrimaryAction>
         <button type="button" className="ss-link" onClick={() => void trySample()} disabled={busy}>{strings.trySample}</button>
+        <span className="fs-format">
+          <label htmlFor="output-format" className="fs-format-label">{strings.formatLabel}</label>
+          <select id="output-format" ref={formatRef} defaultValue="jpeg" onChange={(e) => setFormat(e.target.value as "png" | "jpeg")}>
+            <option value="png">PNG</option>
+            <option value="jpeg">JPEG</option>
+          </select>
+        </span>
       </div>
       <p className="fs-status" data-tool-status role="status" aria-live="polite" data-tone={status.tone}>{status.text}</p>
     </ToolFrame>

@@ -331,7 +331,7 @@ button.ss-primary[aria-disabled="true"] {
 }
 
 button.ss-primary[aria-busy="true"] { cursor: progress; }
-button.ss-link { cursor: pointer; }
+button.ss-link { cursor: pointer; min-height: 40px; }
 
 button.ss-secondary {
   background: var(--surface);
@@ -505,6 +505,22 @@ input[type="range"] { accent-color: var(--accent); }
 
 .fs-download-link:hover { background: #0b2a19; color: var(--on-accent); }
 .fs-download-link:active { background: #071c11; transform: translateY(1px); }
+
+.fs-download {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.fs-format { display: inline-flex; align-items: center; gap: 8px; }
+.fs-format-label { font-size: 14px; }
+.fs-format select {
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid var(--line, #ccc);
+  border-radius: var(--radius-control);
+  font-size: 15px;
+}
 
 /* media (example figures) */
 .fs-media {
