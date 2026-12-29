@@ -8,6 +8,9 @@
 //   production PAYMENT_SECRET_KEY, WEBHOOK_SECRET
 // Never a placeholder, never another provider's endpoint.
 
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
+
 const enc = new TextEncoder();
 
 /* ---------------------------------------------------------------- helpers */
@@ -46,18 +49,55 @@ function sessionId(req, url) {
   return q || null;
 }
 
-/** The signed-in email for a session, or null (auth_sessions, D1). */
-async function sessionEmail(db, sid) {
+/** The shipsite_session cookie token (or header), or null. */
+function sessionToken(req, url) {
+  const header = req.headers.get("x-shipsite-session");
+  if (header) return header;
+  const cookie = req.headers.get("cookie") || "";
+  for (const part of cookie.split(";")) {
+    const [k, ...v] = part.trim().split("=");
+    if (k === "shipsite_session" && v.length) return v.join("=");
+  }
+  return null;
+}
+
+/** A live standard session row (shipsite_sessions: token_hash is SHA-256 of the cookie token), or null. */
+async function sessionRow(db, token) {
+  if (!db || !token) return null;
+  try {
+    const row = await db
+      .prepare("SELECT id, user_sub, user_email, expires_at FROM shipsite_sessions WHERE token_hash = ? LIMIT 1")
+      .bind(await sha256Hex(token))
+      .first();
+    if (row) {
+      const exp = Date.parse(row.expires_at);
+      if (!Number.isFinite(exp) || exp <= Date.now()) return null;
+      return row;
+    }
+  } catch {
+    /* table missing until migrations run */
+  }
+  return null;
+}
+
+/** Legacy direct-login session (auth_sessions keeps the raw id + ms epoch), or null. */
+async function legacySession(db, sid) {
   if (!db || !sid) return null;
   try {
     const row = await db
       .prepare("SELECT email FROM auth_sessions WHERE id = ? AND expires_at > ?")
       .bind(sid, Date.now())
       .first();
-    return row ? row.email : null;
+    return row ? { user_sub: row.email, user_email: row.email } : null;
   } catch {
     return null;
   }
+}
+
+/** The signed-in email for a session, or null (shipsite_sessions, legacy auth_sessions). */
+async function sessionEmail(db, sid) {
+  const row = (await sessionRow(db, sid)) || (await legacySession(db, sid));
+  return row ? row.user_email || row.user_sub : null;
 }
 
 const D1 = (env) => env.DB || null;
@@ -143,6 +183,14 @@ async function authGoogleCallback(req, url, env) {
         .prepare("INSERT OR REPLACE INTO auth_sessions (id, email, created_at, expires_at) VALUES (?, ?, ?, ?)")
         .bind(sid, email, now, now + 30 * 24 * 3600 * 1000)
         .run();
+      // Standard shipsite_sessions row so /api/auth/me and /api/auth/logout
+      // keep working when the platform's sign-in bridge handles sessions.
+      await db
+        .prepare(
+          "INSERT OR REPLACE INTO shipsite_sessions (id, token_hash, user_sub, user_email, expires_at) VALUES (?, ?, ?, ?, ?)"
+        )
+        .bind(sid, await sha256Hex(sid), profile.sub ? String(profile.sub) : email, email, new Date(now + 30 * 24 * 3600 * 1000).toISOString())
+        .run();
     } catch {
       /* storage failed: sign-in still completes for this request */
     }
@@ -157,27 +205,67 @@ async function authGoogleCallback(req, url, env) {
   });
 }
 
+/** /api/auth/me fallback (used when handleShipsiteAuth is unbound):
+ *  reads shipsite_sessions (token_hash = SHA-256 of the shipsite_session
+ *  cookie token), then legacy auth_sessions rows for pre-binding logins. */
 async function authMe(req, url, env) {
-  const email = await sessionEmail(D1(env), sessionId(req, url));
-  return json({ user: email ? { email } : null });
+  const db = D1(env);
+  const token = sessionId(req, url);
+  const row = (await sessionRow(db, token)) || (await legacySession(db, token));
+  if (!row) return json({ signedIn: false }, 401);
+  const email = row.user_email || row.user_sub;
+  let plan = "free";
+  let subscription = false;
+  let name = null;
+  let picture = null;
+  if (db) {
+    try {
+      const planRow = await db.prepare("SELECT tier FROM pay_plans WHERE email = ?").bind(email).first();
+      if (planRow && planRow.tier && planRow.tier !== "free") {
+        plan = String(planRow.tier);
+        subscription = true;
+      }
+    } catch { /* no pay_plans table: free */ }
+    try {
+      const idRow = await db
+        .prepare("SELECT name, picture FROM shipsite_bridge_identities WHERE user_sub = ? LIMIT 1")
+        .bind(row.user_sub || email)
+        .first();
+      if (idRow) {
+        name = idRow.name || null;
+        picture = idRow.picture || null;
+      }
+    } catch { /* optional */ }
+  }
+  return json({ signedIn: true, user: { email, name, picture }, plan, subscription });
 }
 
+/** /api/auth/logout fallback: revoke the row, clear both cookies, 303 for a
+ *  browser navigation, JSON for fetch. */
 async function authLogout(req, url, env) {
   const db = D1(env);
   const sid = sessionId(req, url);
   if (db && sid) {
     try {
+      await db.prepare("DELETE FROM shipsite_sessions WHERE token_hash = ?").bind(await sha256Hex(sid)).run();
+    } catch { /* already gone */ }
+    try {
       await db.prepare("DELETE FROM auth_sessions WHERE id = ?").bind(sid).run();
-    } catch {
-      /* already gone */
-    }
+    } catch { /* already gone */ }
+  }
+  const cookies =
+    "shipsite_session=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0, " +
+    "shipsite_session_hint=; Path=/; Secure; SameSite=Lax; Max-Age=0";
+  const accept = req.headers.get("accept") || "";
+  if (accept.includes("text/html")) {
+    return new Response(null, { status: 303, headers: { location: "/", "cache-control": "no-store", "set-cookie": cookies } });
   }
   return new Response(JSON.stringify({ ok: true }), {
     status: 200,
     headers: {
       "content-type": "application/json; charset=utf-8",
       "cache-control": "no-store",
-      "set-cookie": "shipsite_session=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0",
+      "set-cookie": cookies,
     },
   });
 }
@@ -288,42 +376,126 @@ async function payWebhook(req, url, env) {
   if (event && event.livemode === true && modeOf(liveKey(env)) !== "live") {
     return json({ received: true, ignored: "mode_mismatch" });
   }
-  const type = typeof event.type === "string" ? event.type : "";
-  const order = event.data && event.data.object ? event.data.object : null;
-  const orderKey = order && order.id ? String(order.id) : "unknown";
+  // Signature and secret checks stay in payWebhook; fulfillStripeEvent takes an
+  // already-verified event (the relay fulfills through the same function).
+  const outcome = await fulfillStripeEvent(event, env);
+  if (outcome === false) return json({ error: "fulfillment_failed" }, 503);
+  return json({ received: true, ...outcome });
+}
 
-  if (type === "checkout.session.completed" || type === "invoice.paid" || type === "customer.subscription.created") {
-    const db = D1(env);
+/**
+ * Stripe fulfillment for an ALREADY VERIFIED event: no Stripe-Signature or
+ * OWNER_RELAY_SECRET check inside. Shared by /api/pay/webhook and the
+ * platform relay. Returns {received:true, …} only after DB writes commit;
+ * throws or returns false on failure. Dedupes by Stripe event id and by
+ * provider order + kind, so retries and the same event through either
+ * entry point never double-grant.
+ */
+export async function fulfillStripeEvent(event, env) {
+  const type = typeof (event && event.type) === "string" ? event.type : "";
+  const order = event && event.data && event.data.object ? event.data.object : null;
+  const orderKey = order && order.id ? String(order.id) : "unknown";
+  const db = D1(env);
+
+  // Mode guard: a live event never grants on a test-key Worker (and the
+  // reverse), whichever entry point delivered it.
+  if (event && event.livemode === true && modeOf(liveKey(env)) !== "live") {
+    return { received: true, ignored: "mode_mismatch" };
+  }
+  // A signed event proves the account only: reject an order that carries
+  // another project's metadata before anything is granted or recorded.
+  const orderProject =
+    order && order.metadata && order.metadata.shipsite_project_id
+      ? String(order.metadata.shipsite_project_id)
+      : "";
+  if (orderProject && orderProject !== String(env.SHIPSITE_PROJECT_ID || "")) {
+    return { received: true, ignored: "project_mismatch" };
+  }
+
+  if (type === "checkout.session.completed" || type === "checkout.session.async_payment_succeeded") {
+    // An unpaid session stays pending: nothing is granted.
+    if (!order || order.payment_status !== "paid") return { received: true, pending: true };
     const { fresh } = await recordEvent(db, orderKey, "purchase");
-    if (db && fresh && order && order.customer) {
-      // Grant is keyed by provider order and event kind; conflicting project
-      // metadata is rejected above, so a retry never double-grants.
-      try {
-        const tier =
-          (order.metadata && order.metadata.shipsite_tier_id) ||
-          (order.subscription_details && order.subscription_details.metadata
-            ? order.subscription_details.metadata.shipsite_tier_id
-            : "pro");
-        await db
-          .prepare(
-            "INSERT OR REPLACE INTO pay_orders (id, email, tier, status, created_at) VALUES (?, ?, ?, 'paid', ?)",
-          )
-          .bind(orderKey, order.customer_details && order.customer_details.email ? order.customer_details.email : "", tier, Date.now())
-          .run();
-      } catch {
-        /* storage failed: never grant twice on a retry */
-      }
+    if (!fresh) return { received: true, granted: false, deduped: true };
+    // Grant is keyed by provider order and event kind; conflicting project
+    // metadata is rejected before this, so a retry never double-grants.
+    const meta = (order && order.metadata) || {};
+    const subMeta =
+      order && order.subscription_details && order.subscription_details.metadata
+        ? order.subscription_details.metadata
+        : {};
+    const tier = String(meta.shipsite_tier_id || subMeta.shipsite_tier_id || "pro");
+    const email =
+      order && order.customer_details && order.customer_details.email
+        ? String(order.customer_details.email)
+        : "";
+    await db
+      .prepare(
+        "INSERT OR REPLACE INTO pay_orders (id, email, tier, period, status, amount, currency, livemode, subscription_id, order_id, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+      )
+      .bind(
+        orderKey,
+        email,
+        tier,
+        String(meta.period || subMeta.period || ""),
+        "paid",
+        Number(order && order.amount_total ? order.amount_total : 0),
+        String((order && order.currency) || "").toLowerCase(),
+        Boolean(event && event.livemode),
+        String((order && order.subscription) || ""),
+        String(meta.order_id || ""),
+        Date.now(),
+      )
+      .run();
+    if (email) {
+      // Entitlement: the buyer's tier follows the paid order.
+      await db
+        .prepare("INSERT OR REPLACE INTO pay_plans (email, tier) VALUES (?, ?)")
+        .bind(email, tier)
+        .run();
     }
-    return json({ received: true, granted: Boolean(fresh) });
+    return { received: true, granted: true };
   }
   if (type === "charge.refunded" || type === "refund.updated" || type === "invoice.payment_refunded") {
-    const db = D1(env);
     const refundId = (order && (order.latest_refund || order.id)) || "unknown";
     const { fresh } = await recordEvent(db, String(refundId), "refund");
-    return json({ received: true, recorded: Boolean(fresh) });
+    if (fresh) {
+      let target = null;
+      try {
+        target = await db.prepare("SELECT id, email FROM pay_orders WHERE id = ?").bind(orderKey).first();
+      } catch {}
+      // A charge id is not the checkout session id: fall back to the buyer's
+      // paid order of the same amount rather than refunding nothing.
+      if (!target && order) {
+        const email =
+          (order.customer_details && order.customer_details.email) ||
+          (order.metadata && order.metadata.customer_email) || "";
+        const amount = Number(order.amount_refunded || order.amount || 0);
+        if (email && amount) {
+          try {
+            target = await db
+              .prepare("SELECT id, email FROM pay_orders WHERE email = ? AND amount = ? ORDER BY created_at DESC")
+              .bind(email, amount)
+              .first();
+          } catch {}
+        }
+      }
+      if (target) {
+        await db
+          .prepare("UPDATE pay_orders SET status = 'refunded' WHERE id = ?")
+          .bind(target.id)
+          .run();
+        if (target.email) {
+          try {
+            await db.prepare("DELETE FROM pay_plans WHERE email = ?").bind(target.email).run();
+          } catch {}
+        }
+      }
+    }
+    return { received: true, recorded: Boolean(fresh) };
   }
   // Unrelated notifications are acknowledged without side effects.
-  return json({ received: true, ignored: "unrelated_event" });
+  return { received: true, ignored: "unrelated_event" };
 }
 
 async function payPlan(env) {
@@ -436,6 +608,17 @@ export default {
       const status = req.method === "GET" || req.method === "HEAD" ? 301 : 308;
       return new Response(null, { status, headers: { location } });
     }
+
+    // Shipsite platform kit (sign-in bridge + payment relay) before any
+    // fallback route; run only when they answer, never fall back on error.
+    const authResponse = await handleShipsiteAuth(req, env, { projectId: env.SHIPSITE_PROJECT_ID });
+    if (authResponse) return authResponse;
+
+    const relayResponse = await handleShipsiteRelay(req, env, {
+      projectId: env.SHIPSITE_PROJECT_ID,
+      fulfill: (event, e) => fulfillStripeEvent(event, e),
+    });
+    if (relayResponse) return relayResponse;
 
     const api = await apiHandler(req, url, env);
     if (api) return api;
