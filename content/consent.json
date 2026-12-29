@@ -1,0 +1,112 @@
+{
+  "title": "Face Swap Consent Rules: Ask Before You Swap | Face Swap",
+  "description": "A face swapper works best with permission. Read the consent rules for swapping faces in photos, how to label edited images, and what this free tool will not do.",
+  "h1": "Consent rules for face swaps",
+  "heroText": "Face swap consent rules come down to one habit: ask before you edit. Our tool is free, needs no sign up, and runs entirely as local processing on your device, so your photos never leave it. Permission is still yours to get from the people in the picture.",
+  "ctas": [
+    {
+      "label": "Swap a face now",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "rules",
+      "title": "The rules",
+      "body": "Every face in a photo belongs to a person who can say no, and a no ends the idea. The rules below cover the swaps people actually make, from a private joke between friends to a portrait you plan to publish.",
+      "items": [
+        {
+          "title": "Your own face",
+          "body": "Swap freely and as often as you like. Photos you took yourself, of yourself, need nobody's approval, because you already hold the rights to edit and share them."
+        },
+        {
+          "title": "People you know",
+          "body": "Ask before you swap, in a message or face to face, and keep the ask. A saved chat message is proof enough if the question ever comes up later."
+        },
+        {
+          "title": "Group photos",
+          "body": "Every visible face counts. If a swap puts one person's face on another in a group picture, both people need to agree, not just the one whose face moves."
+        },
+        {
+          "title": "People you do not know",
+          "body": "Do not take a stranger's photo from social media or a search result and use it as material. You have no way to ask them, so there is no consent to have."
+        },
+        {
+          "title": "Children and teens",
+          "body": "Never. This tool is for adults swapping adult faces only, and a photo of a minor is off limits whether or not a parent approves."
+        },
+        {
+          "title": "Publishing or selling",
+          "body": "Consent must cover the use, not just the edit. A friend who agreed to a private joke has not agreed to a paid ad, a profile picture or a public post."
+        },
+        {
+          "title": "Public figures",
+          "body": "Do not swap a politician, actor or athlete's face. You cannot get their consent, and the result reads as impersonation even when the edit itself is harmless."
+        }
+      ]
+    },
+    {
+      "id": "output-labelling",
+      "title": "Label your edits",
+      "body": "Every download this face swapper produces carries a small edited label, because honest output matters as much as honest input. Keep the label when you share a PNG or JPEG, or add your own clear note that the image is altered. The tool works by finding face landmarks on your device, matching them between the two photos and blending the result, so the output can look convincing. That is exactly why a viewer deserves to know what they are looking at, and presenting a labelled edit as a genuine photo is the one misuse no setting can prevent."
+    },
+    {
+      "id": "asking-well",
+      "title": "Asking well",
+      "body": "A yes you had to squeeze out is not consent. Ask in a way that makes no easy to say.",
+      "items": [
+        {
+          "title": "Say what you will make",
+          "body": "Show the target photo, not just describe it. People agree to a picture they have seen, not to an idea in your head."
+        },
+        {
+          "title": "Say where it will go",
+          "body": "A private chat, a feed, a print for a wall. The place changes the answer, so name it up front."
+        },
+        {
+          "title": "Take the first no",
+          "body": "A refusal after you pushed is worse than no swap at all. Drop it and move to another photo."
+        }
+      ]
+    },
+    {
+      "id": "when-cannot-ask",
+      "title": "When you cannot ask",
+      "body": "If you cannot reach the person, or they cannot answer, you do not have consent, so pick a different photo. That applies doubly to old photos of people who have died and to anyone whose picture exists only online."
+    },
+    {
+      "id": "closing",
+      "title": "Ready when everyone agrees",
+      "body": "That is the whole policy: open the tool, drop in two photos, and swap."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does consent still matter if my photos never leave my device?",
+      "answer": "Yes. Local processing protects the files, not the people in them. A person's claim to their own image does not depend on where the pixels were processed, so get permission the same way you would for any other edit."
+    },
+    {
+      "question": "Is a face swap online legal?",
+      "answer": "Laws differ by country, and several cover unauthorised images of people, harassment and computer misuse. Consent keeps you on the safe side of all of them. We cannot give legal advice, so check your local rules for anything you plan to publish."
+    },
+    {
+      "question": "What should I do if someone asks me to delete a swap?",
+      "answer": "Delete it, including the copies you shared, and confirm you have. The request alone is enough. You do not need to weigh whether you had permission first before honouring it."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Consent rules for face swaps",
+    "author": {
+      "@type": "Organization",
+      "name": "Face Swap"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Face Swap"
+    },
+    "url": "https://face-swap.net/consent/"
+  }
+}

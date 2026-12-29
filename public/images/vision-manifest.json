@@ -1,0 +1,121 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-21T15:11:05.233Z",
+  "assets": {
+    "/images/sample-source.jpg": {
+      "path": "/images/sample-source.jpg",
+      "width": 936,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "Close-up color portrait of an adult face filling the frame, showing one blue eye, eyebrow, nose, and part of the lips against a dark background.",
+      "subjectTags": [
+        "portrait",
+        "face",
+        "close-up",
+        "adult",
+        "eye",
+        "skin"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "hero-subject",
+        "gallery-media",
+        "section-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-21T15:11:05.233Z",
+      "sourceEtag": "fb78805d8b3617a2904f3d5ddee191f3"
+    },
+    "/images/sample-target.jpg": {
+      "path": "/images/sample-target.jpg",
+      "width": 926,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "Black and white close-up portrait of an adult face filling the frame, showing both eyes, nose, and a smiling mouth with visible teeth.",
+      "subjectTags": [
+        "portrait",
+        "face",
+        "close-up",
+        "monochrome",
+        "smile",
+        "adult"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 86,
+      "suitableRoles": [
+        "hero-subject",
+        "gallery-media",
+        "section-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-21T15:11:05.233Z",
+      "sourceEtag": "65d8c5d7d4b6d7a5d48b61ac8fcc737e"
+    },
+    "/images/slots/contact-hero.png": {
+      "path": "/images/slots/contact-hero.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Overhead flat-lay of a white envelope with a card reading 'Subscribe' in script, placed on a scattered background of many red envelopes.",
+      "subjectTags": [
+        "envelope",
+        "subscribe",
+        "flat-lay",
+        "red",
+        "mail",
+        "letter"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 90,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-21T15:11:05.233Z",
+      "sourceEtag": "3110658c887a7cdaf03883b67d37f6c5"
+    },
+    "/images/slots/home-hero.png": {
+      "path": "/images/slots/home-hero.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Side-profile close-up portrait of an adult with gold eye makeup and glossy lips, lit from the side against a dark background.",
+      "subjectTags": [
+        "portrait",
+        "profile",
+        "face",
+        "close-up",
+        "makeup",
+        "dark-background"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 90,
+      "suitableRoles": [
+        "hero-subject",
+        "atmospheric-background",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-21T15:11:05.233Z",
+      "sourceEtag": "36d07ad2b822ae521e6b491e9b5be2c6"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-21T15:11:05.233Z"
+  }
+}
