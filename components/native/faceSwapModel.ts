@@ -30,6 +30,33 @@ async function findFace(canvas: HTMLCanvasElement): Promise<AnchorSet | null> {
     const face = await detectSingleFace(canvas, options).withFaceLandmarks();
     if (!face) continue;
     const { detection: { box } } = face;
+    // A non-face image (colours, patterns, a flat photo) can still draw a
+    // low-confidence detection. Only accept one that reads as a face: a real
+    // score, both eyes on roughly one line, the nose between and below them,
+    // and a box that fits the photo.
+    const w = canvas.width;
+    const h = canvas.height;
+    const minDim = Math.min(w, h);
+    if (face.detection.score < 0.5) continue;
+    if (box.width < minDim * 0.04 || box.x < -w * 0.02 || box.y < -h * 0.02 ||
+        box.x + box.width > w * 1.02 || box.y + box.height > h * 1.02) continue;
+    const raw = face.landmarks.positions;
+    const lEye = raw.slice(36, 42);
+    const rEye = raw.slice(42, 48);
+    const eyeMid = (pts: ReadonlyArray<{ x: number; y: number }>) => ({
+      x: pts.reduce((s, p) => s + p.x, 0) / pts.length,
+      y: pts.reduce((s, p) => s + p.y, 0) / pts.length,
+    });
+    const el = eyeMid(lEye);
+    const er = eyeMid(rEye);
+    const eyeGap = Math.hypot(er.x - el.x, er.y - el.y);
+    if (eyeGap < minDim * 0.03 || eyeGap > Math.max(w, h) * 0.85) continue;
+    if (Math.abs(er.y - el.y) > eyeGap * 0.6) continue;
+    const noseRaw = face.landmarks.getNose()[3];
+    const leftX = Math.min(el.x, er.x);
+    const rightX = Math.max(el.x, er.x);
+    if (noseRaw.x < leftX - eyeGap * 0.25 || noseRaw.x > rightX + eyeGap * 0.25) continue;
+    if (noseRaw.y < Math.min(el.y, er.y) - eyeGap * 0.1) continue;
     // extractFaces clips the detected box at the canvas boundary. Translate
     // landmarks by the crop's actual top left, even for partial close-ups.
     const landmarks = face.unshiftedLandmarks.shiftBy(

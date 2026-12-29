@@ -48,7 +48,7 @@ export function FaceSwapTool({ label, strings }: { label: string; strings: UiStr
   const [status, setStatus] = useState<Status>({ text: strings.statusIdle });
   const [result, setResult] = useState<HTMLCanvasElement | null>(null);
   const [resultUrl, setResultUrl] = useState<string | null>(null);
-  const [format, setFormat] = useState<"png" | "jpeg">("png");
+  const [format, setFormat] = useState<"png" | "jpeg">("jpeg");
   const [manual, setManual] = useState(false);
   const [manualPts, setManualPts] = useState({
     lx: 40, ly: 45, rx: 60, ry: 45, nx: 50, ny: 62,
@@ -325,7 +325,7 @@ export function FaceSwapTool({ label, strings }: { label: string; strings: UiStr
         <>
           <p>
             <label htmlFor="output-format">{strings.formatLabel}</label>
-            <select id="output-format" ref={formatRef} defaultValue="png" onChange={(e) => setFormat(e.target.value as "png" | "jpeg")}>
+            <select id="output-format" ref={formatRef} defaultValue="jpeg" onChange={(e) => setFormat(e.target.value as "png" | "jpeg")}>
               <option value="png">PNG</option>
               <option value="jpeg">JPEG</option>
             </select>
