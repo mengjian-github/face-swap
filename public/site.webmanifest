@@ -1,0 +1,16 @@
+{
+  "name": "Face Swap",
+  "short_name": "Face Swap",
+  "description": "Swap a face between two photos in your browser. No upload, no sign-in, no watermark, no limit. Try the sample or use your own photos.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#c6e544",
+  "theme_color": "#c6e544",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

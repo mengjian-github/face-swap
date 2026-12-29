@@ -1,0 +1,24 @@
+{
+  "available": [
+    "/images/sample-source.jpg",
+    "/images/sample-target.jpg",
+    "/images/slots/contact-hero.png",
+    "/images/slots/home-hero.png",
+    "/images/vision-manifest.json",
+    "/images/entities/compare-signup.svg",
+    "/images/entities/compare-upload.svg",
+    "/images/entities/compare-watermark.svg",
+    "/images/entities/compare-uses.svg",
+    "/images/entities/privacy-keep-photos.svg",
+    "/images/entities/privacy-keep-swaps.svg",
+    "/images/entities/privacy-keep-message.svg",
+    "/images/entities/privacy-keep-email.svg",
+    "/images/entities/plan-diff-cloudswaps.svg",
+    "/images/entities/plan-diff-where.svg",
+    "/images/entities/plan-diff-signup.svg"
+  ],
+  "missing": [
+    "/images/slots/privacy-hero.png",
+    "/images/slots/terms-hero.png"
+  ]
+}
