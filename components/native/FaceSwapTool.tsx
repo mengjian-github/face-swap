@@ -48,7 +48,7 @@ export function FaceSwapTool({ label, strings }: { label: string; strings: UiStr
   const [status, setStatus] = useState<Status>({ text: strings.statusIdle });
   const [result, setResult] = useState<HTMLCanvasElement | null>(null);
   const [resultUrl, setResultUrl] = useState<string | null>(null);
-  const [format, setFormat] = useState<"png" | "jpeg">("jpeg");
+  const [format, setFormat] = useState<"png" | "jpeg">("png");
   const [manual, setManual] = useState(false);
   const [manualPts, setManualPts] = useState({
     lx: 40, ly: 45, rx: 60, ry: 45, nx: 50, ny: 62,
@@ -356,7 +356,7 @@ export function FaceSwapTool({ label, strings }: { label: string; strings: UiStr
         <button type="button" className="ss-link" onClick={() => void trySample()} disabled={busy}>{strings.trySample}</button>
         <span className="fs-format">
           <label htmlFor="output-format" className="fs-format-label">{strings.formatLabel}</label>
-          <select id="output-format" ref={formatRef} defaultValue="jpeg" onChange={(e) => setFormat(e.target.value as "png" | "jpeg")}>
+          <select id="output-format" ref={formatRef} defaultValue="png" onChange={(e) => setFormat(e.target.value as "png" | "jpeg")}>
             <option value="png">PNG</option>
             <option value="jpeg">JPEG</option>
           </select>
