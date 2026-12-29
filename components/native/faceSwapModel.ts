@@ -15,6 +15,19 @@ export type AnchorSet = {
   full: Array<[number, number]>;
 };
 
+/**
+ * The nose tip, derived robustly: some bundled face-api builds return fewer
+ * nose points than the canonical nine (getNose()[3] then reads undefined),
+ * so take the lowest nose point — anatomically the tip — and guard against
+ * an empty list.
+ */
+function noseTip(landmarks: { getNose(): ReadonlyArray<{ x: number; y: number }> }): [number, number] | null {
+  const nosePoints = landmarks.getNose();
+  if (!nosePoints || nosePoints.length === 0) return null;
+  const tip = nosePoints.reduce((a, b) => (b.y > a.y ? b : a));
+  return [tip.x, tip.y];
+}
+
 async function findFace(canvas: HTMLCanvasElement): Promise<AnchorSet | null> {
   await ensureModels();
   // Use smaller detector inputs for tightly framed portraits. Larger
@@ -29,9 +42,7 @@ async function findFace(canvas: HTMLCanvasElement): Promise<AnchorSet | null> {
     // back into the coordinates of the original photo before alignment.
     const face = await detectSingleFace(canvas, options).withFaceLandmarks();
     if (!face) continue;
-    const { detection: { box } } = face;
-    // extractFaces clips the detected box at the canvas boundary. Translate
-    // landmarks by the crop's actual top left, even for partial close-ups.
+    const box = face.detection.box;
     const landmarks = face.unshiftedLandmarks.shiftBy(
       Math.max(0, Math.floor(box.x)), Math.max(0, Math.floor(box.y))
     );
@@ -39,14 +50,65 @@ async function findFace(canvas: HTMLCanvasElement): Promise<AnchorSet | null> {
       points.reduce((sum, p) => sum + p.x, 0) / points.length,
       points.reduce((sum, p) => sum + p.y, 0) / points.length,
     ];
-    const nose = landmarks.getNose()[3];
+    const nose = noseTip(landmarks);
+    if (!nose) continue;
+    // A geometry check: real faces place the eyes side by side across the
+    // box with the nose below and between them. Blank or abstract patches
+    // (a white square on a colour field) get landmarks but not this
+    // arrangement, so they read as no face instead of a broken swap.
+    const leftEye = eye(landmarks.getLeftEye());
+    const rightEye = eye(landmarks.getRightEye());
+    const eyeDist = Math.hypot(rightEye[0] - leftEye[0], rightEye[1] - leftEye[1]);
+    const noseOffset = [nose[0] - (leftEye[0] + rightEye[0]) / 2, nose[1] - (leftEye[1] + rightEye[1]) / 2];
+    const plausible =
+      eyeDist >= 0.06 * box.width && eyeDist <= 0.9 * box.width &&
+      Math.abs(noseOffset[1]) >= 0.15 * eyeDist && Math.abs(noseOffset[1]) <= 2.5 * eyeDist &&
+      Math.abs(noseOffset[0]) <= 1.2 * eyeDist;
+    if (!plausible) continue;
     return {
-      points: [eye(landmarks.getLeftEye()), eye(landmarks.getRightEye()), [nose.x, nose.y]],
+      points: [leftEye, rightEye, [nose[0], nose[1]]],
       box: { x: box.x, y: box.y, width: box.width, height: box.height },
       full: landmarks.positions.map(p => [p.x, p.y]),
     };
   }
   return null;
+}
+
+/** Diagnostic: what each detector pass sees (raw detection + gate values). */
+export async function detectDetails(canvas: HTMLCanvasElement): Promise<unknown[]> {
+  await ensureModels();
+  const out: unknown[] = [];
+  for (const options of [
+    new TinyFaceDetectorOptions({ inputSize: 320, scoreThreshold: 0.05 }),
+    new TinyFaceDetectorOptions({ inputSize: 128, scoreThreshold: 0.05 }),
+    new TinyFaceDetectorOptions({ inputSize: 512, scoreThreshold: 0.05 }),
+    new TinyFaceDetectorOptions({ inputSize: 416, scoreThreshold: 0.05 }),
+  ]) {
+    const face = await detectSingleFace(canvas, options).withFaceLandmarks();
+    if (!face) { out.push({ inputSize: options.inputSize, detected: false }); continue; }
+    const box = face.detection.box;
+    const landmarks = face.unshiftedLandmarks.shiftBy(Math.max(0, Math.floor(box.x)), Math.max(0, Math.floor(box.y)));
+    const eye = (points: ReadonlyArray<{ x: number; y: number }>): [number, number] => [
+      points.reduce((sum, p) => sum + p.x, 0) / points.length,
+      points.reduce((sum, p) => sum + p.y, 0) / points.length,
+    ];
+    const leftEye = eye(landmarks.getLeftEye());
+    const rightEye = eye(landmarks.getRightEye());
+    const nose = noseTip(landmarks);
+    const eyeDist = Math.hypot(rightEye[0] - leftEye[0], rightEye[1] - leftEye[1]);
+    const noseOffset = [nose ? nose[0] - (leftEye[0] + rightEye[0]) / 2 : NaN, nose ? nose[1] - (leftEye[1] + rightEye[1]) / 2 : NaN];
+    out.push({
+      inputSize: options.inputSize,
+      score: face.detection.score.toFixed(3),
+      box: { x: Math.round(box.x), y: Math.round(box.y), w: Math.round(box.width), h: Math.round(box.height) },
+      eyeDist: eyeDist.toFixed(1),
+      eyeDistOverW: (eyeDist / box.width).toFixed(3),
+      noseYoverEye: (noseOffset[1] / eyeDist).toFixed(3),
+      noseXoverEye: (noseOffset[0] / eyeDist).toFixed(3),
+      imgW: canvas.width, imgH: canvas.height,
+    });
+  }
+  return out;
 }
 
 /**

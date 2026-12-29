@@ -3,7 +3,13 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ChangeEvent, DragEvent, MouseEvent } from "react";
 import { ToolFrame, Dropzone, PrimaryAction } from "@/components/Layout";
-import { ensureModels, swapFaces, type AnchorSet } from "./faceSwapModel";
+import { ensureModels, swapFaces, detectDetails, type AnchorSet } from "./faceSwapModel";
+
+// Diagnostic hook for the sample harness (reads detection gate values in the
+// page context where the models are loaded).
+if (typeof window !== "undefined") {
+  (window as unknown as { __fsDebug?: typeof detectDetails }).__fsDebug = detectDetails;
+}
 import type { UiStrings } from "@/lib/ui-strings";
 
 type Loaded = { url: string; file: File; img: HTMLImageElement };
@@ -61,6 +67,13 @@ export function FaceSwapTool({ label, strings }: { label: string; strings: UiStr
   // a change event must survive the re-renders a run causes, and the download
   // reads the live value at click time.
   const formatRef = useRef<HTMLSelectElement | null>(null);
+  // A format chosen before hydration (the DOM select carries the visitor's
+  // value) becomes the tool's format at mount, so the download always
+  // encodes what the control shows.
+  useEffect(() => {
+    const select = formatRef.current;
+    if (select && select.value === "jpeg") setFormat("jpeg");
+  }, []);
   const busy = phase === "working";
 
   const revision = useRef(0);
@@ -325,7 +338,7 @@ export function FaceSwapTool({ label, strings }: { label: string; strings: UiStr
         <>
           <p>
             <label htmlFor="output-format">{strings.formatLabel}</label>
-            <select id="output-format" ref={formatRef} defaultValue="png" onChange={(e) => setFormat(e.target.value as "png" | "jpeg")}>
+            <select id="output-format" ref={formatRef} onChange={(e) => setFormat(e.target.value as "png" | "jpeg")}>
               <option value="png">PNG</option>
               <option value="jpeg">JPEG</option>
             </select>
