@@ -4,8 +4,9 @@
 // the closing action. Each policy page is its own component file and passes
 // its own content; nothing here invents copy.
 import { Cards, Closing, Faq, Section, inline } from "@/components/Layout";
+import { CopyTable } from "@/components/copy";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
-import type { PageContent } from "@/lib/content";
+import type { PageContent, PageTable } from "@/lib/content";
 import type { SiteConfig } from "@/lib/site-config";
 
 type DocSection = {
@@ -13,6 +14,7 @@ type DocSection = {
   title: string;
   body?: string;
   items?: { title: string; body: string }[];
+  table?: PageTable;
 };
 
 type DocProps = {
@@ -72,6 +74,7 @@ export default function DocPage({ content, config, bandOn }: DocProps) {
                 ))}
               </Cards>
             ) : null}
+            <CopyTable table={section.table} />
           </Section>
         ))}
 

@@ -44,7 +44,20 @@
           "title": "Public figures",
           "body": "Do not swap a politician, actor or athlete's face. You cannot get their consent, and the result reads as impersonation even when the edit itself is harmless."
         }
-      ]
+      ],
+      "table": {
+        "caption": "Who a swap needs permission from",
+        "columns": ["Whose photo", "Consent needed", "Why"],
+        "rows": [
+          { "cells": ["Your own face", "No", "You hold the rights to edit and share it"] },
+          { "cells": ["People you know", "Yes, from both", "Both people in the swap must agree"] },
+          { "cells": ["Group photos", "Yes, from every visible face", "One moving face still touches the others"] },
+          { "cells": ["People you do not know", "Cannot be given", "You have no way to ask them"] },
+          { "cells": ["Children and teens", "Never", "Off limits, parent approval does not change it"] },
+          { "cells": ["Publishing or selling", "Consent must cover that use", "A private-joke yes is not a paid-ad yes"] },
+          { "cells": ["Public figures", "Do not swap", "Reads as impersonation even when harmless"] }
+        ]
+      }
     },
     {
       "id": "output-labelling",

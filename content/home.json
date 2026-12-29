@@ -279,7 +279,17 @@
           "title": "Labelled output",
           "body": "The result's edited label is added automatically and cannot be turned off."
         }
-      ]
+      ],
+      "table": {
+        "caption": "Limits at a glance",
+        "columns": ["", "What to expect"],
+        "rows": [
+          { "cells": ["Multiple faces", "Pick the face to swap; tiny or turned-away faces may not be found"] },
+          { "cells": ["File types", "JPEG and PNG, under 10 MB"] },
+          { "cells": ["Editing after the swap", "Adjust position before swapping, then edit the downloaded file elsewhere"] },
+          { "cells": ["Output label", "The edited label is automatic and cannot be turned off"] }
+        ]
+      }
     }
   ],
   "faq": [

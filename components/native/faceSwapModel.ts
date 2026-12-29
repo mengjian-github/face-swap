@@ -38,8 +38,11 @@ async function findFace(canvas: HTMLCanvasElement): Promise<AnchorSet | null> {
     const h = canvas.height;
     const minDim = Math.min(w, h);
     if (face.detection.score < 0.5) continue;
-    if (box.width < minDim * 0.04 || box.x < -w * 0.02 || box.y < -h * 0.02 ||
-        box.x + box.width > w * 1.02 || box.y + box.height > h * 1.02) continue;
+    // The tiny detector's box routinely overshoots the photo edge, including
+    // on close-up portraits, so the box only gets a sanity range and the
+    // face is judged by its landmarks below, not by where its box sits.
+    if (box.width < minDim * 0.04 || box.width > Math.max(w, h) * 3 ||
+        box.height > h * 4) continue;
     const raw = face.landmarks.positions;
     const lEye = raw.slice(36, 42);
     const rEye = raw.slice(42, 48);
