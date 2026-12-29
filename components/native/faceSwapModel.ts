@@ -28,6 +28,37 @@ function noseTip(landmarks: { getNose(): ReadonlyArray<{ x: number; y: number }>
   return [tip.x, tip.y];
 }
 
+/**
+ * Mean absolute luminance gradient inside the detection box, normalised per
+ * pixel. A real face is full of feature edges (eyes, nostrils, lips); a flat
+ * synthetic patch — a solid rectangle on a colour field — is almost uniform,
+ * so its gradient stays near zero. Used to reject such patches even when the
+ * detector returns a confident box and plausible landmarks.
+ */
+function textureScore(canvas: HTMLCanvasElement, box: { x: number; y: number; width: number; height: number }): number {
+  const x0 = Math.max(0, Math.floor(box.x));
+  const y0 = Math.max(0, Math.floor(box.y));
+  const x1 = Math.min(canvas.width - 1, Math.floor(box.x + box.width));
+  const y1 = Math.min(canvas.height - 1, Math.floor(box.y + box.height));
+  if (x1 - x0 < 4 || y1 - y0 < 4) return 0;
+  const ctx = canvas.getContext("2d", { willReadFrequently: true })!;
+  const { data } = ctx.getImageData(x0, y0, x1 - x0 + 1, y1 - y0 + 1);
+  const w = x1 - x0 + 1;
+  const lum = (i: number): number => 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+  let sum = 0;
+  let n = 0;
+  for (let y = 1; y < y1 - y0; y++) {
+    for (let x = 1; x < w - 1; x++) {
+      const i = (y * w + x) * 4;
+      const gx = Math.abs(lum(i + 4) - lum(i - 4));
+      const gy = Math.abs(lum(i + 4 * w) - lum(i - 4 * w));
+      sum += (gx + gy) / 2;
+      n++;
+    }
+  }
+  return n > 0 ? sum / n : 0;
+}
+
 async function findFace(canvas: HTMLCanvasElement): Promise<AnchorSet | null> {
   await ensureModels();
   // Use smaller detector inputs for tightly framed portraits. Larger
@@ -65,6 +96,8 @@ async function findFace(canvas: HTMLCanvasElement): Promise<AnchorSet | null> {
       Math.abs(noseOffset[1]) >= 0.15 * eyeDist && Math.abs(noseOffset[1]) <= 2.5 * eyeDist &&
       Math.abs(noseOffset[0]) <= 1.2 * eyeDist;
     if (!plausible) continue;
+    const texture = textureScore(canvas, box);
+    if (texture < 0.35) continue;
     return {
       points: [leftEye, rightEye, [nose[0], nose[1]]],
       box: { x: box.x, y: box.y, width: box.width, height: box.height },
@@ -106,6 +139,7 @@ export async function detectDetails(canvas: HTMLCanvasElement): Promise<unknown[
       noseYoverEye: (noseOffset[1] / eyeDist).toFixed(3),
       noseXoverEye: (noseOffset[0] / eyeDist).toFixed(3),
       imgW: canvas.width, imgH: canvas.height,
+      texture: textureScore(canvas, box).toFixed(2),
     });
   }
   return out;
