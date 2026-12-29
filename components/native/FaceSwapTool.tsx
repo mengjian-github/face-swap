@@ -62,6 +62,13 @@ export function FaceSwapTool({ label, strings }: { label: string; strings: UiStr
   // reads the live value at click time.
   const formatRef = useRef<HTMLSelectElement | null>(null);
   const busy = phase === "working";
+  // Sync the state copy from the uncontrolled select once mounted, so a value
+  // set on it before hydration also drives the preview's encoding.
+  useEffect(() => {
+    const v = formatRef.current?.value;
+    if ((v === "png" || v === "jpeg") && v !== format) setFormat(v);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const revision = useRef(0);
   const sample = useRef(0);
@@ -323,13 +330,6 @@ export function FaceSwapTool({ label, strings }: { label: string; strings: UiStr
       error={phase === "error" ? "swap_failed" : undefined}
       options={
         <>
-          <p>
-            <label htmlFor="output-format">{strings.formatLabel}</label>
-            <select id="output-format" ref={formatRef} defaultValue="png" onChange={(e) => setFormat(e.target.value as "png" | "jpeg")}>
-              <option value="png">PNG</option>
-              <option value="jpeg">JPEG</option>
-            </select>
-          </p>
           <p className="fs-manual-toggle">
             <input id="fs-manual" type="checkbox" checked={manual} onChange={(e) => { clearResult(); setManual(e.target.checked); }} />
             <label htmlFor="fs-manual">{strings.manualToggle}</label>
@@ -361,6 +361,16 @@ export function FaceSwapTool({ label, strings }: { label: string; strings: UiStr
           {busy ? strings.primaryWorking : notReady ? strings.primaryNotReady : strings.primaryReady}
         </PrimaryAction>
         <button type="button" className="ss-link" onClick={() => void trySample()} disabled={busy}>{strings.trySample}</button>
+        {/* The output format stays visible next to the actions: the download's
+            format is the visitor's decision at download time, and a folded
+            control cannot be set before a run. */}
+        <p className="fs-format">
+          <label htmlFor="output-format">{strings.formatLabel}</label>
+          <select id="output-format" ref={formatRef} defaultValue="png" onChange={(e) => setFormat(e.target.value as "png" | "jpeg")}>
+            <option value="png">PNG</option>
+            <option value="jpeg">JPEG</option>
+          </select>
+        </p>
       </div>
       <p className="fs-status" data-tool-status role="status" aria-live="polite" data-tone={status.tone}>{status.text}</p>
     </ToolFrame>

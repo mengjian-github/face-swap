@@ -506,6 +506,26 @@ input[type="range"] { accent-color: var(--accent); }
 .fs-download-link:hover { background: #0b2a19; color: var(--on-accent); }
 .fs-download-link:active { background: #071c11; transform: translateY(1px); }
 
+/* output format pick, beside the actions */
+.fs-format {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs, 8px);
+  margin: 0;
+  font-size: var(--step--1, 14px);
+  color: var(--text-muted, inherit);
+}
+.fs-format select {
+  box-sizing: border-box;
+  min-block-size: var(--ss-control, 44px);
+  padding: 8px 12px;
+  border: 1px solid var(--line, color-mix(in srgb, currentColor 30%, transparent));
+  border-radius: var(--radius-control, var(--radius, 8px));
+  background: var(--surface, transparent);
+  color: var(--text, CanvasText);
+  font: inherit;
+}
+
 /* media (example figures) */
 .fs-media {
   background: var(--surface);
