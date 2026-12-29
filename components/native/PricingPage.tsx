@@ -1,8 +1,9 @@
 // Pricing: the visitor came to compare what is free and what a plan buys.
 // The approved copy renders in the site's system — h1, lead, the plans side by
 // side with one action each, the comparison table in a scroll wrapper, the FAQ
-// and the closing action. Free-first launch: a paid plan is shown as coming
-// soon, with no checkout control.
+// and the closing action. Free-first launch: the free plan keeps the tool CTA;
+// every paid tier has its own checkout control, the monthly and the annual one
+// alike (a toggle-less page keeps both sets in the HTML).
 import { Closing, Faq, Section, inline } from "@/components/Layout";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import type { PageContent } from "@/lib/content";
@@ -41,6 +42,12 @@ export default function PricingPage({
     (section) => section.id !== "plans" && section.id !== "compare" && section.id !== "closing",
   );
   const freeCta = ctas.find((cta) => cta.href === "/" && !cta.action) ?? ctas[0];
+  // The pricing contract's tiers, one period each; the order matters (Pro is matched before Studio).
+  const tiers: { match: RegExp; monthly: string; annual: string }[] = [
+    { match: /pro/i, monthly: "pro", annual: "pro-annual" },
+    { match: /studio/i, monthly: "studio", annual: "studio-annual" },
+  ];
+  const tiersFor = (title: string) => tiers.find((tier) => tier.match.test(title));
 
   return (
     <>
@@ -83,11 +90,26 @@ export default function PricingPage({
                             {freeCta.label}
                           </a>
                         ) : null
-                      ) : (
-                        <span className="ss-badge ss-badge-amber" data-shipsite-wait-offer="waitlist">
-                          Coming soon
-                        </span>
-                      )}
+                      ) : tiersFor(item.title) ? (
+                        <>
+                          <a
+                            className="ss-primary"
+                            href={`/api/pay/checkout?plan=${tiersFor(item.title)!.monthly}`}
+                            data-shipsite-checkout
+                            data-product={tiersFor(item.title)!.monthly}
+                          >
+                            Get monthly
+                          </a>{" "}
+                          <a
+                            className="ss-secondary"
+                            href={`/api/pay/checkout?plan=${tiersFor(item.title)!.annual}`}
+                            data-shipsite-checkout
+                            data-product={tiersFor(item.title)!.annual}
+                          >
+                            Get annual
+                          </a>
+                        </>
+                      ) : null}
                     </p>
                   </article>
                 ))}

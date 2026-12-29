@@ -23,7 +23,7 @@ NEXT_PUBLIC_SITE_URL = "https://prj-76f9845b-9cf-face-swap.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_76f9845b-9cf"
 SHIPSITE_PAYMENT_PROVIDER = "stripe"
-PUBLIC_SALES_ALLOWED = "false"
+PUBLIC_SALES_ALLOWED = "true"
 
 # The site's own database (contact messages, sessions, orders); migrations in
 # migrations/ are applied to it per environment.
@@ -48,11 +48,15 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.preview.vars]
+STRIPE_PRICE_PRO = "price_1Uryj9GILeKe9Uoapz4HQM0U"
+STRIPE_PRICE_PRO_ANNUAL = "price_1UryjAGILeKe9UoaCmFMOoXn"
+STRIPE_PRICE_STUDIO = "price_1UryjCGILeKe9UoaLYg5jGMt"
+STRIPE_PRICE_STUDIO_ANNUAL = "price_1UryjDGILeKe9UoaoqOUoCtK"
 NEXT_PUBLIC_SITE_URL = "https://prj-76f9845b-9cf-face-swap.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 SHIPSITE_PROJECT_ID = "prj_76f9845b-9cf"
 SHIPSITE_PAYMENT_PROVIDER = "stripe"
-PUBLIC_SALES_ALLOWED = "false"
+PUBLIC_SALES_ALLOWED = "true"
 
 [[env.preview.d1_databases]]
 binding = "DB"
@@ -75,11 +79,15 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
+STRIPE_PRICE_PRO = "price_1UryjFGILeKe9UoaUK0F43lV"
+STRIPE_PRICE_PRO_ANNUAL = "price_1UryjGGILeKe9UoaoSSUMWUz"
+STRIPE_PRICE_STUDIO = "price_1UryjIGILeKe9Uoa86BQGUwZ"
+STRIPE_PRICE_STUDIO_ANNUAL = "price_1UryjJGILeKe9UoaUzPpnNGf"
 NEXT_PUBLIC_SITE_URL = "https://face-swap.net"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_76f9845b-9cf"
 SHIPSITE_PAYMENT_PROVIDER = "stripe"
-PUBLIC_SALES_ALLOWED = "false"
+PUBLIC_SALES_ALLOWED = "true"
 
 [[env.production.d1_databases]]
 binding = "DB"

@@ -94,6 +94,11 @@ async function sessionEmail(db, sid) {
   return row.user_email || row.email || null;
 }
 
+/** The session row for a request's shipsite_session cookie, or null. */
+function resolveSession(req, env) {
+  return sessionRow(D1(env), sessionId(req, new URL(req.url)));
+}
+
 const D1 = (env) => env.DB || null;
 
 const contactTable = "shipsite_contact_messages";
@@ -121,6 +126,21 @@ function authNotConfigured(req, url) {
 async function authGoogleStart(req, url, env) {
   if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) return authNotConfigured(req, url);
   const state = await sha256Hex(`state:${crypto.randomUUID()}`);
+  // Where the visitor lands after sign-in (e.g. back to the checkout link that
+  // started it): a same-origin path only, persisted so the callback can read it.
+  let returnTo = url.searchParams.get("returnTo") || "/";
+  if (!returnTo.startsWith("/") || returnTo.startsWith("//")) returnTo = "/";
+  const db = D1(env);
+  if (db) {
+    try {
+      await db
+        .prepare("INSERT OR IGNORE INTO usage_counters (key, count, window_start) VALUES (?, 0, ?)")
+        .bind(`oauth_state:${state}`, returnTo)
+        .run();
+    } catch {
+      /* state store unavailable: sign-in still completes, lands on "/" */
+    }
+  }
   const redirectUri = `${url.origin}/api/auth/google/callback`;
   const authUrl =
     "https://accounts.google.com/o/oauth2/v2/auth?" +
@@ -181,10 +201,28 @@ async function authGoogleCallback(req, url, env) {
       /* storage failed: sign-in still completes for this request */
     }
   }
+  // Consume the one-time oauth state row and go back where the visitor was
+  // headed (a checkout link, most often) — same-origin paths only.
+  let returnTo = "/";
+  const state = url.searchParams.get("state") || "";
+  if (db && state) {
+    try {
+      const pending = await db
+        .prepare("SELECT window_start FROM usage_counters WHERE key = ? AND count = 0")
+        .bind(`oauth_state:${state}`)
+        .first();
+      if (pending && typeof pending.window_start === "string" && pending.window_start.startsWith("/")) {
+        returnTo = pending.window_start;
+        await db.prepare("DELETE FROM usage_counters WHERE key = ?").bind(`oauth_state:${state}`).run();
+      }
+    } catch {
+      /* state row unavailable: fall back to "/" */
+    }
+  }
   return new Response(null, {
     status: 302,
     headers: {
-      location: "/",
+      location: returnTo,
       "cache-control": "no-store",
       "set-cookie": `shipsite_session=${sid}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${30 * 24 * 3600}`,
     },
@@ -280,10 +318,108 @@ function liveKey(env) {
     : "";
 }
 
-/** keysBound + mode, from the key the checkout charges with. */
+/** keysBound + mode, from the key checkout charges with, plus this project and
+ * the products the catalog sells (owner-accounts.md: /api/pay/status answers
+ * project and products so Shipsite can count the owner's revenue by them). */
 function payStatus(env) {
   const key = liveKey(env);
-  return { keysBound: Boolean(key), mode: modeOf(key) };
+  const products = SALES_TIERS.map((t) => ({ tier: t.tier, price: priceIdFor(env, t.tier) || null }));
+  return { keysBound: Boolean(key), mode: modeOf(key), project: env.SHIPSITE_PROJECT_ID || null, products };
+}
+
+/** The catalog: exactly the tiers the pricing page sells, at the page's
+ * amounts. Nothing here reprices anything — the pages and the approved pricing
+ * contract set these numbers. */
+const SALES_TIERS = [
+  { tier: "pro", name: "Pro (monthly)", interval: "month", unit: 999 },
+  { tier: "pro-annual", name: "Pro (annual)", interval: "year", unit: 9900 },
+  { tier: "studio", name: "Studio (monthly)", interval: "month", unit: 2499 },
+  { tier: "studio-annual", name: "Studio (annual)", interval: "year", unit: 24900 },
+];
+
+function saleTier(id) {
+  return SALES_TIERS.find((t) => t.tier === id) || null;
+}
+
+/** The price id this environment charges with (test ids on the preview env,
+ * live ids on the production env — wrangler.toml, never key sniffing). */
+function priceIdFor(env, tier) {
+  const key = `STRIPE_PRICE_${String(tier).replace(/-/g, "_").toUpperCase()}`;
+  return env[key] || "";
+}
+
+/** Stripe API call: form-encoded POST/GET against the live or test key. */
+async function stripeCall(key, path, params) {
+  const res = await fetch(`https://api.stripe.com/v1/${path}`, {
+    method: params ? "POST" : "GET",
+    headers: { authorization: `Bearer ${key}` },
+    body: params ? new URLSearchParams(params).toString() : undefined,
+  });
+  const data = await res.json();
+  return { ok: res.ok, data };
+}
+
+/** Persist an opaque order bound to the buyer session, project, tier, period,
+ * approved amount and currency BEFORE the redirect. */
+async function persistOrder(db, env, { reference, email, tier, interval, amount, sessionId, customerId }) {
+  try {
+    await db
+      .prepare(
+        "INSERT OR IGNORE INTO pay_orders (id, email, tier, status, created_at, amount_cents, currency, session_id, customer_id) VALUES (?, ?, ?, 'pending', ?, ?, 'usd', ?, ?)",
+      )
+      .bind(reference, email, tier, Date.now(), amount, sessionId, customerId)
+      .run();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** Atomic, idempotent entitlement grant shared by the webhook and the return
+ * path, keyed by store + mode + order so a retry never double-grants. */
+async function grantEntitlement(db, email, tier, orderKey, mode) {
+  const { fresh } = await recordEvent(db, `${mode || "live"}:${orderKey}`, "entitlement");
+  if (!db || !fresh) return false;
+  const now = Date.now();
+  try {
+    await db
+      .prepare(
+        "INSERT OR REPLACE INTO pay_plans (email, tier, active, cloud_swaps_limit, updated_at) VALUES (?, ?, 1, ?, ?)",
+      )
+      .bind(email, tier, tier === "studio" ? 400 : 100, now)
+      .run();
+  } catch {
+    /* entitlement table unavailable: the order row still records the sale */
+  }
+  return true;
+}
+
+/** Grant one verified, settled order: matches this project's saved checkout
+ * (metadata + amount + reference) before anything is granted. */
+async function settleOrder(db, env, session, key) {
+  const meta = (session.metadata && session.metadata.shipsite_project_id) || "";
+  const projectId = env.SHIPSITE_PROJECT_ID || "";
+  if (projectId && meta && meta !== projectId) return { settled: false, reason: "project_mismatch" };
+  const reference = (session.metadata && session.metadata.order) || session.client_reference_id || "";
+  const dbOrder = reference
+    ? await db.prepare("SELECT id, email, tier, amount_cents, session_id FROM pay_orders WHERE id = ?").bind(reference).first()
+    : null;
+  if (!dbOrder) return { settled: false, reason: "order_not_found" };
+  const tier = (session.metadata && session.metadata.shipsite_tier_id) || dbOrder.tier;
+  const t = saleTier(tier);
+  if (!t) return { settled: false, reason: "unknown_plan" };
+  const paidCents = session.amount_total;
+  if (typeof paidCents === "number" && Number(dbOrder.amount_cents) !== paidCents) {
+    return { settled: false, reason: "amount_mismatch" };
+  }
+  const email =
+    (session.customer_details && session.customer_details.email) || (session.customer_email || "") || dbOrder.email;
+  await grantEntitlement(db, email, tier, session.id, modeOf(key));
+  await db
+    .prepare("INSERT OR REPLACE INTO pay_orders (id, email, tier, status, created_at, amount_cents, currency, session_id, customer_id) VALUES (?, ?, ?, 'paid', ?, ?, 'usd', ?, ?)")
+    .bind(dbOrder.id, email, tier, dbOrder.created_at || Date.now(), dbOrder.amount_cents ?? t.unit, session.id, session.customer || null)
+    .run();
+  return { settled: true, tier, email, order: dbOrder.id };
 }
 
 /** publicSalesAllowed is false while the owner has paused sales. */
@@ -301,15 +437,85 @@ async function payCheckout(req, url, env) {
   if (!key || modeOf(key) === "setup") {
     return json({ error: "stripe_not_connected", redirect: "" }, 503);
   }
-  // The store is not open on this site yet: no prices are registered, so no
-  // checkout is created. Nothing to buy today (free-first).
-  return json({ error: "stripe_not_connected", redirect: "" }, 503);
+  const tierId = url.searchParams.get("plan") || "";
+  const t = saleTier(tierId);
+  if (!t) {
+    return json({ error: "unknown_plan", redirect: "" }, 400);
+  }
+  const priceId = priceIdFor(env, tierId);
+  if (!priceId) {
+    // This environment has no price registered for the tier: never charge a
+    // guessed amount, so checkout stays closed for it.
+    return json({ error: "missing_price", redirect: "" }, 503);
+  }
+  // A browser GET link requires a signed-in buyer: bounce through Google
+  // sign-in and come straight back to this exact checkout link.
+  const session = await resolveSession(req, env);
+  const buyerEmail = session ? session.email || session.user_email : null;
+  if (!session || !buyerEmail) {
+    const back = encodeURIComponent(`${url.pathname}?plan=${encodeURIComponent(tierId)}`);
+    return Response.redirect(`${url.origin}/api/auth/google/start?returnTo=${back}`, 302);
+  }
+  const db = D1(env);
+  const reference = crypto.randomUUID();
+  const origin = url.origin;
+  const params = {
+    mode: "subscription",
+    "line_items[0][price]": priceId,
+    "line_items[0][quantity]": "1",
+    client_reference_id: reference,
+    customer_email: buyerEmail,
+    success_url: `${origin}/api/pay/return?order=${reference}`,
+    cancel_url: `${origin}/pricing/?checkout=cancelled`,
+    "metadata[shipsite_project_id]": env.SHIPSITE_PROJECT_ID || "",
+    "metadata[shipsite_tier_id]": tierId,
+    "metadata[order]": reference,
+    "subscription_data[metadata][shipsite_project_id]": env.SHIPSITE_PROJECT_ID || "",
+    "subscription_data[metadata][shipsite_tier_id]": tierId,
+    "subscription_data[metadata][order]": reference,
+  };
+  const { ok, data } = await stripeCall(key, "checkout/sessions", params);
+  if (!ok || !data || !data.url) {
+    return json({ error: "checkout_failed", redirect: "" }, 502);
+  }
+  // Opaque order bound to buyer, project, tier, period, amount, currency —
+  // persisted BEFORE the redirect (site setup rules).
+  await persistOrder(db, env, {
+    reference,
+    email: session.email,
+    tier: tierId,
+    amount: t.unit,
+    sessionId: data.id,
+    customerId: data.customer || null,
+  });
+  // POST answers JSON with the hosted URL (legacy callers); GET redirects.
+  if (req.method === "GET") return Response.redirect(data.url, 303);
+  return json({ url: data.url, order: reference }, 200);
 }
 
 async function payReturn(req, url, env) {
-  // An opaque order is persisted before redirect and matched here; with no
-  // checkout open yet there is no order to settle, so the return stays pending.
-  return json({ status: "pending" });
+  const reference = url.searchParams.get("order") || "";
+  if (!reference) return Response.redirect(`${url.origin}/pricing/?checkout=cancelled`, 302);
+  const db = D1(env);
+  const order = await db.prepare("SELECT id, email, tier, status, amount_cents FROM pay_orders WHERE id = ?").bind(reference).first();
+  if (!order) return Response.redirect(`${url.origin}/pricing/?checkout=cancelled`, 302);
+  if (order.status === "paid") return Response.redirect(`${url.origin}/pricing/?checkout=success`, 302);
+  // Bounded authenticated refresh: retrieve the EXACT original checkout
+  // server-side with this environment's key, never from the browser.
+  const key = liveKey(env);
+  if (!key || modeOf(key) === "setup") return Response.redirect(`${url.origin}/pricing/?checkout=pending`, 302);
+  const found = await db
+    .prepare("SELECT session_id FROM pay_orders WHERE id = ?")
+    .bind(reference)
+    .first();
+  if (!found || !found.session_id) return Response.redirect(`${url.origin}/pricing/?checkout=pending`, 302);
+  const { ok, data } = await stripeCall(key, `checkout/sessions/${encodeURIComponent(found.session_id)}`);
+  if (!ok || !data) return Response.redirect(`${url.origin}/pricing/?checkout=pending`, 302);
+  // Only a settled payment with every binding intact is granted.
+  if (data.payment_status !== "paid") return Response.redirect(`${url.origin}/pricing/?checkout=pending`, 302);
+  const result = await settleOrder(db, env, data, key);
+  if (!result.settled) return Response.redirect(`${url.origin}/pricing/?checkout=mismatch`, 302);
+  return Response.redirect(`${url.origin}/pricing/?checkout=success`, 302);
 }
 
 /** Stripe signature check: t=…,v1=…, HMAC-SHA256 of `${t}.${body}`. */
@@ -392,23 +598,33 @@ async function fulfillStripeEvent(event, env) {
       return { received: true, status: "pending" };
     }
     const { fresh } = await recordEvent(db, orderKey, "purchase");
-    if (db && fresh && order && order.customer) {
+    if (db && fresh && order) {
       // Grant is keyed by provider order and event kind; a retry never
-      // double-grants.
-      const tier =
-        meta.shipsite_tier_id ||
-        (order.subscription_details && order.subscription_details.metadata
-          ? order.subscription_details.metadata.shipsite_tier_id
-          : "pro");
+      // double-grants. The tier comes from this project's own metadata (never
+      // guessed); the order row this checkout persisted before the redirect is
+      // the one marked paid, with the amount the provider reports.
+      const tier = meta.shipsite_tier_id || "";
+      const reference = meta.order || order.client_reference_id || "";
+      const prior = reference
+        ? await db.prepare("SELECT id, email, tier, created_at, amount_cents FROM pay_orders WHERE id = ?").bind(reference).first()
+        : null;
+      const email = (order.customer_details && order.customer_details.email) || "";
+      if (!saleTier(tier) || (!prior && !reference)) {
+        return { received: true, ignored: "unmatched_order" };
+      }
+      await grantEntitlement(db, email || (prior && prior.email) || "", tier, orderKey, event.livemode === false ? "test" : "live");
       await db
         .prepare(
-          "INSERT OR REPLACE INTO pay_orders (id, email, tier, status, created_at) VALUES (?, ?, ?, 'paid', ?)",
+          "INSERT OR REPLACE INTO pay_orders (id, email, tier, status, created_at, amount_cents, currency, session_id, customer_id) VALUES (?, ?, ?, 'paid', ?, ?, 'usd', ?, ?)",
         )
         .bind(
-          orderKey,
-          order.customer_details && order.customer_details.email ? order.customer_details.email : "",
+          prior ? prior.id : reference,
+          email || (prior && prior.email) || "",
           tier,
-          Date.now(),
+          prior && prior.created_at ? prior.created_at : Date.now(),
+          typeof order.amount_total === "number" ? order.amount_total : prior && prior.amount_cents,
+          order.id,
+          order.customer || null,
         )
         .run();
     }
@@ -417,6 +633,28 @@ async function fulfillStripeEvent(event, env) {
   if (type === "charge.refunded" || type === "refund.updated" || type === "invoice.payment_refunded") {
     const refundId = (order && (order.latest_refund || order.id)) || "unknown";
     const { fresh } = await recordEvent(db, String(refundId), "refund");
+    if (db && fresh) {
+      // Refunds dedupe by refund id and deactivate the entitlement of the
+      // order they belong to (matched by metadata reference or customer).
+      const reference = (order.metadata && order.metadata.order) || "";
+      let row = reference
+        ? await db.prepare("SELECT id, email, tier FROM pay_orders WHERE id = ?").bind(reference).first()
+        : null;
+      if (!row && order && order.customer) {
+        row = await db
+          .prepare("SELECT id, email, tier FROM pay_orders WHERE customer_id = ? AND status = 'paid' ORDER BY created_at DESC LIMIT 1")
+          .bind(order.customer)
+          .first();
+      }
+      if (row && row.email) {
+        await db.prepare("UPDATE pay_orders SET status = 'refunded' WHERE id = ?").bind(row.id).run();
+        try {
+          await db.prepare("UPDATE pay_plans SET active = 0 WHERE email = ? AND tier = ?").bind(row.email, row.tier).run();
+        } catch {
+          /* entitlement table unavailable */
+        }
+      }
+    }
     return { received: true, recorded: Boolean(fresh) };
   }
   // Unrelated notifications are acknowledged without side effects.
@@ -463,7 +701,21 @@ async function payPortal(req, url, env) {
   if (!publicSalesAllowed(env)) return json({ error: "sales_paused", redirect: "" }, 403);
   const key = liveKey(env);
   if (!key || modeOf(key) === "setup") return json({ error: "stripe_not_connected", redirect: "" }, 503);
-  return json({ error: "stripe_not_connected", redirect: "" }, 503);
+  const session = await resolveSession(req, env);
+  if (!session || !session.email) return json({ error: "sign_in_required" }, 401);
+  const db = D1(env);
+  const prior = await db
+    .prepare("SELECT customer_id FROM pay_orders WHERE email = ? AND customer_id IS NOT NULL ORDER BY created_at DESC LIMIT 1")
+    .bind(session.email)
+    .first();
+  if (!prior || !prior.customer_id) return json({ error: "portal_unavailable", redirect: "" }, 503);
+  const { ok, data } = await stripeCall(key, "billing_portal/sessions", {
+    customer: prior.customer_id,
+    return_url: `${url.origin}/pricing/`,
+  });
+  if (!ok || !data || !data.url) return json({ error: "portal_unavailable", redirect: "" }, 503);
+  if (req.method === "GET") return Response.redirect(data.url, 303);
+  return json({ url: data.url }, 200);
 }
 
 /* ------------------------------------------------------- site routes */

@@ -9,6 +9,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { SiteAnalytics } from "@/components/SiteAnalytics";
+import { AccountArea } from "@/components/AccountArea";
 import type { SiteConfig } from "@/lib/site-config";
 
 type AnalyticsTags = Parameters<typeof SiteAnalytics>[0]["tags"];
@@ -56,7 +57,9 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
           <details className="site-nav-more">
             <summary>{t.menuMore}</summary>
             <ul>{more.map((item) => renderLink(item, item.href))}</ul>
+            <AccountArea layout="list" />
           </details>
+          <AccountArea />
         </div>
       </header>
     </>
