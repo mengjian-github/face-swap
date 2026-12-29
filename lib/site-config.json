@@ -1572,6 +1572,7 @@
   ],
   "footerNote": "Face Swap is an independent tool run by its owner and is not affiliated with any other face swap service or AI provider. Free swaps run on your own device and that file is never uploaded; Pro and Studio send the photos you choose to this site's server for a cloud swap.",
   "contactEmail": "hello@face-swap.net",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -1579,7 +1580,6 @@
       "google_sign_in"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-QDBE9HLDRT",
     "clarity": "zwjksk0odh",
