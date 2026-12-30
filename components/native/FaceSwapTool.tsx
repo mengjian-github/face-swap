@@ -18,7 +18,8 @@ type Status = { text: string; tone?: "error" };
 type Format = "png" | "jpeg";
 // The format control speaks the capability contract's MIME values
 // ("image/png" / "image/jpeg"); the tool's state keeps its short form.
-const normFormat = (value: string): Format => (value === "image/jpeg" ? "jpeg" : "png");
+const normFormat = (value: string): Format =>
+  value === "image/jpeg" || value === "jpeg" || value === "jpg" ? "jpeg" : "png";
 
 const ACCEPT = "image/png,image/jpeg,image/webp";
 
@@ -71,6 +72,13 @@ export function FaceSwapTool({ label, strings }: { label: string; strings: UiStr
   // a change event must survive the re-renders a run causes, and the download
   // reads the live value at click time.
   const formatRef = useRef<HTMLSelectElement | null>(null);
+  const sourceRef = useRef<Loaded | null>(null);
+  const targetRef = useRef<Loaded | null>(null);
+  const loadingCount = useRef(0);
+  const runInFlight = useRef(false);
+  const runToken = useRef(0);
+  useEffect(() => { sourceRef.current = source; }, [source]);
+  useEffect(() => { targetRef.current = target; }, [target]);
   // A format chosen before hydration (the DOM select carries the visitor's
   // value) becomes the tool's format at mount, so the download always
   // encodes what the control shows.
@@ -85,6 +93,7 @@ export function FaceSwapTool({ label, strings }: { label: string; strings: UiStr
   const fileRevision = useRef({ source: 0, target: 0 });
   const clearResult = useCallback(() => {
     revision.current++;
+    runToken.current++;
     setResult(null);
     setResultUrl(null);
     setPhase("idle");
@@ -104,25 +113,28 @@ export function FaceSwapTool({ label, strings }: { label: string; strings: UiStr
     clearResult();
     sample.current++;
     const id = ++fileRevision.current[side];
-    if (side === "source") setSource(null); else setTarget(null);
-    if (!/^image\/(png|jpeg|webp)$/.test(file.type)) {
-      setStatus({ text: strings.statusBadFile, tone: "error" });
-      setPhase("error");
-      return;
-    }
-    if (file.size > 10 * 1024 * 1024) {
-      setStatus({ text: strings.statusBadFile, tone: "error" });
-      setPhase("error");
-      return;
-    }
+    loadingCount.current++;
     try {
+      if (side === "source") { setSource(null); sourceRef.current = null; }
+      else { setTarget(null); targetRef.current = null; }
+      if (!/^image\/(png|jpeg|webp)$/.test(file.type)) {
+        setStatus({ text: strings.statusBadFile, tone: "error" });
+        setPhase("error");
+        return;
+      }
+      if (file.size > 10 * 1024 * 1024) {
+        setStatus({ text: strings.statusBadFile, tone: "error" });
+        setPhase("error");
+        return;
+      }
       setStatus({ text: strings.statusReading });
       const loaded = await loadImage(file);
       if (id !== fileRevision.current[side]) {
         URL.revokeObjectURL(loaded.url);
         return;
       }
-      if (side === "source") setSource(loaded); else setTarget(loaded);
+      if (side === "source") { setSource(loaded); sourceRef.current = loaded; }
+      else { setTarget(loaded); targetRef.current = loaded; }
       setStatus({ text: strings.statusIdle });
       setPhase("idle");
       return loaded;
@@ -130,6 +142,8 @@ export function FaceSwapTool({ label, strings }: { label: string; strings: UiStr
       if (id !== fileRevision.current[side]) return;
       setStatus({ text: strings.statusBadFile, tone: "error" });
       setPhase("error");
+    } finally {
+      loadingCount.current--;
     }
   }, [strings, clearResult]);
 
@@ -189,9 +203,19 @@ export function FaceSwapTool({ label, strings }: { label: string; strings: UiStr
   const missing = !source ? strings.needSource : strings.needTarget;
 
   const run = useCallback(async (srcArg?: Loaded, tgtArg?: Loaded) => {
-    if (busy) return;
-    const src = srcArg ?? source;
-    const tgt = tgtArg ?? target;
+    if (runInFlight.current) return;
+    runInFlight.current = true;
+    try {
+    const token = runToken.current;
+    if (!srcArg || !tgtArg) {
+      const loadDeadline = Date.now() + 10_000;
+      while (loadingCount.current > 0 && Date.now() < loadDeadline) {
+        await new Promise((resolve) => setTimeout(resolve, 50));
+      }
+    }
+    if (token !== runToken.current) return;
+    const src = srcArg ?? sourceRef.current ?? source;
+    const tgt = tgtArg ?? targetRef.current ?? target;
     if (!src || !tgt) {
       setStatus({ text: missing, tone: "error" });
       setPhase("error");
@@ -236,10 +260,13 @@ export function FaceSwapTool({ label, strings }: { label: string; strings: UiStr
       setStatus({ text: message, tone: "error" });
       setPhase("error");
     }
-  }, [busy, clearResult, missing, manual, manualPts, notReady, source, strings, target]);
+    } finally {
+      runInFlight.current = false;
+    }
+  }, [clearResult, missing, manual, manualPts, source, strings, target]);
 
   const trySample = useCallback(async () => {
-    if (busy) return;
+    if (runInFlight.current) return;
     clearResult();
     const id = ++sample.current;
     fileRevision.current.source++;
@@ -267,7 +294,7 @@ export function FaceSwapTool({ label, strings }: { label: string; strings: UiStr
       setStatus({ text: strings.statusModelsUnavailable, tone: "error" });
       setPhase("error");
     }
-  }, [busy, clearResult, pick, run, strings]);
+  }, [clearResult, pick, run, strings]);
 
   const wells = (
     <>
@@ -321,17 +348,13 @@ export function FaceSwapTool({ label, strings }: { label: string; strings: UiStr
         </figcaption>
       </figure>
       <p className="fs-download">
-        <label className="fs-format" htmlFor="output-format">{strings.formatLabel}</label>
-        <select id="output-format" ref={formatRef} defaultValue="image/png" onChange={(e) => setFormat(normFormat(e.target.value))}>
-          <option value="image/png">PNG</option>
-          <option value="image/jpeg">JPEG</option>
-        </select>
+        
         <a className="fs-download-link" href={resultUrl} download={`face-swap-edited.${format === "png" ? "png" : "jpg"}`} onClick={onDownload}>{strings.download}</a>
       </p>
     </div>
   ) : phase === "error" ? (
     <div className="fs-result fs-result-error" data-tool-output data-state="error">
-      <p className="fs-status-text">{status?.text ?? strings.statusError}</p>
+      <p className="fs-status-text" data-tool-error role="alert">{status?.text ?? strings.statusError}</p>
       {status.text === strings.statusNoFace && <p className="fs-status-hint">{strings.statusNoFaceDetail}</p>}
     </div>
   ) : null;
@@ -347,6 +370,13 @@ export function FaceSwapTool({ label, strings }: { label: string; strings: UiStr
       error={phase === "error" ? "swap_failed" : undefined}
       options={
         <>
+          <p className="fs-manual-toggle">
+            <label className="fs-format" htmlFor="output-format">{strings.formatLabel}</label>{" "}
+            <select id="output-format" data-tool-input="output-format" ref={formatRef} value={format} onChange={(e) => setFormat(normFormat(e.target.value))}>
+              <option value="png">PNG</option>
+              <option value="jpeg">JPEG</option>
+            </select>
+          </p>
           <p className="fs-manual-toggle">
             <input id="fs-manual" type="checkbox" checked={manual} onChange={(e) => { clearResult(); setManual(e.target.checked); }} />
             <label htmlFor="fs-manual">{strings.manualToggle}</label>
