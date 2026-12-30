@@ -30,6 +30,7 @@ PUBLIC_SALES_ALLOWED = "false"
 [[d1_databases]]
 binding = "DB"
 database_name = "face-swap-net-db"
+database_id = "03961f46-700b-4438-8769-ca9061c757d8"
 
 [env.preview]
 name = "face-swap-net-preview"
@@ -57,6 +58,7 @@ PUBLIC_SALES_ALLOWED = "false"
 [[env.preview.d1_databases]]
 binding = "DB"
 database_name = "face-swap-net-db"
+database_id = "03961f46-700b-4438-8769-ca9061c757d8"
 
 [env.production]
 name = "face-swap-net"
@@ -84,3 +86,4 @@ PUBLIC_SALES_ALLOWED = "false"
 [[env.production.d1_databases]]
 binding = "DB"
 database_name = "face-swap-net-db"
+database_id = "03961f46-700b-4438-8769-ca9061c757d8"
