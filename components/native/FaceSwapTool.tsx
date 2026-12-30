@@ -18,7 +18,7 @@ type Status = { text: string; tone?: "error" };
 type Format = "png" | "jpeg";
 // The format control speaks the capability contract's MIME values
 // ("image/png" / "image/jpeg"); the tool's state keeps its short form.
-const normFormat = (value: string): Format => (value === "image/jpeg" ? "jpeg" : "png");
+const normFormat = (v: string): "png" | "jpeg" => (v === "image/jpeg" || v === "jpeg" || v === "jpg" ? "jpeg" : "png");
 
 const ACCEPT = "image/png,image/jpeg,image/webp";
 
@@ -321,7 +321,6 @@ export function FaceSwapTool({ label, strings }: { label: string; strings: UiStr
         </figcaption>
       </figure>
       <p className="fs-download">
-        <label className="fs-format" htmlFor="output-format">{strings.formatLabel}</label>
         <select id="output-format" ref={formatRef} defaultValue="image/png" onChange={(e) => setFormat(normFormat(e.target.value))}>
           <option value="image/png">PNG</option>
           <option value="image/jpeg">JPEG</option>
@@ -366,6 +365,13 @@ export function FaceSwapTool({ label, strings }: { label: string; strings: UiStr
       }
       optionsLabel={strings.moreOptions}
     >
+      <label className="fs-format" htmlFor="output-format">
+        {strings.formatLabel}
+        <select id="output-format" ref={formatRef} data-tool-input="output-format" value={format} onChange={(e) => { setFormat(normFormat(e.target.value)); }}>
+          <option value="png">PNG</option>
+          <option value="jpeg">JPEG</option>
+        </select>
+      </label>
       <div className="ss-action fs-run">
         <PrimaryAction
           hint={missing}
