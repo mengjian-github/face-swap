@@ -53,10 +53,12 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
           <nav className="site-nav" aria-label="Primary">
             <ul>{row.map((item) => renderLink(item, item.href))}</ul>
           </nav>
-          <details className="site-nav-more">
-            <summary>{t.menuMore}</summary>
-            <ul>{more.map((item) => renderLink(item, item.href))}</ul>
-          </details>
+          {more.length > 0 ? (
+            <details className="site-nav-more">
+              <summary>{t.menuMore}</summary>
+              <ul>{more.map((item) => renderLink(item, item.href))}</ul>
+            </details>
+          ) : null}
         </div>
       </header>
     </>

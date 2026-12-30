@@ -5,6 +5,7 @@ import type { SiteConfig } from "../../lib/site-config";
 import ConsentPage from "./ConsentPage";
 import ContactPage from "./ContactPage";
 import CookiesPage from "./CookiesPage";
+import FaceSwapAiPage from "./FaceSwapAiPage";
 import HomePage from "./HomePage";
 import PrivacyPage from "./PrivacyPage";
 import PricingPage from "./PricingPage";
@@ -27,6 +28,7 @@ export const nativeRoutes: Record<string, ComponentType<PageProps>> = {
   "/consent/": ConsentPage,
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,
+  "/face-swap-ai/": FaceSwapAiPage,
   "/pricing/": PricingPage,
   "/privacy/": PrivacyPage,
   "/refund/": RefundPage,

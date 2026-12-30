@@ -237,6 +237,17 @@
       "copyContractRef": "copy:8b77397c22dc992c0125d386fc06366b2eb1b7700862526ba5325bdbe0066d00",
       "verdict": "not_applicable",
       "lastModified": "2026-12-21"
+    },
+    {
+      "path": "/face-swap-ai/",
+      "contentKey": "face-swap-ai",
+      "role": "guide",
+      "title": "Face Swap AI: What It Is & How to Try It Free",
+      "description": "Learn what face swap AI is, how to judge a natural result, and try a local face swap with two adult photos in your browser. No upload, free PNG/JPEG export.",
+      "index": true,
+      "navLabel": "Face swap AI guide",
+      "lastModified": "2026-12-30",
+      "canonical": "/face-swap-ai/"
     }
   ],
   "nav": [
@@ -247,6 +258,10 @@
     {
       "label": "Pricing",
       "href": "/pricing/"
+    },
+    {
+      "label": "Face swap AI guide",
+      "href": "/face-swap-ai/"
     }
   ],
   "navGroups": [],
@@ -1532,6 +1547,10 @@
         {
           "label": "Pricing",
           "href": "/pricing/"
+        },
+        {
+          "label": "Face swap AI guide",
+          "href": "/face-swap-ai/"
         }
       ]
     },

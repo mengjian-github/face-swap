@@ -86,7 +86,7 @@
     {
       "id": "photos-on-device",
       "title": "Where a free swap runs",
-      "body": "The free swap is made on your own device. The photos you pick are opened by your browser, the face is aligned and blended there, and the result is offered as a download. No part of this path sends a file to the site.",
+      "body": "The free swap is made on your own device. The photos you pick are opened by your browser, the face is aligned and blended there, and the result is offered as a download. No part of this path sends a file to the site. For a local tryout and how the face models work in your browser, see the [Face Swap AI guide](/face-swap-ai/).",
       "items": [
         {
           "title": "No upload",

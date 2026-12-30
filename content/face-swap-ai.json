@@ -1,0 +1,134 @@
+{
+  "title": "Face Swap AI: What It Is & How to Try It Free",
+  "description": "Learn what face swap AI is, how to judge a natural result, and try a local face swap with two adult photos in your browser. No upload, free PNG/JPEG export.",
+  "h1": "Face Swap AI: What It Is and How to Try It Yourself",
+  "heroText": "Face swap AI blends a source face's features into a target photo, and on Face Swap that work runs locally in your browser. Results still need quality checks, because alignment, colour and boundary blending can each give the edit away. Start with clear portraits of consenting adults and inspect the result before sharing it.",
+  "ctas": [
+    {
+      "label": "Open the full face swap tool",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "Try face swap AI here",
+      "body": "The swap needs a recent browser, as `/` states; update yours if loading or processing fails. Use the existing Source image and Target image controls below, or [open the full tool](/)."
+    },
+    {
+      "id": "worked-example",
+      "title": "Editable example: from inputs to export",
+      "body": "The tool includes a built-in sample pair, introduced on `/` as \"A sample pair is there too\". These original illustrations let you practise without choosing your own photos first, and the examples below come from running that same local pipeline. Nothing about the sample is locked: replacing a file in either slot makes the walkthrough yours. Free local swaps need no account, carry no watermark and have no usage count.",
+      "items": [
+        {
+          "title": "Source image: start with the built-in face",
+          "body": "Leave the sample source in place for a baseline run. Notice its face angle, where the eyes sit and how much of the forehead is visible. To edit the example, load one clear adult portrait into Source image instead; the target slot stays unchanged. A front-facing, uncovered source gives the anchor detector more dependable landmarks to work with."
+        },
+        {
+          "title": "Target image: keep a composition you can judge",
+          "body": "Keep the sample target for your first run, or choose a target photo with one prominent adult face, readable lighting and some room around the hairline. The target supplies the pose, background, clothing and general colour context. Swapping inputs reverses which features move and which scene remains, so keep track of which slot holds which photo."
+        },
+        {
+          "title": "Anchor check: use Check the fit before swapping",
+          "body": "Open Check the fit and inspect the detected anchors against eyes, nose, mouth and jaw. They should sit on the corresponding features, not on hair, a collar or an adjacent person. If a point is misplaced, adjust the anchors there and check the fit again. This step is also the fallback when automatic face detection cannot find a usable face."
+        },
+        {
+          "title": "Run Swap faces and read the differences",
+          "body": "Run Swap faces, then compare the preview with the target photo. A sound baseline replaces the target's facial features while leaving most of the surrounding scene alone; the eye line follows the fitted anchors, and the blended area shifts toward the target's colour context. If the fit was corrected, the exported change should follow those corrected points rather than the earlier off-centre placement."
+        },
+        {
+          "title": "Export only after a second look",
+          "body": "View the result at normal viewing size, then zoom in around the forehead, jaw and any glasses or hair overlap. When it holds up, export PNG or JPEG and inspect the downloaded file itself. Exporting does not improve a bad fit: if you spot a seam after download, return to Check the fit or change an input and run the swap again."
+        }
+      ]
+    },
+    {
+      "id": "how-pipeline-works",
+      "title": "How alignment, colour and edges work",
+      "body": "This face swap AI is a local warping and blending pipeline, not a system that invents a new scene around your portrait. It finds facial anchors, maps the source geometry onto the target, adjusts colour toward the target photo and softens the join between the swapped region and the surrounding skin. Understanding those stages tells you what to fix when an output looks wrong. You can also verify the local behaviour yourself: after the page has finished loading, open your browser's developer tools, switch the Network panel to Offline, and run another swap. The result completing while the Network panel shows no request transferring either photo is the reproducible check.",
+      "items": [
+        {
+          "title": "Face anchor detection",
+          "body": "The pipeline locates points that describe the face's structure and orientation. Those anchors tell later stages where the eyes, nose and mouth sit and how far the face is tilted. Occlusion, blur and steep angles make those points uncertain. If detection reports no face, use a clearer photo or correct the placement manually in Check the fit."
+        },
+        {
+          "title": "Alignment and mesh warping",
+          "body": "Once anchors correspond, the face is rotated and scaled into alignment, then a mesh carries the source features toward the target's shape. Think of a flexible net stretched between matching landmarks: points that line up produce a calm transition, while points anchored to an eyebrow in one image and hair in another pull the mesh sideways."
+        },
+        {
+          "title": "Colour matching toward the target",
+          "body": "A source photographed under warm indoor light can look pasted onto a cool outdoor face even when geometry is right. Colour matching moves the blended facial region toward the target photo's skin-tone context. It narrows the difference; it cannot invent sunlight direction or recreate detail hidden by deep shadow, so mismatched lighting still needs attention."
+        },
+        {
+          "title": "Feathered edge blending",
+          "body": "A hard cutout would leave a visible outline around the face. Feathering spreads the transition across a soft boundary so source and target tones meet gradually. Feathering can soften a seam, but it cannot hide hair crossing the face, a mask edge or an anchor placed outside the forehead. That is why input cleanup and the anchor check come first."
+        }
+      ]
+    },
+    {
+      "id": "judge-natural-result",
+      "title": "How to judge a natural result: pass or fix",
+      "body": "Judge face swap AI output in both the preview and the exported file; a seam that looks minor at preview scale can become obvious when someone opens the image full size. Check these four areas in order so you change the cause rather than tweaking an unrelated setting.",
+      "items": [
+        {
+          "title": "Facial features",
+          "body": "Pass: the eye line is level with the head's tilt, the nose sits above the philtrum rather than drifting sideways, the mouth aligns with the jaw, and the expression suits the target. Fix: return to Check the fit, correct shifted eye or mouth anchors, then swap again. If the source smile and target pose pull against each other, choose a source whose expression is closer to the target instead of forcing the fit."
+        },
+        {
+          "title": "Hairline and forehead boundary",
+          "body": "Pass: forehead skin meets the existing hair with a continuous edge and no pale halo, dark rim or pasted fringe. Fix: zoom into the top anchors and move points that sit above or inside the hair boundary. When the source has heavy bangs or the target hair falls across the forehead, pick a cleaner source portrait; blending alone cannot untangle overlapping strands."
+        },
+        {
+          "title": "Lighting and colour",
+          "body": "Pass: forehead, cheeks and jaw belong to the same lighting environment as the neck and ears, with no orange patch, grey cast or sudden brightness step. Fix: compare a similar light direction first, because colour matching targets skin tone rather than rebuilding shadows. A strongly side-lit target paired with a flat, brightly lit source often looks more convincing after you replace one of those inputs."
+        },
+        {
+          "title": "Outer blend edges and occlusion",
+          "body": "Pass: cheeks and jaw feather smoothly into the target, while glasses frames, collars and foreground hands either remain coherent or are cleanly outside the blend. Fix: inspect any place where an object seems partly painted over or cut in half. Move an off-target anchor if geometry caused it; otherwise choose an unoccluded photo or crop out a distracting edge before running again."
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Failure troubleshooting: fix the inputs before swapping",
+      "body": "Most disappointing face swap AI results are input problems expressed as geometry problems. Fix the photographs before pressing Swap faces again, and keep one change at a time so you can tell which edit improved the result.",
+      "items": [
+        {
+          "title": "Side profiles and steep head turns",
+          "body": "A profile hides half the landmarks that a mesh expects to see, and a steep turn compresses one eye and cheek. Use a front-facing source with both eyes visible. For the target, prefer a front or near-front pose; if the target is strongly turned, changing the target photo usually works better than dragging anchors into positions the source never occupied."
+        },
+        {
+          "title": "Hands, hair, glasses, masks and heavy shadow",
+          "body": "Anything covering the source face can be treated as facial texture, while glasses, masks or falling hair on the target can confuse boundaries and get blended awkwardly. Choose an uncovered source portrait and a target without hands, masks or dense hair across the facial region. Deep shadow that hides an eye or mouth line is also an occlusion problem: brighten by choosing a better-lit original, not by adding contrast to a tiny crop."
+        },
+        {
+          "title": "Blur or low resolution",
+          "body": "Motion blur removes the crisp eye and lip edges anchors rely on, and low resolution leaves too little facial information to warp cleanly. Pick a sharper original rather than enlarging a small thumbnail. After swapping, inspect whether the facial centre looks noticeably softer than the target's hair and clothing; if it does, a higher-detail source is the direct fix."
+        },
+        {
+          "title": "Small faces inside large scenes",
+          "body": "When a face occupies only a tiny part of the frame, small landmark errors become large alignment shifts. Crop the source around the head with a modest margin for hair and jaw. For the target, crop tightly enough that the intended face is clear and reasonably large, but leave surrounding skin and hair context so the blended boundary is not forced against the frame edge."
+        },
+        {
+          "title": "Multi-face photos",
+          "body": "This tool is built around a single swap per run, so a group shot invites ambiguity about which face is being measured or replaced. Crop each photo so the intended person is the clear subject before loading it. If you want to edit different people separately, run separate single-pair jobs rather than expecting one pass to map every face in a group correctly."
+        },
+        {
+          "title": "No face, unsupported browser or device strain",
+          "body": "Do not respond to a failure notice by repeating the identical run. For a no-face message, try the cleaner crop above or place anchors manually in Check the fit. For an unsupported-browser message, move to a recent browser version. If the device reports insufficient resources, close heavy tabs and retry with smaller, cropped inputs before trying another photograph."
+        }
+      ]
+    },
+    {
+      "id": "privacy-and-boundaries",
+      "title": "Privacy and usage boundaries",
+      "body": "On this page, your two photos are read, aligned and blended inside your browser and are not uploaded to a server. The [privacy details at /privacy/](/privacy/) explain the site's data handling in full. The reproducible offline check in [How alignment, colour and edges work](#how-pipeline-works) tests a specific proposition: after loading, this page can complete another swap offline without sending either image over the network. It does not audit your other tabs, browser extensions or past browsing sessions, and it does not cover what happens after you deliberately share a downloaded file.\n\nLocal processing does not remove your responsibility for the image. Use face swap AI only with adult subjects and with permission from anyone depicted; the site's [consent rules](/consent/) set out what is acceptable. Do not use someone else's likeness to impersonate them deceptively, and do not make sexual or exploitative edits. When you post an export, say plainly that it is edited rather than presenting it as a real photograph of an event."
+    },
+    {
+      "id": "next-steps",
+      "title": "Next steps",
+      "body": "Ready to use your own pair? Return to the [photo face swap tool](/) and run the source, target, Check the fit and export steps with the checklist beside you. You can also go straight back to [face swap ai](/) on the home page; the same browser-local editor handles that job. If you arrived looking for face swap ai free or an ai face swap, the local tool is the place to try it without an account. Before using a portrait of someone else, review the [consent guidance](/consent/), and revisit [privacy](/privacy/) whenever you want the details of on-device processing."
+    }
+  ]
+}
