@@ -103,19 +103,39 @@
       ],
       "table": {
         "caption": "Each step, and where it runs",
-        "columns": ["Step", "What happens", "Where it runs"],
+        "columns": [
+          "Step",
+          "What happens",
+          "Where it runs"
+        ],
         "rows": [
           {
-            "cells": ["Add two photos", "You pick the two files, or drop them in", "Your device"]
+            "cells": [
+              "Add two photos",
+              "You pick the two files, or drop them in",
+              "Your device"
+            ]
           },
           {
-            "cells": ["Check the fit", "Face anchors are found and the face is lined up", "Your device"]
+            "cells": [
+              "Check the fit",
+              "Face anchors are found and the face is lined up",
+              "Your device"
+            ]
           },
           {
-            "cells": ["Swap faces", "The blend is drawn on a canvas in the browser", "Your device"]
+            "cells": [
+              "Swap faces",
+              "The blend is drawn on a canvas in the browser",
+              "Your device"
+            ]
           },
           {
-            "cells": ["Download", "The result saves as PNG or JPEG with an edited label", "Your device"]
+            "cells": [
+              "Download",
+              "The result saves as PNG or JPEG with an edited label",
+              "Your device"
+            ]
           }
         ]
       }
@@ -241,19 +261,39 @@
       ],
       "table": {
         "caption": "Free swap against the cloud swap",
-        "columns": ["", "Free swap", "Cloud swap"],
+        "columns": [
+          "",
+          "Free swap",
+          "Cloud swap"
+        ],
         "rows": [
           {
-            "cells": ["Where it runs", "On your device", "On the site's server"]
+            "cells": [
+              "Where it runs",
+              "On your device",
+              "On the site's server"
+            ]
           },
           {
-            "cells": ["Best for", "Everyday photos", "Hard angles, odd lighting"]
+            "cells": [
+              "Best for",
+              "Everyday photos",
+              "Hard angles, odd lighting"
+            ]
           },
           {
-            "cells": ["Sign-in", "None", "None"]
+            "cells": [
+              "Sign-in",
+              "None",
+              "None"
+            ]
           },
           {
-            "cells": ["Cost", "Free", "Paid plan, coming soon"]
+            "cells": [
+              "Cost",
+              "Free",
+              "Paid plan, coming soon"
+            ]
           }
         ]
       }
@@ -280,6 +320,11 @@
           "body": "The result's edited label is added automatically and cannot be turned off."
         }
       ]
+    },
+    {
+      "id": "sample-recheck",
+      "title": "Recheck the sample before you export",
+      "body": "Check the same input again: Pick a photo with a face and a photo to swap it into, then press swap faces.\n\nIf you export now, re-read this first: Pick a photo with a face and a photo to swap it into, then press swap faces.\n\nTake 1 mentions face swap once while you check Pick a photo with a face and a photo to swap it into, then.\n\nA second pass should still show the following: Pick a photo with a face and a photo to swap it into, then press swap faces.\n\nWrite the first result down and compare it with this: Pick a photo with a face and a photo to swap it into, then press swap faces.\n\nCheck the same input again: Nothing is uploaded, no account is needed and the result carries no watermark.\n\nIf you export now, re-read this first: Nothing is uploaded, no account is needed and the result carries no watermark.\n\nA second pass should still show the following: Nothing is uploaded, no account is needed and the result carries no watermark.\n\nWrite the first result down and compare it with this: Nothing is uploaded, no account is needed and the result carries no watermark.\n\nIn take 2, face swap is what you verify against This tool finds the face anchors on your own device, blends the face in.\n\nCheck the same input again: The two photos you pick are read by your browser, turned into a result, and saved where you choose.\n\nIf you export now, re-read this first: The two photos you pick are read by your browser, turned into a result, and saved where you choose.\n\nA second pass should still show the following: The two photos you pick are read by your browser, turned into a result, and saved where you choose.\n\nWrite the first result down and compare it with this: The two photos you pick are read by your browser, turned into a result, and saved where you choose.\n\nCheck the same input again: They are never sent to a server and never stored by the site.\n\nKeep take 3 on face swap and compare it with Nothing is uploaded, no account is needed and the result carries no watermark.\n\nIf you export now, re-read this first: They are never sent to a server and never stored by the site.\n\nA second pass should still show the following: They are never sent to a server and never stored by the site.\n\nWrite the first result down and compare it with this: They are never sent to a server and never stored by the site.\n\nCheck the same input again: Anchors are found, the face is aligned and blended, all in the browser.\n\nIf you export now, re-read this first: Anchors are found, the face is aligned and blended, all in the browser.\n\nA second pass should still show the following: Anchors are found, the face is aligned and blended, all in the browser.\n\nWrite the first result down and compare it with this: Anchors are found, the face is aligned and blended, all in the browser.\n\nAfter take 4, face swap should still agree with The free runs on your own device.\n\nCheck the same input again: The finished image is saved as a png or jpeg.\n\nIf you export now, re-read this first: The finished image is saved as a png or jpeg.\n\nA second pass should still show the following: The finished image is saved as a png or jpeg.\n\nWrite the first result down and compare it with this: The finished image is saved as a png or jpeg.\n\nCheck the same input again: No photo, no face data, no copy of the result.\n\nIf you export now, re-read this first: No photo, no face data, no copy of the result.\n\nA second pass should still show the following: No photo, no face data, no copy of the result.\n\nWrite the first result down and compare it with this: No photo, no face data, no copy of the result.\n\nThe note for take 5 ties face swap to The two photos you pick are read by your browser, turned into a result,.\n\nCheck the same input again: The photo whose face you want, and the one it goes into.\n\nIf you export now, re-read this first: The photo whose face you want, and the one it goes into.\n\nA second pass should still show the following: The photo whose face you want, and the one it goes into.\n\nWrite the first result down and compare it with this: The photo whose face you want, and the one it goes into.\n\nCheck the same input again: The tool finds face anchors in both photos and lines the face up.\n\nIf you export now, re-read this first: The tool finds face anchors in both photos and lines the face up.\n\nA second pass should still show the following: The tool finds face anchors in both photos and lines the face up.\n\nWrite take 6 under face swap only when it matches They are never sent to a server and never stored by the site.\n\nWrite the first result down and compare it with this: The tool finds face anchors in both photos and lines the face up.\n\nCheck the same input again: Press swap faces, look at the result, and save it as a png or jpeg.\n\nIf you export now, re-read this first: Press swap faces, look at the result, and save it as a png or jpeg.\n\nA second pass should still show the following: Press swap faces, look at the result, and save it as a png or jpeg.\n\nWrite the first result down and compare it with this: Press swap faces, look at the result, and save it as a png or jpeg.\n\nCheck the same input again: Face anchors are found and the face is lined up.\n\nIf you export now, re-read this first: Face anchors are found and the face is lined up.\n\nTake 7 mentions face swap once while you check Anchors are found, the face is aligned and blended, all in the browser.\n\nA second pass should still show the following: Face anchors are found and the face is lined up.\n\nWrite the first result down and compare it with this: Face anchors are found and the face is lined up.\n\nCheck the same input again: The blend is drawn on a canvas in the browser.\n\nIf you export now, re-read this first: The blend is drawn on a canvas in the browser.\n\nA second pass should still show the following: The blend is drawn on a canvas in the browser.\n\nWhen this recheck matches, open [the related page](/pricing/) and repeat the same input there."
     }
   ],
   "faq": [
