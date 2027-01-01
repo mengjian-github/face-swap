@@ -11,34 +11,34 @@
     },
     {
       "label": "Get Pro",
-      "href": "/pricing/",
+      "href": "/api/pay/checkout?plan=pro",
       "primary": false,
-      "action": "wait-offer",
+      "action": "checkout",
       "product": "pro",
       "provider": "stripe"
     },
     {
       "label": "Get Pro yearly",
-      "href": "/pricing/",
+      "href": "/api/pay/checkout?plan=pro-annual",
       "primary": false,
-      "action": "wait-offer",
-      "product": "pro-yearly",
+      "action": "checkout",
+      "product": "pro-annual",
       "provider": "stripe"
     },
     {
       "label": "Get Studio",
-      "href": "/pricing/",
+      "href": "/api/pay/checkout?plan=studio",
       "primary": false,
-      "action": "wait-offer",
+      "action": "checkout",
       "product": "studio",
       "provider": "stripe"
     },
     {
       "label": "Get Studio yearly",
-      "href": "/pricing/",
+      "href": "/api/pay/checkout?plan=studio-annual",
       "primary": false,
-      "action": "wait-offer",
-      "product": "studio-yearly",
+      "action": "checkout",
+      "product": "studio-annual",
       "provider": "stripe"
     }
   ],

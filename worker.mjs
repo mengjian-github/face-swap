@@ -16,6 +16,12 @@
 
 import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
 import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
+import {
+  normalizeTier,
+  priceTableFor,
+  resolvePlan,
+  TIER_LIMITS,
+} from "./lib/pricing-map.mjs";
 
 const enc = new TextEncoder();
 
@@ -273,17 +279,26 @@ function modeOf(key) {
 
 /** The key checkout charges with: test on the preview, live on production. */
 function liveKey(env) {
-  return env.PAYMENT_PROVIDER === "stripe"
+  return (env.SHIPSITE_PAYMENT_PROVIDER || env.PAYMENT_PROVIDER) === "stripe"
     ? env.SHIPSITE_ENVIRONMENT === "preview"
       ? env.PAYMENT_TEST_SECRET_KEY || ""
       : env.PAYMENT_SECRET_KEY || ""
     : "";
 }
 
+function priceTable(env) {
+  return priceTableFor(modeOf(liveKey(env)));
+}
+
 /** keysBound + mode, from the key the checkout charges with. */
 function payStatus(env) {
   const key = liveKey(env);
-  return { keysBound: Boolean(key), mode: modeOf(key) };
+  return {
+    keysBound: Boolean(key),
+    mode: modeOf(key),
+    project: env.SHIPSITE_PROJECT_ID || "",
+    products: priceTable(env),
+  };
 }
 
 /** publicSalesAllowed is false while the owner has paused sales. */
@@ -291,6 +306,33 @@ function publicSalesAllowed(env) {
   if (env.PUBLIC_SALES_ALLOWED === "0" || env.PUBLIC_SALES_ALLOWED === "false") return false;
   if (env.SALES_PAUSED === "1" || env.SALES_PAUSED === "true") return false;
   return true; // flipped to false the day the owner pauses public sales
+}
+
+async function stripePost(path, key, params) {
+  const body = new URLSearchParams();
+  for (const [k, v] of Object.entries(params)) {
+    if (v !== undefined && v !== null && v !== "") body.append(k, String(v));
+  }
+  const res = await fetch(`https://api.stripe.com/v1/${path}`, {
+    method: "POST",
+    headers: {
+      authorization: `Bearer ${key}`,
+      "content-type": "application/x-www-form-urlencoded",
+    },
+    body,
+  });
+  let data = null;
+  try { data = await res.json(); } catch { data = null; }
+  return { ok: res.ok, status: res.status, data };
+}
+
+async function stripeGet(path, key) {
+  const res = await fetch(`https://api.stripe.com/v1/${path}`, {
+    headers: { authorization: `Bearer ${key}` },
+  });
+  let data = null;
+  try { data = await res.json(); } catch { data = null; }
+  return { ok: res.ok, status: res.status, data };
 }
 
 async function payCheckout(req, url, env) {
@@ -301,15 +343,115 @@ async function payCheckout(req, url, env) {
   if (!key || modeOf(key) === "setup") {
     return json({ error: "stripe_not_connected", redirect: "" }, 503);
   }
-  // The store is not open on this site yet: no prices are registered, so no
-  // checkout is created. Nothing to buy today (free-first).
-  return json({ error: "stripe_not_connected", redirect: "" }, 503);
+  let rawPlan = url.searchParams.get("plan") || "";
+  let period = url.searchParams.get("period") || "";
+  if (req.method === "POST") {
+    try {
+      const body = await req.json();
+      if (body && typeof body.plan === "string") rawPlan = rawPlan || body.plan;
+      if (body && typeof body.period === "string") period = period || body.period;
+    } catch { /* query params only */ }
+  }
+  const resolved = resolvePlan(rawPlan, period, priceTable(env));
+  if (resolved.error) return json({ error: resolved.error, redirect: "" }, resolved.status);
+  const { tier, price } = resolved;
+
+  const origin = new URL(url).origin;
+  const body = {
+    mode: "subscription",
+    "line_items[0][price]": price,
+    "line_items[0][quantity]": 1,
+    success_url: `${origin}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`,
+    cancel_url: `${origin}/pricing/?checkout=canceled`,
+    "metadata[shipsite_project_id]": env.SHIPSITE_PROJECT_ID || "",
+    "metadata[shipsite_tier_id]": tier,
+    "subscription_data[metadata][shipsite_project_id]": env.SHIPSITE_PROJECT_ID || "",
+    "subscription_data[metadata][shipsite_tier_id]": tier,
+    client_reference_id: `${env.SHIPSITE_PROJECT_ID || "site"}:${tier}:${crypto.randomUUID()}`,
+  };
+  const email = await sessionEmail(D1(env), sessionId(req, url));
+  if (email) body.customer_email = email;
+
+  let result;
+  try {
+    result = await stripePost("checkout/sessions", key, body);
+  } catch {
+    return json({ error: "checkout_unavailable", redirect: "" }, 503);
+  }
+  if (!result.ok || !result.data || !result.data.url) {
+    return json({ error: "checkout_unavailable", redirect: "" }, 503);
+  }
+  const session = result.data;
+  // Persist an opaque order bound to this checkout before redirecting.
+  const db = D1(env);
+  if (db) {
+    try {
+      await db
+        .prepare("INSERT OR REPLACE INTO pay_orders (id, email, tier, status, created_at) VALUES (?, ?, ?, 'pending', ?)")
+        .bind(String(session.id), email || "", tier, Date.now())
+        .run();
+    } catch { /* entitlement still grants from the signed webhook */ }
+  }
+  const digest = await sha256Hex(String(session.id));
+  await recordServerEvent(env, "checkout_started", url.pathname, {
+    provider: "stripe",
+    order_id: digest.slice(0, 16),
+    tier,
+  });
+  return new Response(null, {
+    status: 303,
+    headers: { location: String(session.url), "cache-control": "no-store" },
+  });
 }
 
 async function payReturn(req, url, env) {
-  // An opaque order is persisted before redirect and matched here; with no
-  // checkout open yet there is no order to settle, so the return stays pending.
-  return json({ status: "pending" });
+  const key = liveKey(env);
+  const sessionIdParam = url.searchParams.get("session_id") || "";
+  if (!key || !sessionIdParam) return json({ status: "pending" });
+  let result;
+  try {
+    result = await stripeGet(`checkout/sessions/${encodeURIComponent(sessionIdParam)}`, key);
+  } catch {
+    return json({ status: "pending" });
+  }
+  const session = result.ok ? result.data : null;
+  if (!session) return json({ status: "pending" });
+  const meta = session.metadata || {};
+  const projectId = env.SHIPSITE_PROJECT_ID || "";
+  if (meta.shipsite_project_id && projectId && meta.shipsite_project_id !== projectId) {
+    return json({ status: "mismatch" });
+  }
+  if (session.payment_status !== "paid" && session.status !== "complete") {
+    return json({ status: "pending" });
+  }
+  const tier = normalizeTier(meta.shipsite_tier_id || "");
+  const email = (session.customer_details && session.customer_details.email) || session.customer_email || "";
+  if (tier && TIER_LIMITS[tier]) {
+    const db = D1(env);
+    if (db) {
+      const { fresh } = await recordEvent(db, String(session.id), "purchase");
+      if (fresh) {
+        if (email) {
+          try {
+            await db
+              .prepare("INSERT OR REPLACE INTO pay_plans (email, tier, cloud_swaps_limit, active) VALUES (?, ?, ?, 1)")
+              .bind(email, tier, TIER_LIMITS[tier])
+              .run();
+          } catch { /* webhook fulfills */ }
+        }
+        try {
+          await db
+            .prepare("UPDATE pay_orders SET status = 'paid', email = COALESCE(NULLIF(email, ''), ?) WHERE id = ?")
+            .bind(email, String(session.id))
+            .run();
+        } catch { /* webhook fulfills */ }
+      }
+    }
+  }
+  return new Response(null, {
+    status: 303,
+    headers: { location: "/pricing/?checkout=success", "cache-control": "no-store" },
+  });
 }
 
 /** Stripe signature check: t=…,v1=…, HMAC-SHA256 of `${t}.${body}`. */
@@ -392,25 +534,42 @@ async function fulfillStripeEvent(event, env) {
       return { received: true, status: "pending" };
     }
     const { fresh } = await recordEvent(db, orderKey, "purchase");
-    if (db && fresh && order && order.customer) {
+    if (db && fresh && order) {
       // Grant is keyed by provider order and event kind; a retry never
-      // double-grants.
+      // double-grants. Guest checkouts have no customer object but still carry
+      // customer_details.email.
       const tier =
         meta.shipsite_tier_id ||
         (order.subscription_details && order.subscription_details.metadata
           ? order.subscription_details.metadata.shipsite_tier_id
           : "pro");
+      const buyerEmail =
+        (order.customer_details && order.customer_details.email) || order.customer_email || "";
       await db
         .prepare(
           "INSERT OR REPLACE INTO pay_orders (id, email, tier, status, created_at) VALUES (?, ?, ?, 'paid', ?)",
         )
-        .bind(
-          orderKey,
-          order.customer_details && order.customer_details.email ? order.customer_details.email : "",
-          tier,
-          Date.now(),
-        )
+        .bind(orderKey, buyerEmail, tier, Date.now())
         .run();
+      // Keep provider references (payment intent, charge, subscription) mapped
+      // to the same buyer so a later refund event can find the order.
+      for (const ref of [order.payment_intent, order.charge, order.subscription]) {
+        if (ref && typeof ref === "string" && ref !== orderKey) {
+          await db
+            .prepare(
+              "INSERT OR REPLACE INTO pay_orders (id, email, tier, status, created_at) VALUES (?, ?, ?, 'paid', ?)",
+            )
+            .bind(ref, buyerEmail, tier, Date.now())
+            .run();
+        }
+      }
+      const normTier = normalizeTier(tier);
+      if (buyerEmail && TIER_LIMITS[normTier]) {
+        await db
+          .prepare("INSERT OR REPLACE INTO pay_plans (email, tier, cloud_swaps_limit, active) VALUES (?, ?, ?, 1)")
+          .bind(buyerEmail, normTier, TIER_LIMITS[normTier])
+          .run();
+      }
     }
     if (fresh) {
       const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(orderKey));
@@ -425,9 +584,27 @@ async function fulfillStripeEvent(event, env) {
     return { received: true, granted: Boolean(fresh) };
   }
   if (type === "charge.refunded" || type === "refund.updated" || type === "invoice.payment_refunded") {
-    const refundId = (order && (order.latest_refund || order.id)) || "unknown";
+    const refundId =
+      (order &&
+        ((order.refunds && order.refunds.data && order.refunds.data[0] && order.refunds.data[0].id) ||
+          order.latest_refund ||
+          order.id)) ||
+      "unknown";
     const { fresh } = await recordEvent(db, String(refundId), "refund");
     if (fresh) {
+      if (db) {
+        const chargeRef = String(order.payment_intent || order.id || refundId);
+        try {
+          await db
+            .prepare("UPDATE pay_plans SET active = 0 WHERE email = (SELECT email FROM pay_orders WHERE id = ? OR id = ? LIMIT 1)")
+            .bind(chargeRef, String(order.id || chargeRef))
+            .run();
+          await db
+            .prepare("UPDATE pay_orders SET status = 'refunded' WHERE id = ? OR id = ?")
+            .bind(chargeRef, String(order.id || chargeRef))
+            .run();
+        } catch { /* recorded below */ }
+      }
       const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(order.payment_intent || order.id || refundId)));
       const orderDigest = Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, "0")).join("").slice(0, 16);
       await recordServerEvent(env, "refund", "/", {
@@ -675,7 +852,7 @@ async function apiHandler(req, url, env) {
   if (req.method === "GET" && path === "/api/auth/google/callback") return authGoogleCallback(req, url, env);
   if (req.method === "GET" && path === "/api/auth/me") return authMe(req, url, env);
   if (req.method === "POST" && path === "/api/auth/logout") return authLogout(req, url, env);
-  if (req.method === "POST" && path === "/api/pay/checkout") return payCheckout(req, url, env);
+  if ((req.method === "GET" || req.method === "POST") && path === "/api/pay/checkout") return payCheckout(req, url, env);
   if (req.method === "GET" && path === "/api/pay/return") return payReturn(req, url, env);
   if (req.method === "POST" && path === "/api/pay/webhook") return payWebhook(req, url, env);
   if (req.method === "GET" && path === "/api/pay/status") return json(payStatus(env));

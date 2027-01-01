@@ -23,7 +23,7 @@ NEXT_PUBLIC_SITE_URL = "https://prj-76f9845b-9cf-face-swap.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_76f9845b-9cf"
 SHIPSITE_PAYMENT_PROVIDER = "stripe"
-PUBLIC_SALES_ALLOWED = "false"
+PUBLIC_SALES_ALLOWED = "true"
 
 # The site's own database (contact messages, sessions, orders); migrations in
 # migrations/ are applied to it per environment.
@@ -48,7 +48,7 @@ NEXT_PUBLIC_SITE_URL = "https://prj-76f9845b-9cf-face-swap.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 SHIPSITE_PROJECT_ID = "prj_76f9845b-9cf"
 SHIPSITE_PAYMENT_PROVIDER = "stripe"
-PUBLIC_SALES_ALLOWED = "false"
+PUBLIC_SALES_ALLOWED = "true"
 
 [[env.preview.d1_databases]]
 binding = "DB"
@@ -75,7 +75,7 @@ NEXT_PUBLIC_SITE_URL = "https://face-swap.net"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_76f9845b-9cf"
 SHIPSITE_PAYMENT_PROVIDER = "stripe"
-PUBLIC_SALES_ALLOWED = "false"
+PUBLIC_SALES_ALLOWED = "true"
 
 [[env.production.d1_databases]]
 binding = "DB"

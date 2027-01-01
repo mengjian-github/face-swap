@@ -4,9 +4,10 @@
 // SiteHeader takes config: SiteConfig and an optional currentPath, renders config.nav as
 // the visible header strip, and paints config.brandLogo as <img className="brand-logo">
 // when it is set. SiteFooter renders config.footerGroups so the legal routes are
-// linkable. Free-first launch: no sign-in control and no checkout control here —
+// linkable. Selling is on: AccountArea renders the Sign in with Google control here —
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import AccountArea from "@/components/AccountArea";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { SiteConfig } from "@/lib/site-config";
 
@@ -54,6 +55,9 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
             <summary>{t.menuMore}</summary>
             <ul>{more.map((item) => renderLink(item, item.href))}</ul>
           </details>
+          <div className="ss-header-account">
+            <AccountArea />
+          </div>
         </div>
       </header>
     </>

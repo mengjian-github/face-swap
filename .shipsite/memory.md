@@ -8,6 +8,8 @@ One line per entry: `- date · what — why: reason (from where)`.
 An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
 
 ## Owner decisions
+- 2027-01-01 · On the Face Swap home page the viewfinder's corners stay clear so no text sits over them. — owner's words: "Keep home viewfinder corners clear of the text" — examples, not rules: home viewfinder corners — why: The viewfinder is the site's signature element and text crowding its corners spoils it. (from owner)
+- 2027-01-01 · File extensions in the guides keep a space before them. — owner's words: "retain spaces before file extensions in guides" — examples, not rules: spaces before file extensions — why: The operator wants the guide copy left spelled that way rather than corrected. (from owner)
 - 2026-12-27 · Face Swap 保留本机（浏览器端）处理、免费匿名使用、原有定价权益和安全检查，不做云处理或加门禁。 — owner's words: "保留本机处理、免费匿名、原价权益及原安全检查。" — examples, not rules: 本机处理; 免费匿名; 原安全检查 — why: 操作者要求在修复功能缺陷时这些既有定位保持不变。 (from owner)
 
 ## Never do

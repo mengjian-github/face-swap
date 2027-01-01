@@ -1,8 +1,7 @@
 // Pricing: the visitor came to compare what is free and what a plan buys.
 // The approved copy renders in the site's system — h1, lead, the plans side by
 // side with one action each, the comparison table in a scroll wrapper, the FAQ
-// and the closing action. Free-first launch: a paid plan is shown as coming
-// soon, with no checkout control.
+// and the closing action. Paid plans sell through /api/pay/checkout on both billing periods.
 import { Closing, Faq, Section, inline } from "@/components/Layout";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import type { PageContent } from "@/lib/content";
@@ -41,6 +40,20 @@ export default function PricingPage({
     (section) => section.id !== "plans" && section.id !== "compare" && section.id !== "closing",
   );
   const freeCta = ctas.find((cta) => cta.href === "/" && !cta.action) ?? ctas[0];
+  const tierFor = (item: PlanItem, index: number): string | null => {
+    if (index === 0) return null;
+    const ctaProduct = (ctas[index] as { product?: string } | undefined)?.product;
+    if (ctaProduct) {
+      const p = ctaProduct.toLowerCase();
+      if (p === "pro-yearly") return "pro-annual";
+      if (p === "studio-yearly") return "studio-annual";
+      return p;
+    }
+    const t = item.title.toLowerCase();
+    const base = t.includes("studio") ? "studio" : t.includes("pro") ? "pro" : null;
+    if (!base) return null;
+    return /year|annual/.test(t) ? `${base}-annual` : base;
+  };
 
   return (
     <>
@@ -83,11 +96,16 @@ export default function PricingPage({
                             {freeCta.label}
                           </a>
                         ) : null
-                      ) : (
-                        <span className="ss-badge ss-badge-amber" data-shipsite-wait-offer="waitlist">
-                          Coming soon
-                        </span>
-                      )}
+                      ) : tierFor(item, index) ? (
+                        <a
+                          className="ss-primary"
+                          href={`/api/pay/checkout?plan=${tierFor(item, index)}`}
+                          data-shipsite-checkout=""
+                          data-product={tierFor(item, index) ?? undefined}
+                        >
+                          {ctas[index]?.label ?? `Get ${item.title}`}
+                        </a>
+                      ) : null}
                     </p>
                   </article>
                 ))}
