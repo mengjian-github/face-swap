@@ -7,7 +7,7 @@
 // linkable. Selling is on: AccountArea renders the Sign in with Google control here —
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import AccountArea from "@/components/AccountArea";
+import { AccountArea } from "@/components/AccountArea";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { SiteConfig } from "@/lib/site-config";
 
