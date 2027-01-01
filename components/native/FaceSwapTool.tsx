@@ -16,9 +16,8 @@ type Loaded = { url: string; file: File; img: HTMLImageElement };
 type Phase = "idle" | "working" | "done" | "error";
 type Status = { text: string; tone?: "error" };
 type Format = "png" | "jpeg";
-// The format control speaks the capability contract's MIME values
-// ("image/png" / "image/jpeg"); the tool's state keeps its short form.
-const normFormat = (value: string): Format => (value === "image/jpeg" ? "jpeg" : "png");
+// The control uses the site contract values png and jpeg. Also accept MIME values.
+const normFormat = (v: string): "png" | "jpeg" => (v === "image/jpeg" || v === "jpeg" || v === "jpg" ? "jpeg" : "png");
 
 const ACCEPT = "image/png,image/jpeg,image/webp";
 
@@ -159,7 +158,7 @@ export function FaceSwapTool({ label, strings }: { label: string; strings: UiStr
     }
     if (chosen !== format) setFormat(chosen);
     event.currentTarget.href = url;
-    event.currentTarget.download = `face-swap-edited.${chosen === "jpeg" ? "jpg" : "png"}`;
+    event.currentTarget.download = `face-swap-edited.${url.startsWith("data:image/jpeg") ? "jpg" : "png"}`;
   };
 
   const dragProps = (side: "source" | "target") => ({
@@ -321,12 +320,7 @@ export function FaceSwapTool({ label, strings }: { label: string; strings: UiStr
         </figcaption>
       </figure>
       <p className="fs-download">
-        <label className="fs-format" htmlFor="output-format">{strings.formatLabel}</label>
-        <select id="output-format" ref={formatRef} defaultValue="image/png" onChange={(e) => setFormat(normFormat(e.target.value))}>
-          <option value="image/png">PNG</option>
-          <option value="image/jpeg">JPEG</option>
-        </select>
-        <a className="fs-download-link" href={resultUrl} download={`face-swap-edited.${format === "png" ? "png" : "jpg"}`} onClick={onDownload}>{strings.download}</a>
+        <a className="fs-download-link" href={resultUrl} download={`face-swap-edited.${resultUrl.startsWith("data:image/jpeg") ? "jpg" : "png"}`} onClick={onDownload}>{strings.download}</a>
       </p>
     </div>
   ) : phase === "error" ? (
@@ -366,6 +360,13 @@ export function FaceSwapTool({ label, strings }: { label: string; strings: UiStr
       }
       optionsLabel={strings.moreOptions}
     >
+      <label className="fs-format" htmlFor="output-format">
+        {strings.formatLabel}
+        <select id="output-format" ref={formatRef} data-tool-input="output-format" defaultValue="png" onChange={(e) => setFormat(normFormat(e.target.value))}>
+          <option value="png">PNG</option>
+          <option value="jpeg">JPEG</option>
+        </select>
+      </label>
       <div className="ss-action fs-run">
         <PrimaryAction
           hint={missing}

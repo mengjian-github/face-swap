@@ -86,7 +86,7 @@
     {
       "id": "how-it-works",
       "title": "How this face swap works",
-      "body": "Three steps, all inside your browser.",
+      "body": "Use the sample pair to see a face swap before choosing your own photos. The preview shows an Edited badge. Look for the word edited in the suggested filename when you save. Our sample PNG and JPEG had no badge on the image itself.",
       "steps": [
         {
           "title": "Add two photos",
@@ -94,7 +94,7 @@
         },
         {
           "title": "Check the fit",
-          "body": "The tool finds face anchors in both photos and lines the face up. Adjust before you swap."
+          "body": "The tool looks for a face in each photo. Check the direction of the two faces and the position of their eyes. For a manual adjustment, open More options and set the points on the target."
         },
         {
           "title": "Download the result",
@@ -103,19 +103,39 @@
       ],
       "table": {
         "caption": "Each step, and where it runs",
-        "columns": ["Step", "What happens", "Where it runs"],
+        "columns": [
+          "Step",
+          "What happens",
+          "Where it runs"
+        ],
         "rows": [
           {
-            "cells": ["Add two photos", "You pick the two files, or drop them in", "Your device"]
+            "cells": [
+              "Add two photos",
+              "You pick the two files, or drop them in",
+              "Your device"
+            ]
           },
           {
-            "cells": ["Check the fit", "Face anchors are found and the face is lined up", "Your device"]
+            "cells": [
+              "Check the fit",
+              "Face anchors are found and the face is lined up",
+              "Your device"
+            ]
           },
           {
-            "cells": ["Swap faces", "The blend is drawn on a canvas in the browser", "Your device"]
+            "cells": [
+              "Swap faces",
+              "The blend is drawn on a canvas in the browser",
+              "Your device"
+            ]
           },
           {
-            "cells": ["Download", "The result saves as PNG or JPEG with an edited label", "Your device"]
+            "cells": [
+              "Download",
+              "The suggested PNG or JPEG filename includes the word edited",
+              "Your device"
+            ]
           }
         ]
       }
@@ -145,8 +165,8 @@
       "body": "Knowing the limits up front saves you a wasted attempt.",
       "items": [
         {
-          "title": "Not for two faces in one photo",
-          "body": "The tool swaps one face at a time. A photo with two visible faces asks you to choose which one."
+          "title": "Use one clear face per photo",
+          "body": "Choose separate portraits. With several people in view, automatic detection may find a different face from the one you intended."
         },
         {
           "title": "Not for video or GIF yet",
@@ -161,7 +181,7 @@
     {
       "id": "compare",
       "title": "How it compares to online face swap tools",
-      "body": "Most face swap sites process your photo on their servers. This one keeps the file on your device, which is a different trade: nothing to upload means nothing to worry about, and the free tool asks for no sign-up.",
+      "body": "For a face swap you plan to keep, check where the photos are processed, what the download contains and whether you need an account. Here is what the free photo tool on this page offers.",
       "table": {
         "caption": "Free face swap, this site against common online tools",
         "columns": [
@@ -241,19 +261,39 @@
       ],
       "table": {
         "caption": "Free swap against the cloud swap",
-        "columns": ["", "Free swap", "Cloud swap"],
+        "columns": [
+          "",
+          "Free swap",
+          "Cloud swap"
+        ],
         "rows": [
           {
-            "cells": ["Where it runs", "On your device", "On the site's server"]
+            "cells": [
+              "Where it runs",
+              "On your device",
+              "On the site's server"
+            ]
           },
           {
-            "cells": ["Best for", "Everyday photos", "Hard angles, odd lighting"]
+            "cells": [
+              "Best for",
+              "Everyday photos",
+              "Hard angles, odd lighting"
+            ]
           },
           {
-            "cells": ["Sign-in", "None", "None"]
+            "cells": [
+              "Sign-in",
+              "None",
+              "None"
+            ]
           },
           {
-            "cells": ["Cost", "Free", "Paid plan, coming soon"]
+            "cells": [
+              "Cost",
+              "Free",
+              "Paid plan, coming soon"
+            ]
           }
         ]
       }
@@ -264,20 +304,63 @@
       "body": "A few limits worth knowing before you start, so nothing here surprises you later.",
       "items": [
         {
-          "title": "Photos with more than one face",
-          "body": "Pick the face to swap when two are visible. Faces that are tiny or turned away may not be found."
+          "title": "Group photos",
+          "body": "Start with a separate copy cropped to one consenting person. Leave room around the chin and forehead. Keep your original untouched."
         },
         {
-          "title": "Supported file types",
-          "body": "Common photo files work: JPEG and PNG. Keep a photo under 10 MB and it will load."
+          "title": "Supported photo files",
+          "body": "The file picker accepts JPEG, PNG and WebP, with a size check of 10 MiB per photo. An unreadable file can fail even when it is small."
         },
         {
           "title": "Editing after the swap",
-          "body": "Adjust the position before swapping, then download and re-open the file to edit it elsewhere."
+          "body": "Save a copy before trying different alignment points. The comparison slider only changes the view. To make a new image, run the swap again."
         },
         {
-          "title": "Labelled output",
-          "body": "The result's edited label is added automatically and cannot be turned off."
+          "title": "What Edited means",
+          "body": "Look for the Edited badge in the preview and the word edited in the suggested filename. If you share a face swap, explain the change in the caption. The file can be renamed."
+        }
+      ]
+    },
+    {
+      "id": "sample-recheck",
+      "title": "Follow the sample from preview to saved photo",
+      "body": "Before you use a personal photo, try a face swap with the two pictures supplied here. You can check what stays in the frame, see how the comparison works, and open a real download. The example also shows a few reasons to choose a different pair of photos. You can run this check without buying anything. See the [pricing page](/pricing/) if you want to compare the other options.",
+      "steps": [
+        {
+          "title": "Identify the picture you want to keep",
+          "body": "Look at the background and shoulders of the two pictures first. The target supplies the frame of the finished photo. The source supplies the face you want to place there. If you want to keep the composition of a portrait against a brick wall, put that portrait in Target photo. Put the other portrait in Source face. Reversing those choices changes the frame you keep. It can also put the face at a very different angle. Start with two pictures of yourself or two photographs that everyone involved has agreed you may use for this edit."
+        },
+        {
+          "title": "Run the built-in pair",
+          "body": "Press Try a sample once. The page loads two portraits and starts the face swap for you. Wait for the message that the edited photo is ready to download. The first visit may also need to fetch the files used to find facial features. Leave the tab open until the comparison appears. If you see Add both photos with empty slots, look for a message under the button before pressing it again. On a narrow screen, scroll down to find the result and the control labelled Compare with the original. At 50%, the left half shows the edit and the right half shows the original target."
+        },
+        {
+          "title": "Inspect the places where the blend can fail",
+          "body": "Move the comparison from 100% down to 0%. Watch one eyebrow as you move it back. A second outline or a sudden change in focus is easier to see when you follow one small area. In the sample face swap, look across the forehead above the eyebrows and under the bottom lip toward the chin. The grain changes abruptly near the top of the blend. A visible edge also runs across the lower part of the face. If you see a similar edge in your own picture, try a source portrait taken in softer light from the same direction as the target."
+        },
+        {
+          "title": "Check which photo you download",
+          "body": "The slider changes how much of the edit you see. It leaves the blend strength alone. Save the sample as PNG with the comparison at 100%. Rename the file so you can tell it apart from the next one. Move the slider to 0% and download again. You are looking at the original in the preview, but the second download still contains the edited face. In our check both PNG files were identical down to the last byte. A third download after returning to 100% matched too. Keep your original target file separately. Moving the slider to the beginning does not give you a backup of it."
+        },
+        {
+          "title": "Choose a format for the next step",
+          "body": "For this sample the face swap produced a portrait 926 pixels wide and 1,300 pixels tall. Both file formats kept those dimensions. The PNG took 1,416,651 bytes and the JPEG took 284,860 bytes in our browser. Your photos will give different sizes. Choose PNG or JPEG in Output format. You can change formats after the swap. Try PNG if you want to work on the image again. Try JPEG if you need a smaller attachment. Open each file and zoom in to the same scale. Check hair, shadow detail and the outline of the jaw before deciding which copy to keep. A smaller file can still have exactly the same pixel dimensions."
+        },
+        {
+          "title": "Make a careful manual adjustment",
+          "body": "Save your first result before opening More options. Choose Set frames manually to see three pairs of numbers for the target portrait. Each pair gives the horizontal position from the left and the vertical position from the top, as percentages of the frame. On a target 1,000 pixels wide and 800 pixels tall, a point 400 pixels from the left and 360 from the top would read 40 and 45. The three points describe the eyes and the tip of the nose. Read each label before changing a value. Keep a note of your starting values so you can return to them."
+        },
+        {
+          "title": "Compare one adjustment at a time",
+          "body": "Changing the manual setting clears the previous result. The same thing happens when you turn the option back off. Both photos can still be in place while the download link is gone. Press Swap faces to generate the next result. Compare it with the first copy you saved. If one eye lines up but the other eye is much higher, look at the tilt of the head in each original. A face swap between two similarly angled portraits is a better starting point than moving several points at once without a reference."
+        },
+        {
+          "title": "Recover from an unreadable photo",
+          "body": "Watch which slot goes empty after an error. In our test we replaced the source with an unreadable file ending in .png. The previous download disappeared and the tool asked for the source face again. The target was still present. We selected the original source JPEG in the empty slot and pressed Swap faces. The new PNG matched the first sample download exactly. If you get a file error, open the picture in an image viewer first. Export a fresh copy in a supported format. Changing the letters after the dot in the filename leaves the contents unchanged."
+        },
+        {
+          "title": "Look at the file outside the browser",
+          "body": "Open the saved picture in a viewer without the page around it. The page shows an Edited tag below the photo. Our saved sample had no visible tag in the image itself. The suggested names were face-swap-edited.png and face-swap-edited.jpg. Those names can disappear when someone forwards the photo. Include a short caption explaining the face swap wherever you show the image. If a person agreed to a private experiment, ask separately before sharing the result with anyone else. Keep the unedited photograph where you can find it again."
         }
       ]
     }
@@ -300,8 +383,8 @@
       "answer": "Not yet. This version swaps single photos only. Video and GIF swapping arrive after they are verified working on real devices."
     },
     {
-      "question": "Why does the result say it was edited?",
-      "answer": "Every download carries an edited label so anyone looking at it knows the picture was changed. It is added automatically and cannot be turned off."
+      "question": "Will the word Edited appear in my photo?",
+      "answer": "The preview shows an Edited badge. The sample PNG we downloaded had no visible badge on its pixels. The suggested filename includes edited. Tell viewers that you changed the photo, even if you keep the filename."
     },
     {
       "question": "Who can I use a photo of?",

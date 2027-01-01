@@ -479,15 +479,23 @@ input[type="range"] { accent-color: var(--accent); }
 .fs-crop {
   position: relative;
   pointer-events: none;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
 }
 
-.fs-crop-tick {
+.fs-crop > .fs-crop-tick {
   position: absolute;
-  width: 18px;
-  height: 18px;
-  border: 3px solid var(--accent);
-  border-radius: 4px;
+  box-sizing: border-box;
+  width: 40%;
+  height: 40%;
+  border: solid var(--accent);
+  border-width: 2px 0 0 2px;
+  border-radius: 3px 0 0;
 }
+
+.fs-crop-tick:nth-child(2) { transform: scaleX(-1); }
+.fs-crop-tick:nth-child(3) { transform: scaleY(-1); }
+.fs-crop-tick:nth-child(4) { transform: scale(-1); }
 
 .fs-download-link {
   display: inline-flex;
@@ -676,4 +684,10 @@ td[data-role="identity"] { font-weight: 600; }
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+.ss-page > .ss-figure > img[src="/images/slots/contact-hero.png"] {
+  display: block;
+  width: 100%;
+  height: auto;
 }

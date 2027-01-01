@@ -8,10 +8,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { uiStringsFor } from "@/lib/ui-strings";
-import { SiteAnalytics } from "@/components/SiteAnalytics";
 import type { SiteConfig } from "@/lib/site-config";
 
-type AnalyticsTags = Parameters<typeof SiteAnalytics>[0]["tags"];
 
 /** config.nav as the contract types it: a label and an href, nothing invented. */
 
@@ -41,7 +39,6 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
       <a className="ss-skip" href="#main">
         {t.skipToContent}
       </a>
-      <SiteAnalytics tags={(config as SiteConfig & { analyticsTags?: AnalyticsTags }).analyticsTags ?? null} />
       <header className="ss-header">
         <div className="ss-header-inner container">
           <Link className="brand" href="/" aria-label={config.brandName}>

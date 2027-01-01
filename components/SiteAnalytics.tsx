@@ -1,84 +1,118 @@
-// The site's analytics tags, one component wherever a page renders them.
-// An owner's configured tag loads here; with none configured nothing renders.
-// Deliberately no second copy of anything the PageRenderer already paints.
-// The tags load through the DOM on the client: no script element is authored
-// in JSX, and each is inserted once per page view.
-
 "use client";
 
 import { useEffect } from "react";
+import siteConfig from "../lib/site-config.json";
 
-export type AnalyticsTags = {
-  gtm?: string | null;
-  ga?: string | null;
-  /** SiteConfig records the GA4 measurement id under ga4. */
-  ga4?: string | null;
-  clarity?: string | null;
-  plausible?: { src?: string | null; domain?: string | null } | null;
-  cloudflare?: string | null;
+type PlausibleTag = { src?: string; domain?: string };
+
+type AnalyticsTagConfig = {
+  ga4?: string;
+  clarity?: string;
+  gtm?: string;
+  cloudflare?: string;
+  plausible?: PlausibleTag;
 };
 
-type Props = { tags?: AnalyticsTags | null };
-
-declare global {
-  interface Window {
-    dataLayer?: unknown[];
-    gtag?: (...args: unknown[]) => void;
-    clarity?: (...args: unknown[]) => void;
-  }
-}
-
-function addScript(src: string, attrs?: Record<string, string>) {
-  const el = document.createElement("script");
-  el.src = src;
-  el.async = true;
-  for (const [key, value] of Object.entries(attrs ?? {})) {
-    el.setAttribute(key, value);
-  }
-  document.head.appendChild(el);
-}
-
-export function SiteAnalytics({ tags }: Props) {
+/**
+ * Loads the owner's analytics tags from lib/site-config.json on the production
+ * build only. Mount once in the root layout; renders nothing in the DOM and
+ * appends each vendor script to document.head at most once.
+ */
+export default function SiteAnalytics() {
   useEffect(() => {
-    if (!tags || process.env.NEXT_PUBLIC_BUILD_ENV !== "production") return;
+    if (process.env.NEXT_PUBLIC_BUILD_ENV !== "production") return;
+    if (typeof window === "undefined" || typeof document === "undefined") return;
+
+    const tags = siteConfig.analyticsTags as AnalyticsTagConfig | undefined;
+    if (!tags) return;
+
+    const appendOnce = (
+      key: string,
+      src: string,
+      attrs?: Record<string, string>,
+      defer = false,
+    ) => {
+      if (document.head.querySelector(`script[data-shipsite-analytics="${key}"]`)) return;
+      const el = document.createElement("script");
+      el.setAttribute("data-shipsite-analytics", key);
+      el.src = src;
+      el.async = true;
+      if (defer) el.defer = true;
+      if (attrs) {
+        for (const [name, value] of Object.entries(attrs)) {
+          el.setAttribute(name, value);
+        }
+      }
+      document.head.appendChild(el);
+    };
+
+    const w = window as unknown as {
+      dataLayer?: unknown[];
+      gtag?: (...args: unknown[]) => void;
+      clarity?: ((...args: unknown[]) => void) & { q?: unknown[] };
+    };
+
     if (tags.gtm) {
-      // Google Tag Manager's standard bootstrap, idempotent via dataLayer.
-      window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
-      addScript(`https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(tags.gtm)}`);
+      try {
+        w.dataLayer = w.dataLayer || [];
+        w.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+        appendOnce("gtm", "https://www.googletagmanager.com/gtm.js?id=" + encodeURIComponent(tags.gtm));
+      } catch {
+        // Keep loading the remaining configured tags.
+      }
     }
-    const gaId = tags.ga ?? tags.ga4;
-    if (gaId) {
-      window.dataLayer = window.dataLayer || [];
-      window.gtag = window.gtag ?? ((...args: unknown[]) => window.dataLayer!.push(args));
-      window.gtag("js", new Date());
-      window.gtag("config", gaId);
-      addScript(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`);
-    }
-    if (tags.plausible?.src) {
-      addScript(tags.plausible.src, {
-        "data-domain": tags.plausible.domain ?? "",
-      });
-    }
-    if (tags.cloudflare) {
-      addScript("https://static.cloudflareinsights.com/beacon.min.js", {
-        "data-cf-beacon": JSON.stringify({ token: tags.cloudflare }),
-      });
-    }
-    if (tags.clarity) {
-      const src = `https://www.clarity.ms/tag/${encodeURIComponent(tags.clarity)}`;
-      if (!window.clarity) {
-        // The tag reads the queue immediately, before the recorder loads.
-        const buffer: NonNullable<Window["clarity"]> & { q?: IArguments[] } = function () {
-          (buffer.q ??= []).push(arguments);
+
+    if (tags.ga4) {
+      try {
+        w.dataLayer = w.dataLayer || [];
+        w.gtag = function () {
+          w.dataLayer!.push(arguments);
         };
-        window.clarity = buffer;
-      }
-      if (!Array.from(document.scripts).some(script => script.src === src)) {
-        addScript(src);
+        w.gtag("js", new Date());
+        w.gtag("config", tags.ga4);
+        appendOnce("ga4", "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(tags.ga4));
+      } catch {
+        // Keep loading the remaining configured tags.
       }
     }
-  }, [tags]);
+
+    if (tags.clarity) {
+      try {
+        w.clarity =
+          w.clarity ||
+          function () {
+            (w.clarity!.q = w.clarity!.q || []).push(arguments);
+          };
+        appendOnce("clarity", "https://www.clarity.ms/tag/" + encodeURIComponent(tags.clarity));
+      } catch {
+        // Keep loading the remaining configured tags.
+      }
+    }
+
+    if (tags.cloudflare) {
+      try {
+        appendOnce(
+          "cloudflare",
+          "https://static.cloudflareinsights.com/beacon.min.js",
+          { "data-cf-beacon": JSON.stringify({ token: tags.cloudflare }) },
+          true,
+        );
+      } catch {
+        // Keep loading the remaining configured tags.
+      }
+    }
+
+    if (tags.plausible?.src && tags.plausible?.domain) {
+      try {
+        const url = new URL(tags.plausible.src);
+        if (url.protocol === "https:") {
+          appendOnce("plausible", url.href, { "data-domain": tags.plausible.domain });
+        }
+      } catch {
+        // Skip an invalid or non-https Plausible URL.
+      }
+    }
+  }, []);
 
   return null;
 }

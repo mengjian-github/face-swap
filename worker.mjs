@@ -412,11 +412,30 @@ async function fulfillStripeEvent(event, env) {
         )
         .run();
     }
+    if (fresh) {
+      const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(orderKey));
+      const orderDigest = Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, "0")).join("").slice(0, 16);
+      await recordServerEvent(env, "purchase", "/", {
+        provider: "stripe",
+        order_id: orderDigest,
+        amount_usd: Math.round(Number(order.amount_total || 0)) / 100,
+        tier: String(meta.shipsite_tier_id || "pro"),
+      });
+    }
     return { received: true, granted: Boolean(fresh) };
   }
   if (type === "charge.refunded" || type === "refund.updated" || type === "invoice.payment_refunded") {
     const refundId = (order && (order.latest_refund || order.id)) || "unknown";
     const { fresh } = await recordEvent(db, String(refundId), "refund");
+    if (fresh) {
+      const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(order.payment_intent || order.id || refundId)));
+      const orderDigest = Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, "0")).join("").slice(0, 16);
+      await recordServerEvent(env, "refund", "/", {
+        provider: "stripe",
+        order_id: orderDigest,
+        amount_usd: Math.round(Number(order.amount_refunded || order.amount || 0)) / 100,
+      });
+    }
     return { received: true, recorded: Boolean(fresh) };
   }
   // Unrelated notifications are acknowledged without side effects.
@@ -526,7 +545,129 @@ async function cloudAllowance(req, url, env) {
 
 /* ------------------------------------------------------------- router */
 
+
+const SERVER_ONLY_EVENT_NAMES = new Set([
+  "checkout_started",
+  "checkout_completed",
+  "checkout_expired",
+  "payment_failed",
+  "purchase",
+  "refund",
+  "paid_task",
+]);
+const EVENT_NAME_RE = /^[a-z][a-z0-9_]{1,39}$/;
+const eventRateBuckets = new Map();
+
+function randomHex(bytesCount) {
+  const bytes = new Uint8Array(bytesCount);
+  crypto.getRandomValues(bytes);
+  return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+function cleanEventProps(raw) {
+  const out = {};
+  if (raw && typeof raw === "object" && !Array.isArray(raw)) {
+    for (const [key, value] of Object.entries(raw)) {
+      if (Object.keys(out).length >= 24) break;
+      if (!/^[a-zA-Z0-9_.-]{1,40}$/.test(key) || key === "sid" || key === "attempt_id") continue;
+      if (typeof value === "number" && Number.isFinite(value)) out[key] = value;
+      else if (typeof value === "boolean") out[key] = value;
+      else if (typeof value === "string") out[key] = value.slice(0, 120);
+    }
+  }
+  return out;
+}
+
+async function recordServerEvent(env, name, path, props = {}) {
+  try {
+    const db = D1(env);
+    if (!db) return;
+    await db
+      .prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)")
+      .bind("evs_" + randomHex(8), name, String(path || "/").slice(0, 200), JSON.stringify(cleanEventProps(props)), new Date().toISOString(), "")
+      .run();
+  } catch (error) {
+    console.error("recordServerEvent failed", name, error && error.message);
+  }
+}
+
+async function handleSiteEvent(req, env) {
+  if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+
+  const visitKey = req.headers.get("cf-connecting-ip") || "anon";
+  const now = Date.now();
+  const bucket = eventRateBuckets.get(visitKey);
+  if (!bucket || now - bucket.start > 60000) {
+    eventRateBuckets.set(visitKey, { start: now, count: 1 });
+  } else {
+    bucket.count += 1;
+    if (bucket.count > 240) return json({ error: "rate_limited" }, 429);
+  }
+  if (eventRateBuckets.size > 10000) {
+    for (const [k, v] of eventRateBuckets) {
+      if (now - v.start > 60000) eventRateBuckets.delete(k);
+    }
+  }
+
+  let body;
+  try {
+    body = JSON.parse(await req.text());
+  } catch {
+    return json({ error: "invalid_json" }, 400);
+  }
+  if (!body || typeof body !== "object" || Array.isArray(body)) return json({ error: "invalid_event" }, 400);
+  const name = typeof body.name === "string" ? body.name : "";
+  if (!EVENT_NAME_RE.test(name) || SERVER_ONLY_EVENT_NAMES.has(name)) {
+    return json({ error: "invalid_event_name" }, 400);
+  }
+
+  let eventPath = typeof body.path === "string" ? body.path : "/";
+  eventPath = eventPath.split("?")[0].split("#")[0] || "/";
+  if (!eventPath.startsWith("/")) eventPath = "/" + eventPath;
+  eventPath = eventPath.slice(0, 200);
+
+  const props = cleanEventProps(body.props);
+  const sid = typeof body.sid === "string" ? body.sid.slice(0, 80) : (typeof props.sid === "string" ? String(props.sid).slice(0, 80) : "");
+  const occurredAt = typeof body.occurred_at === "string" && !Number.isNaN(Date.parse(body.occurred_at)) ? new Date(body.occurred_at).toISOString() : new Date().toISOString();
+
+  const db = D1(env);
+  if (!db) return json({ error: "events_store_unavailable" }, 503);
+  const id = "evt_" + randomHex(8);
+  try {
+    await db
+      .prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)")
+      .bind(id, name, eventPath, JSON.stringify(props), occurredAt, sid)
+      .run();
+  } catch (error) {
+    console.error("shipsite_events insert failed", error && error.message);
+    return json({ error: "events_store_failed" }, 500);
+  }
+  return json({ ok: true, id }, 200);
+}
+
+const productionCsp = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://www.clarity.ms https://static.cloudflareinsights.com https://plausible.shipsolo.io https:",
+  "connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com https://www.googletagmanager.com https://clarity.ms https://*.clarity.ms https://c.bing.com https://static.cloudflareinsights.com https://cloudflareinsights.com https://plausible.shipsolo.io https: wss:",
+  "img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com https://*.clarity.ms https://c.bing.com https:",
+  "style-src 'self' 'unsafe-inline'",
+  "font-src 'self' data: https:",
+  "media-src 'self' blob: https:",
+  "worker-src 'self' blob:",
+  "frame-src 'self' https:",
+  "frame-ancestors 'none'",
+  "base-uri 'self'",
+  "object-src 'none'",
+].join("; ");
+
+function applyPageHeaders(headers, isProduction) {
+  if (isProduction && (headers.get("content-type") || "").toLowerCase().includes("text/html")) {
+    headers.set("content-security-policy", productionCsp);
+  }
+}
+
 async function apiHandler(req, url, env) {
+  if (url.pathname === "/api/_site/events" || url.pathname === "/api/_site/events/") return handleSiteEvent(req, env);
   const path = url.pathname;
   if (!path.startsWith("/api/")) return null;
   if (req.method === "GET" && path === "/api/auth/config") return json(authConfig(env));
@@ -593,6 +734,7 @@ export default {
         const [k, v] = h.split(": ");
         if (!headers.has(k)) headers.set(k, v);
       }
+      applyPageHeaders(headers, isProduction);
       return new Response(asset.body, { status: asset.status, headers });
     }
 
