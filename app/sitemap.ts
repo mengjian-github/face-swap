@@ -20,5 +20,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: normalizeRoutePath(route.path) === "/" ? "weekly" as const : "monthly" as const,
       priority: normalizeRoutePath(route.path) === "/" ? 0.8 : 0.6,
     })));
-  return [...primary, ...locales];
+  // Growth guide page: listed beside the config routes so its sitemap entry
+  // stays explicit while its route contract lands.
+  const guides: MetadataRoute.Sitemap = [
+    {
+      url: absoluteSiteUrl("/face-swap-ai/"),
+      lastModified: "2026-12-31",
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+  ];
+  return [...primary, ...guides, ...locales];
 }
