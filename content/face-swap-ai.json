@@ -1,0 +1,171 @@
+{
+  "title": "Face Swap AI: How It Works, How to Check Results | Face Swap",
+  "description": "How face swap AI works, how to check a swapped photo for artifacts before you share it, and the consent rules that keep the edit honest. Try the free in-browser tool.",
+  "h1": "Face swap AI: how it works and how to use it well",
+  "heroText": "Face swap AI finds the landmarks of a face in two photos, lines one face onto the other and blends the result so it reads as a single picture. This guide explains what the model actually does, how to check a swap for the seams it can leave, and the consent rules that decide whose face you may use. The free tool on the home page runs the whole swap on your own device, so nothing is uploaded.",
+  "ctas": [
+    {
+      "label": "Try the face swap tool",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Read the consent rules",
+      "href": "/consent/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How face swap AI works",
+      "body": "Every face swap starts with the same job: describing where a face is and which way it points. The tool does this by finding landmarks — the eyes, the nose tip and the jaw — in both of your photos. With those points matched, the face from the source photo is scaled, rotated and blended into the frame of the target photo.",
+      "steps": [
+        {
+          "title": "Find the faces",
+          "body": "A face detector scans each photo for a single clear face and marks its landmarks. This is why a portrait with one visible face works far better than a group shot."
+        },
+        {
+          "title": "Line the faces up",
+          "body": "The landmarks of the source face are matched to the landmarks of the target, so the swap inherits the target's angle, size and position instead of pasting a rectangle."
+        },
+        {
+          "title": "Blend the result",
+          "body": "The swapped face is drawn onto the target photo with soft edges at the hairline, jaw and chin, so the boundary between the two faces disappears into the picture."
+        }
+      ],
+      "items": [
+        {
+          "title": "Why photo quality decides the result",
+          "body": "The blend copies the lighting and angle of both originals. Two portraits shot from similar directions and in similar light swap almost invisibly; a strong side profile into a straight-on selfie leaves a visible seam."
+        },
+        {
+          "title": "Where the swap runs here",
+          "body": "On this site the free face swap runs entirely in your browser on your own device. The photos are read locally, the landmarks are found locally, and the result is saved locally. See the [privacy policy](/privacy/) for what the site holds, which is nothing."
+        }
+      ]
+    },
+    {
+      "id": "verify",
+      "title": "How to verify a face swap before you share it",
+      "body": "An AI face swap can look convincing at first glance and fall apart on a second look. Before you share a result, run it through the checks below — most problems show up in the same few places.",
+      "items": [
+        {
+          "title": "Look along the blend edges",
+          "body": "Slide the result against the original target and watch the forehead above the eyebrows, the temples and the line under the bottom lip. A sudden change in grain, focus or skin tone there marks the seam of the blend."
+        },
+        {
+          "title": "Check the eyes and glasses",
+          "body": "Eyes are the first place a viewer looks and a common place for a swap to drift. Make sure both eyes sit at the same height and that glasses, if any, still cover them convincingly."
+        },
+        {
+          "title": "Match the light direction",
+          "body": "Shadows should fall the same way on the swapped face as on the rest of the photo. A face lit from the left dropped into a photo lit from the right reads as wrong even to people who cannot say why."
+        },
+        {
+          "title": "Zoom out and look at the whole picture",
+          "body": "Open the saved file outside the browser at normal viewing size. Small artifacts vanish into compression when you share a photo, but an obvious seam will be the first thing people notice."
+        }
+      ],
+      "table": {
+        "caption": "Where face swap AI fails, and what to do about it",
+        "columns": [
+          "Symptom",
+          "Likely cause",
+          "Fix"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "A visible edge across the forehead or jaw",
+              "Different lighting or focus between the two photos",
+              "Reswap with a source photo shot in softer, similar light"
+            ]
+          },
+          {
+            "cells": [
+              "One eye higher than the other",
+              "The two heads tilt in different directions",
+              "Use two portraits with similar angles, or set the target points manually"
+            ]
+          },
+          {
+            "cells": [
+              "The wrong face was swapped",
+              "More than one face in a photo",
+              "Crop each photo to a single face before swapping"
+            ]
+          },
+          {
+            "cells": [
+              "Skin tone does not match",
+              "Very different colour or white balance",
+              "Pick photos shot in comparable conditions"
+            ]
+          }
+        ],
+        "lastCheckedAt": "2026-12-21"
+      }
+    },
+    {
+      "id": "ethics",
+      "title": "Ethics and consent",
+      "body": "The technology being on your device does not settle the question of whose face you may swap. The short rule is the one on our [consent page](/consent/): ask before you edit, and never use a photo of someone you could not ask.",
+      "items": [
+        {
+          "title": "Use your own face freely",
+          "body": "Photos of yourself are yours to edit, and swapping your own face between two of your own pictures needs nobody's approval."
+        },
+        {
+          "title": "Ask everyone in the frame",
+          "body": "A swap involving another person needs their agreement, and in a group photo that means every visible face the swap touches, not just one."
+        },
+        {
+          "title": "Never swap public figures or strangers",
+          "body": "A politician, actor or athlete cannot consent, and a stranger's photo from social media carries no permission with it. Both read as impersonation, however harmless the edit."
+        },
+        {
+          "title": "Label what you made",
+          "body": "Every download from the tool carries a hint that the image is edited. Keep it or say so in your caption. Presenting a face swap as a genuine photo is the one misuse no setting can prevent."
+        }
+      ]
+    },
+    {
+      "id": "try-it",
+      "title": "Try it on your own device",
+      "body": "The free face swap tool is on the [home page](/): pick two photos, press Swap faces, and the result is built in your browser and offered as a download. Nothing is uploaded, no account is needed and there is no watermark."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What is face swap AI?",
+      "answer": "Software that finds a face in each of two photos, lines one face onto the other using facial landmarks, and blends the result so it looks like a single photograph. The face swap on this site does all of that in your browser."
+    },
+    {
+      "question": "Does the face swap upload my photos?",
+      "answer": "No. The free swap runs on your own device: the photos are read locally, the landmarks are found locally and the result stays local. Nothing is sent to the site or stored by it."
+    },
+    {
+      "question": "How can I tell if a face swap looks fake?",
+      "answer": "Check the blend edges at the forehead, jaw and chin, make sure both eyes line up, and compare the direction of the light on the swapped face with the rest of the photo. Zooming in on those areas shows most artifacts quickly."
+    },
+    {
+      "question": "Whose face can I swap?",
+      "answer": "Your own face, or the face of someone who agreed to the edit. The tool is for adults swapping adult faces only, and photos of strangers, children or public figures are off limits."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Face swap AI: how it works and how to use it well",
+    "author": {
+      "@type": "Organization",
+      "name": "Face Swap"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Face Swap"
+    },
+    "url": "https://face-swap.net/face-swap-ai/"
+  }
+}
