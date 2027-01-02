@@ -2,7 +2,7 @@
 // a result for the seams a swap can leave, and the consent rules that decide
 // whose face may be swapped. The on-page tool (FaceSwapTool) runs the whole
 // swap on the visitor's own device, so the guide can be tried in place.
-import FaceSwapTool from "./FaceSwapTool";
+import { FaceSwapTool } from "./FaceSwapTool";
 import type { PageProps } from "./registry";
 import type { UiStrings } from "@/lib/ui-strings";
 
